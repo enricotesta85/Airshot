@@ -6,8 +6,14 @@
   <meta name="theme-color" content="#050607">
   <meta name="description" content="NIGHTSHOT, prototipo survival horror WebXR in realtà aumentata spaziale.">
   <title>NIGHTSHOT — Spatial AR Survival Horror</title>
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./xr-overrides.css">
+  <link rel="stylesheet" href="./styles.css?v=0520">
+  <link rel="stylesheet" href="./xr-overrides.css?v=0520">
+  <style>
+    html.xr-active,body.xr-active,body.xr-active #app,
+    body.xr-active #three-root,body.xr-active #three-root canvas{
+      background:transparent!important;background-color:transparent!important
+    }
+  </style>
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
   </script>
@@ -91,6 +97,6 @@
 
     <section id="fatal" class="overlay" hidden><div class="panel compact"><div class="eyebrow">ERRORE DI AVVIO</div><h2>Impossibile caricare il motore 3D</h2><p id="fatal-message"></p><button onclick="location.reload()" class="primary">RIPROVA</button></div></section>
   </main>
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/main.js?v=0520"></script>
 </body>
 </html>
