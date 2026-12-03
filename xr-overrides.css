@@ -1,0 +1,18 @@
+#scan {
+  align-items: flex-end;
+  background: transparent;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+#scan .panel {
+  pointer-events: auto;
+  background: #080a0ce8;
+  box-shadow: 0 10px 50px #000b;
+}
+
+#scan .scanner {
+  width: 86px;
+  height: 86px;
+  margin-bottom: 12px;
+}

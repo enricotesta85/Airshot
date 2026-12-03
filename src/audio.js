@@ -1,0 +1,16 @@
+export class HorrorAudio {
+  constructor(){this.ctx=null;this.master=null;this.ambient=null;this.enabled=true;this.lastGroan=0;this.lastHeart=0;this.panners=new Map()}
+  async start(){if(!this.enabled)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!this.ctx){this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=.42;this.master.connect(this.ctx.destination);this.createAmbience()}else{this.master.gain.setTargetAtTime(.42,this.ctx.currentTime,.08);if(this.ambient)this.ambient.gain.setTargetAtTime(.12,this.ctx.currentTime,.08)}if(this.ctx.state==='suspended')await this.ctx.resume()}
+  setEnabled(on){this.enabled=on;if(this.master&&this.ctx)this.master.gain.setTargetAtTime(on ? .42 : 0,this.ctx.currentTime,.06)}
+  createAmbience(){const seconds=2,buf=this.ctx.createBuffer(1,this.ctx.sampleRate*seconds,this.ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.12;const src=this.ctx.createBufferSource(),filter=this.ctx.createBiquadFilter(),gain=this.ctx.createGain();src.buffer=buf;src.loop=true;filter.type='lowpass';filter.frequency.value=260;gain.gain.value=.12;src.connect(filter).connect(gain).connect(this.master);src.start();this.ambient=gain}
+  tone(freq,duration,volume=.12,type='sine',pan=0){if(!this.ctx||!this.enabled)return;const o=this.ctx.createOscillator(),g=this.ctx.createGain(),p=this.ctx.createStereoPanner();o.type=type;o.frequency.value=freq;p.pan.value=Math.max(-1,Math.min(1,pan));g.gain.setValueAtTime(.0001,this.ctx.currentTime);g.gain.exponentialRampToValueAtTime(volume,this.ctx.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,this.ctx.currentTime+duration);o.connect(g).connect(p).connect(this.master);o.start();o.stop(this.ctx.currentTime+duration+.03)}
+  shot(){this.tone(80,.12,.28,'square');this.tone(38,.22,.18,'triangle')}
+  empty(){this.tone(520,.05,.08,'square')}
+  reload(){this.tone(160,.05,.07,'square');setTimeout(()=>this.tone(240,.07,.07,'square'),620)}
+  impact(head=false){this.tone(head?210:145,.1,.12,'sawtooth')}
+  hurt(){this.tone(52,.4,.24,'sawtooth');if(this.enabled&&navigator.vibrate)navigator.vibrate([90,40,130])}
+  heartbeat(distance,now){if(!this.ctx||!this.enabled||distance>3||now-this.lastHeart<(.48+distance*.18)*1000)return;this.lastHeart=now;this.tone(54,.11,.13*(1-distance/5),'sine');setTimeout(()=>this.tone(48,.09,.08*(1-distance/5),'sine'),145)}
+  groan(zombie,player,now){if(!this.ctx||!this.enabled||now-this.lastGroan<1100+Math.random()*1500)return;this.lastGroan=now;const dx=zombie.group.position.x-player.x,dz=zombie.group.position.z-player.z,dist=Math.hypot(dx,dz),pan=Math.max(-1,Math.min(1,dx/Math.max(1,dist)));this.tone(zombie.type==='giant'?42:70+Math.random()*24,.65,.16/(1+dist*.12),'sawtooth',pan)}
+  updateListener(position,forward){if(!this.ctx)return;const l=this.ctx.listener,t=this.ctx.currentTime;if(l.positionX){l.positionX.setTargetAtTime(position.x,t,.03);l.positionY.setTargetAtTime(position.y,t,.03);l.positionZ.setTargetAtTime(position.z,t,.03);l.forwardX.setTargetAtTime(forward.x,t,.03);l.forwardY.setTargetAtTime(forward.y,t,.03);l.forwardZ.setTargetAtTime(forward.z,t,.03)} }
+  stop(){if(this.ambient)this.ambient.gain.setTargetAtTime(0,this.ctx.currentTime,.2)}
+}
