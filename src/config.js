@@ -1,5 +1,5 @@
 export const CONFIG = {
-  version: '0.5.2-webxr-cache-overlay-fix',
+  version: '0.6.0-pure-webxr',
   weapon: { magazine: 12, reserve: 72, fireDelay: 180, reloadMs: 1250, damage: { head: 100, torso: 45, limb: 24 } },
   player: { health: 100, attackDamage: 14, attackCooldown: 1.15 },
   types: {

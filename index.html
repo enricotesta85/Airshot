@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#050607">
   <meta name="description" content="NIGHTSHOT, prototipo survival horror WebXR in realtà aumentata spaziale.">
   <title>NIGHTSHOT — Spatial AR Survival Horror</title>
-  <link rel="stylesheet" href="./styles.css?v=0520">
-  <link rel="stylesheet" href="./xr-overrides.css?v=0520">
+  <link rel="stylesheet" href="./styles.css?v=0600">
+  <link rel="stylesheet" href="./xr-overrides.css?v=0600">
   <style>
     html.xr-active,body.xr-active,body.xr-active #app,
     body.xr-active #three-root,body.xr-active #three-root canvas{
@@ -56,6 +56,7 @@
         <p class="lead">Non sono sullo schermo. Sono nella stanza.</p>
         <div class="menu-art" aria-hidden="true"><div class="silhouette"></div><div class="scanline"></div></div>
         <div class="safety"><b>Gioca in sicurezza</b><span>Resta fermo o muoviti lentamente in uno spazio libero. Non camminare all’indietro senza guardare.</span></div>
+        <div class="safety"><b>Controlli AR</b><span>Muovi il telefono finché compare l’anello sul pavimento. Tocca una volta per posizionare l’area; poi tocca lo schermo per sparare.</span></div>
         <button id="start-ar" class="primary">AVVIA AR SPAZIALE</button>
         <button id="start-classic" class="secondary">AR CLASSICA / DEMO</button>
         <button id="open-settings" class="text-btn">Impostazioni e diagnostica</button>
@@ -97,6 +98,6 @@
 
     <section id="fatal" class="overlay" hidden><div class="panel compact"><div class="eyebrow">ERRORE DI AVVIO</div><h2>Impossibile caricare il motore 3D</h2><p id="fatal-message"></p><button onclick="location.reload()" class="primary">RIPROVA</button></div></section>
   </main>
-  <script type="module" src="./src/main.js?v=0520"></script>
+  <script type="module" src="./src/main.js?v=0600"></script>
 </body>
 </html>

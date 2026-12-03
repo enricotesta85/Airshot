@@ -1,6 +1,6 @@
 # NIGHTSHOT — Spatial AR Survival Horror
 
-Versione corrente: `0.5.2-webxr-cache-overlay-fix`. Tutti i CSS e i moduli JavaScript critici hanno un identificatore di versione per impedire a Chrome di riutilizzare file precedenti. In WebXR il contenitore `#app` viene usato come DOM Overlay trasparente, mentre le sessioni XR erroneamente opache vengono rifiutate. La modalità classica verifica inoltre che la fotocamera abbia realmente prodotto almeno un fotogramma prima di iniziare.
+Versione corrente: `0.6.0-pure-webxr`. L’ingresso AR segue il percorso minimo dell’esempio ufficiale Three.js: sessione `immersive-ar` con il solo requisito `hit-test`, reference space `local`, nessun DOM Overlay e interazione tramite evento WebXR `select`. In AR il primo tocco posiziona l’area sul reticolo; i tocchi successivi sparano. Questo elimina completamente i livelli HTML che potevano coprire il pass-through della fotocamera.
 
 Prototipo web di survival horror in realtà aumentata. La modalità principale usa WebXR `immersive-ar`, il reference space `local-floor` e hit testing: gli zombie occupano coordinate tridimensionali espresse in metri e non sono vincolati allo schermo. È disponibile una modalità classica con fotocamera e orientamento per i browser senza WebXR AR.
 
