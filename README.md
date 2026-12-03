@@ -1,52 +1,51 @@
-# NIGHTSHOT — Spatial AR Survival Horror
+# FRUIT BLADE AR
 
-Versione corrente: `0.6.0-pure-webxr`. L’ingresso AR segue il percorso minimo dell’esempio ufficiale Three.js: sessione `immersive-ar` con il solo requisito `hit-test`, reference space `local`, nessun DOM Overlay e interazione tramite evento WebXR `select`. In AR il primo tocco posiziona l’area sul reticolo; i tocchi successivi sparano. Questo elimina completamente i livelli HTML che potevano coprire il pass-through della fotocamera.
-
-Prototipo web di survival horror in realtà aumentata. La modalità principale usa WebXR `immersive-ar`, il reference space `local-floor` e hit testing: gli zombie occupano coordinate tridimensionali espresse in metri e non sono vincolati allo schermo. È disponibile una modalità classica con fotocamera e orientamento per i browser senza WebXR AR.
+FRUIT BLADE AR è un prototipo arcade 3D per smartphone: i frutti compaiono nello spazio davanti al giocatore e vengono tagliati trascinando rapidamente il dito sullo schermo. La build è interamente statica e pubblicabile su GitHub Pages.
 
 ## Avvio
 
-Aprire <https://enricotesta85.github.io/Airshot/> direttamente in Chrome su Android. WebXR richiede HTTPS, un dispositivo compatibile con ARCore e l’autorizzazione della fotocamera. Sul Samsung Galaxy S24 Ultra è consigliato Chrome aggiornato e Google Play Services for AR installato/aggiornato.
+Aprire `https://enricotesta85.github.io/Airshot/` in Chrome su Android. La modalità **Gioca con fotocamera** è quella raccomandata e usa la fotocamera posteriore insieme ai sensori di orientamento. **Modalità demo** non richiede permessi. **AR spaziale sperimentale** richiede Chrome, Google Play Services per AR e il supporto WebXR `immersive-ar` del dispositivo.
 
-## Architettura
-
-- `src/main.js` — UI, autorizzazioni, diagnostica e ciclo della partita.
-- `src/game.js` — WebXR, hit test, rendering, combattimento, onde e tracking del giocatore.
-- `src/zombie.js` — personaggi 3D procedurali, hitbox e animazioni/stati.
-- `src/audio.js` — audio sintetizzato, spazializzazione stereo, battito e feedback.
-- `src/config.js` — parametri modificabili per armi, zombie, onde e qualità.
-- `styles.css` — HUD verticale e interfaccia survival horror.
-
-Three.js 0.170.0 viene importato come modulo ES da jsDelivr. Non sono presenti backend, chiavi API o dati inviati a server applicativi.
+La versione NIGHTSHOT precedente è conservata nel branch `backup/nightshot-final-2026-12-04`.
 
 ## Funzioni implementate
 
-- WebXR 6DoF reale con `local-floor`, hit test e posizionamento metrico persistente durante la sessione.
-- Scansione iniziale e reticolo di rilevamento del pavimento.
-- Tre zombie 3D a figura intera: Classico, Corridore e Gigante.
-- Macchina a stati: comparsa, ricerca, inseguimento, attacco, reazione, morte.
-- Raycasting al centro dello schermo con hitbox testa, torso e arti.
-- Pistola, caricatore, riserva, ricarica, salute, punti e record locale.
-- Cinque onde definite e progressione successiva parametrica.
-- Torcia virtuale, ombre, nebbia/illuminazione virtuale, suoni sintetizzati, battito e vibrazione.
-- Pausa automatica se il tracking viene perso; raggio di sicurezza configurabile.
-- Qualità bassa/media/alta e riduzione automatica se gli FPS medi scendono sotto 27.
-- Fallback fotocamera + sensori e demo senza fotocamera.
+- 15 frutti tridimensionali procedurali con forme, superfici, dimensioni, polpa, semi e punteggi distinti.
+- Gesto continuo Pointer Events con lunghezza e velocità minime, campionamento interpolato e scia luminosa.
+- Raycasting 3D lungo il gesto; un singolo tocco non effettua il taglio.
+- Taglio orientato come il gesto mediante due mesh complementari con clipping plane e superficie interna testurizzata.
+- Tagli multipli sui frammenti, fino a tre livelli e massimo 34 frammenti attivi.
+- Separazione, impulso legato alla velocità della lama, rotazione, gravità, rimbalzo e dissolvenza.
+- Succo e polpa particellari con colore specifico, feedback visivo, audio sintetizzato e vibrazione.
+- 10 ondate (5, 7, 10, 12, 15, 18, 20, 24, 28, 35 frutti), tre vite, combo, record locale e difficoltà progressiva.
+- Varianti dorata, congelata, arcobaleno e vita.
+- Qualità bassa/media/alta, intensità particelle, sensibilità, audio, vibrazione e modalità da fermo.
+- Diagnostica esplicita per HTTPS, WebGL, fotocamera, sensori e WebXR.
+- Fallback immediato alla fotocamera in caso di errore WebXR; nessuna acquisizione simultanea della fotocamera.
+
+## Architettura
+
+| Modulo | Responsabilità |
+|---|---|
+| `src/config.js` | Parametri, ondate, qualità e persistenza |
+| `src/fruit-catalog.js` | Catalogo dei 15 frutti |
+| `src/fruit.js` | Mesh, texture, materiali interni e sezionamento |
+| `src/gesture.js` | Pointer Events, interpolazione e scia |
+| `src/game.js` | Rendering, camera/WebXR, spawn, fisica, ondate e punteggio |
+| `src/effects.js` | Particelle, schizzi ed etichette 3D |
+| `src/audio.js` | Effetti Web Audio sintetizzati |
+| `src/main.js` | Interfaccia, impostazioni, diagnostica e lifecycle |
+
+## Tecnologie e licenze
+
+- [Three.js](https://threejs.org/) 0.170.0, licenza MIT, caricato come modulo ES da jsDelivr.
+- HTML, CSS, JavaScript ES modules, WebGL 2, Web Audio API, MediaDevices, Pointer Events e WebXR.
+- I modelli, le texture dei frutti e i suoni sono generati proceduralmente a runtime: non sono inclusi asset di terzi.
 
 ## Limiti tecnici dichiarati
 
-- L’occlusione geometrica con mobili richiede il WebXR Depth Sensing Module e integrazione shader specifica. La build rileva la disponibilità dell’API ma non applica ancora l’occlusione per-pixel.
-- WebXR non espone in modo uniforme mesh delle pareti su Chrome/ARCore: questa versione posiziona sul pavimento ma non costruisce collisioni con superfici verticali reali.
-- I personaggi sono mesh procedurali originali ottimizzate, non scansioni fotorealistiche. Questo evita download GLB pesanti e problemi di licenza nel prototipo, ma il livello visivo resta inferiore a un titolo nativo AAA.
-- Il flash fisico non viene comandato: `MediaStreamTrack.applyConstraints({torch:true})` non è affidabile mentre ARCore controlla la fotocamera. La torcia illumina i contenuti virtuali.
-- L’audio direzionale è sintetizzato e usa posizione relativa/stereo; per una produzione servono campioni registrati e WebAudio PannerNode dedicati a ciascun nemico.
-
-## Asset e licenze
-
-- Modelli, texture procedurali, animazioni, effetti e audio sono generati dal codice del progetto e non incorporano asset di terzi.
-- Three.js: MIT License, <https://github.com/mrdoob/three.js/blob/dev/LICENSE>.
-- Il CDN jsDelivr distribuisce il pacchetto npm ufficiale `three@0.170.0`.
+Il sezionamento usa mesh complementari ritagliate da piani orientati e dischi interni testurizzati; è più leggero di una ricostruzione CSG completa e supporta tagli ripetuti, ma un taglio molto decentrato può mostrare un bordo interno semplificato. La modalità fotocamera offre rotazione tramite sensori ma non traslazione 6DoF. La modalità WebXR usa coordinate reali, `local-floor` e hit test quando disponibili; la resa della fotocamera immersiva dipende dal browser e da Google Play Services per AR e deve essere verificata fisicamente sul telefono. Occlusione reale e light estimation non sono garantite dalle API disponibili.
 
 ## Pubblicazione
 
-Il sito è statico e GitHub Pages serve direttamente il branch `main`. `.nojekyll` deve restare nella root. Non è richiesta una fase di build.
+GitHub Pages pubblica il branch `main`. Non sono necessari build, backend, chiavi private o servizi a pagamento.

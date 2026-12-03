@@ -1,5 +1,10 @@
-# Asset policy
+# Asset e licenze
 
-La versione 0.5 non contiene file binari di terzi. Corpi, materiali, texture di pelle/vestiti, ferite, animazioni e audio sono creati proceduralmente a runtime. Questo mantiene il caricamento leggero e rende esplicita la provenienza di ogni elemento.
+Questa versione non distribuisce file grafici o audio di terzi.
 
-Per la successiva sostituzione con GLB fotorealistici: usare modelli con licenza CC0 o licenza commerciale esplicita, conservare autore, URL sorgente, versione della licenza e modifiche effettuate in questo file.
+- Forme 3D: generate a runtime con primitive e geometrie Three.js.
+- Texture di buccia e polpa: generate a runtime su Canvas 2D.
+- Effetti sonori: sintetizzati a runtime con Web Audio API.
+- Particelle: geometrie procedurali Three.js.
+
+Dipendenza esterna: Three.js 0.170.0, licenza MIT.

@@ -1,29 +1,53 @@
-import { CONFIG, loadSettings, saveSettings } from './config.js?v=0600';
-import { NightshotGame } from './game.js?v=0600';
+import {loadSettings,saveSettings,loadBest,CONFIG} from './config.js';
+import {FruitBladeGame,diagnostics} from './game.js';
 
-const $=id=>document.getElementById(id), app=$('app'), video=$('camera');let settings=loadSettings(),game,capabilities,xrInfo=null,countdownTimer=null,toastTimer=null;
-const show=(id,on=true)=>$(id).hidden=!on;
-const fatal=e=>{console.error(e);$('fatal-message').textContent=`${e?.name||'Errore'}: ${e?.message||e}`;show('fatal');show('menu',false)};
+const $=id=>document.getElementById(id),app=$('app'),menu=$('menu'),hud=$('hud'),scan=$('scan'),paused=$('paused'),gameover=$('gameover'),settingsPanel=$('settings'),errorPanel=$('error'),toast=$('toast'),tip=$('gesture-tip');
+let settings=loadSettings(),game=null,lastMode='camera',toastTimer=0;
 
-try{game=new NightshotGame($('three-root'),settings)}catch(e){fatal(e)}
+function show(el,yes=true){el.hidden=!yes}
+function hideOverlays(){for(const el of [menu,scan,paused,gameover,settingsPanel,errorPanel])show(el,false)}
+function notify(text,ms=1200){clearTimeout(toastTimer);toast.textContent=text;toast.classList.add('show');toastTimer=setTimeout(()=>toast.classList.remove('show'),ms)}
+function updateHUD(s){$('score').textContent=String(s.score||0).padStart(4,'0');$('wave').textContent=String(s.wave||1).padStart(2,'0');$('lives').textContent=Array.from({length:Math.max(0,s.lives||0)},()=> '●').join(' ');$('combo').textContent=(s.maxCombo||1)>1?`COMBO ×${s.maxCombo}`:'FRUIT BLADE';$('menu-best').textContent=String(Math.max(loadBest(),s.best||0))}
+function modeName(mode){return mode==='xr'?'AR SPAZIALE 6DoF':mode==='camera'?'CAMERA + SENSORI':'DEMO 3D'}
 
-async function diagnose(){capabilities=await NightshotGame.capabilities();const prefix=`${CONFIG.version} · `;$('capability-summary').textContent=prefix+(capabilities.immersive?'AR spaziale 6DoF disponibile su questo browser.':capabilities.webxr?'WebXR presente, ma la sessione AR immersiva non risulta disponibile. Usa AR classica.':'WebXR non disponibile: resta utilizzabile la modalità fotocamera/orientamento.');renderDiagnostics()}
-function yes(v){return v?'SÌ':'NO'}
-function renderDiagnostics(){if(!capabilities)return;const lines=[`Versione: ${CONFIG.version}`,`Contesto HTTPS: ${yes(capabilities.secure)}`,`WebXR API: ${yes(capabilities.webxr)}`,`immersive-ar 6DoF: ${yes(capabilities.immersive)}`,`Fotocamera web: ${yes(capabilities.camera)}`,`Sensori orientamento: ${yes(capabilities.orientation)}`,`Compositing AR: ${xrInfo?.blendMode||'verificato all’avvio XR'}`,`Hit test pavimento: ${xrInfo?'richiesto / '+yes(xrInfo.features?.includes('hit-test')):'verificato all’avvio XR'}`,`DOM overlay: ${xrInfo?yes(xrInfo.domOverlay):'verificato all’avvio XR'}`,`Depth sensing / occlusione: ${xrInfo?.depth?'API disponibile, occlusione sperimentale':'non disponibile o non attiva'}`,`Stima luce: ${xrInfo?.light?'API rilevata':'fallback illuminazione virtuale'}`];$('diagnostics').innerHTML=lines.map((l,i)=>i===0?`<b>${l}</b>`:l).join('\n')}
+async function ensureGame(){if(game)return game;game=new FruitBladeGame({app,stage:$('stage'),video:$('camera'),blade:$('blade'),juice:$('juice-screen'),settings});return game}
+async function launch(mode){
+  lastMode=mode;hideOverlays();show(hud,true);$('mode-label').textContent=modeName(mode);notify('PREPARA LA LAMA',900);
+  try{const g=await ensureGame();await g.start(mode);if(!localStorage.getItem('fruit-blade-tip')){show(tip,true);setTimeout(()=>{show(tip,false);localStorage.setItem('fruit-blade-tip','1')},3800)}}catch(err){console.error(err);await game?.stopMedia();show(hud,false);showError(err?.message||'Impossibile avviare questa modalità.')}
+}
+function showError(message){hideOverlays();$('error-message').textContent=message;show(errorPanel,true)}
+function backMenu(){hideOverlays();show(hud,false);show(menu,true);show(tip,false);$('menu-best').textContent=String(loadBest())}
 
-function bindGame(){game.addEventListener('stats',()=>{$('health').textContent=game.health;$('health-meter').value=game.health;$('score').textContent=String(game.score).padStart(4,'0');$('wave').textContent=String(Math.max(1,game.wave)).padStart(2,'0');$('ammo').textContent=game.ammo;$('reserve').textContent=game.reserve});game.addEventListener('floor',e=>{$('place-arena').disabled=!e.detail.found;$('reticle-label').textContent=e.detail.found?'Pavimento rilevato · tocca lo schermo':'Muovi lentamente il telefono per trovare il pavimento'});game.addEventListener('xrplaced',()=>{show('scan',false);show('reticle-label',false)});game.addEventListener('tracking',e=>{const b=$('tracking-badge');b.classList.toggle('good',e.detail.ok);b.querySelector('span').textContent=e.detail.ok?'6DoF ATTIVO':'TRACKING PERSO'});game.addEventListener('boundary',e=>showWarning(e.detail.distance?`Limite area superato (${e.detail.distance.toFixed(1)} m). Torna lentamente verso il centro.`:''));game.addEventListener('toast',e=>toast(e.detail.text));game.addEventListener('wave',e=>toast(`ONDATA ${e.detail.wave}`,1200));game.addEventListener('shot',e=>{$('crosshair').classList.toggle('locked',e.detail.hit);setTimeout(()=>$('crosshair').classList.remove('locked'),100)});game.addEventListener('reload',e=>{$('reload-btn').classList.toggle('active',e.detail.active);if(e.detail.active)toast('RICARICA')});game.addEventListener('damage',()=>{const v=$('damage-vignette');v.style.opacity=settings.horror?'.9':'.38';setTimeout(()=>v.style.opacity='0',260)});game.addEventListener('pause',e=>{show('paused');showWarning(e.detail.trackingLost?'Tracking spaziale perso: partita messa in pausa. Muovi lentamente il telefono.':'')});game.addEventListener('gameover',e=>{const d=e.detail;$('final-score').textContent=d.score;$('best-score').textContent=d.best;$('kills').textContent=d.kills;$('accuracy').textContent=d.accuracy+'%';show('gameover');setGameUI(false)});game.addEventListener('quality',e=>{settings.quality=e.detail.quality;saveSettings(settings);$('quality').value=e.detail.quality;toast(`QUALITÀ RIDOTTA: ${e.detail.quality.toUpperCase()}`,1600)});game.addEventListener('endedXR',()=>returnHome());}
-function setGameUI(on){show('hud',on);show('crosshair',on);show('controls',on)}
-function showWarning(text){$('warning').textContent=text;show('warning',!!text)}
-function toast(text,ms=800){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),ms)}
+function loadControls(){
+  $('quality').value=settings.quality;$('particles').value=settings.particles;$('sensitivity').value=settings.sensitivity;$('difficulty').value=settings.difficulty;$('audio-setting').checked=settings.audio;$('vibration-setting').checked=settings.vibration;$('stationary-setting').checked=settings.stationary;
+}
+function readControls(){settings={quality:$('quality').value,particles:$('particles').value,sensitivity:Number($('sensitivity').value),difficulty:Number($('difficulty').value),audio:$('audio-setting').checked,vibration:$('vibration-setting').checked,stationary:$('stationary-setting').checked};saveSettings(settings);game?.updateSettings(settings)}
+async function refreshDiagnostics(){const d=await diagnostics();$('capability').textContent=d.xr?'AR spaziale rilevata · modalità fotocamera pronta':'Modalità fotocamera pronta · AR spaziale non rilevata';$('diagnostics').innerHTML=`<b>FRUIT BLADE ${CONFIG.version}</b>\nHTTPS: ${d.secure?'OK':'NO'}\nWebGL 2: ${d.webgl?'OK':'NO'}\nFotocamera: ${d.media?'disponibile':'non disponibile'}\nSensori: ${d.orientation?'disponibili':'non disponibili'}\nWebXR immersive-ar: ${d.xr?'disponibile':'non disponibile'}\n\nLa modalità fotocamera non offre 6DoF. L’AR spaziale dipende da Chrome e Google Play Services per AR.`}
 
-async function startXR(){if(!capabilities?.immersive){toast('AR SPAZIALE NON DISPONIBILE',1600);show('settings');return}try{show('menu',false);xrInfo=await game.startXR();renderDiagnostics();show('scan');show('reticle-label');setGameUI(false)}catch(e){console.error(e);show('menu');show('scan',false);show('reticle-label',false);$('capability-summary').textContent=`Avvio WebXR fallito: ${e.name}. Puoi usare AR classica.`}}
-async function startClassic(){try{show('menu',false);app.classList.remove('demo');app.classList.add('classic');await requestOrientationPermission();await game.startClassic(video,true);setGameUI(true);startCountdown()}catch(e){console.warn(e);try{if(game.stream){game.stream.getTracks().forEach(t=>t.stop());game.stream=null}app.classList.remove('classic');app.classList.add('demo');await game.startClassic(video,false);setGameUI(true);toast(`FOTOCAMERA NON DISPONIBILE · DEMO (${e.name||'errore'})`,2400);startCountdown()}catch(inner){fatal(inner)}}}
-async function requestOrientationPermission(){if(typeof DeviceOrientationEvent?.requestPermission==='function')try{await DeviceOrientationEvent.requestPermission()}catch{}}
-function startCountdown(){show('scan',false);show('reticle-label',false);show('countdown');let n=3;$('countdown-value').textContent=n;clearInterval(countdownTimer);countdownTimer=setInterval(()=>{n--;if(n>0)$('countdown-value').textContent=n;else{clearInterval(countdownTimer);show('countdown',false);game.begin()}},800)}
-async function returnHome(){clearInterval(countdownTimer);await game.stop();app.classList.remove('classic','demo');['scan','countdown','paused','gameover'].forEach(id=>show(id,false));show('reticle-label',false);showWarning('');setGameUI(false);show('menu')}
+$('play-camera').addEventListener('click',()=>launch('camera'));
+$('play-demo').addEventListener('click',()=>launch('demo'));
+$('play-xr').addEventListener('click',()=>launch('xr'));
+$('pause').addEventListener('click',()=>game?.pause());
+$('resume').addEventListener('click',()=>game?.resume());
+$('quit').addEventListener('click',async()=>{await game?.quit();backMenu()});
+$('home').addEventListener('click',async()=>{await game?.quit();backMenu()});
+$('again').addEventListener('click',()=>launch(lastMode));
+$('cancel-scan').addEventListener('click',async()=>{await game?.quit();backMenu()});
+$('error-camera').addEventListener('click',()=>launch('camera'));
+$('error-home').addEventListener('click',async()=>{await game?.quit();backMenu()});
+$('open-settings').addEventListener('click',()=>{loadControls();show(menu,false);show(settingsPanel,true);refreshDiagnostics()});
+$('close-settings').addEventListener('click',()=>{readControls();show(settingsPanel,false);show(menu,true);refreshDiagnostics()});
 
-function hydrateSettings(){$('quality').value=settings.quality;$('radius').value=String(settings.radius);$('sound-setting').checked=settings.sound;$('horror-setting').checked=settings.horror}
-function saveFromUI(){settings={quality:$('quality').value,radius:Number($('radius').value),sound:$('sound-setting').checked,horror:$('horror-setting').checked};saveSettings(settings);game.settings=settings;game.audio.setEnabled(settings.sound);game.applyQuality()}
+window.addEventListener('fruitblade:state',e=>updateHUD(e.detail));
+window.addEventListener('fruitblade:start',e=>updateHUD(e.detail));
+window.addEventListener('fruitblade:mode',e=>{$('mode-label').textContent=modeName(e.detail.mode)});
+window.addEventListener('fruitblade:notice',e=>notify(e.detail.text,e.detail.text?.startsWith('ONDATA')?1500:1000));
+window.addEventListener('fruitblade:scan',e=>show(scan,!!e.detail.show));
+window.addEventListener('fruitblade:pause',e=>show(paused,!!e.detail.paused));
+window.addEventListener('fruitblade:gameover',e=>{updateHUD(e.detail);$('final-score').textContent=e.detail.score;$('final-best').textContent=e.detail.best;$('final-cuts').textContent=e.detail.cuts;$('final-combo').textContent=`×${e.detail.maxCombo}`;show(gameover,true)});
+window.addEventListener('fruitblade:xrlost',e=>{show(hud,false);showError(e.detail.message)});
+window.addEventListener('fruitblade:quit',()=>backMenu());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)game?.pause()});
+window.addEventListener('unhandledrejection',e=>{console.error(e.reason);if(game?.state==='loading'||game?.state==='scanning')showError(`Errore di avvio: ${e.reason?.message||e.reason}`)});
 
-if(game){bindGame();hydrateSettings();diagnose().catch(fatal)}
-$('start-ar').onclick=startXR;$('start-classic').onclick=startClassic;$('place-arena').onclick=()=>{if(game.placeArena()){setGameUI(true);startCountdown()}};$('cancel-scan').onclick=returnHome;$('fire-btn').onclick=()=>game.fire();$('reload-btn').onclick=()=>game.reload();$('torch-btn').onclick=()=>{const on=game.toggleTorch();$('torch-btn').setAttribute('aria-pressed',String(on))};$('pause-btn').onclick=()=>game.pause(false);$('resume-btn').onclick=()=>{game.resume();show('paused',false);showWarning('')};$('quit-btn').onclick=returnHome;$('home-btn').onclick=returnHome;$('again-btn').onclick=()=>{show('gameover',false);game.reset();startCountdown()};$('open-settings').onclick=()=>show('settings');$('close-settings').onclick=()=>{saveFromUI();show('settings',false)};['quality','radius','sound-setting','horror-setting'].forEach(id=>$(id).addEventListener('change',saveFromUI));document.addEventListener('visibilitychange',()=>{if(document.hidden)game?.pause(false)});addEventListener('beforeunload',()=>game?.stop());
+loadControls();updateHUD({best:loadBest(),score:0,lives:3,wave:1,maxCombo:1});refreshDiagnostics();

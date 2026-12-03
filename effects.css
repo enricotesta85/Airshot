@@ -1,0 +1,2 @@
+#juice-screen.splash{animation:juiceFlash .55s ease-out}
+@keyframes juiceFlash{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.05)}}
