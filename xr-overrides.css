@@ -16,3 +16,22 @@
   height: 86px;
   margin-bottom: 12px;
 }
+
+/* In WebXR DOM Overlay the body itself is composited above the AR camera.
+   Every ancestor must therefore stay transparent while the session is active. */
+html.xr-active,
+body.xr-active,
+body.xr-active #app {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+body.xr-active #three-root,
+body.xr-active #three-root canvas {
+  background: transparent !important;
+}
+
+#app.demo:not(.classic) {
+  background:
+    radial-gradient(circle at 50% 42%, #42131c 0, #151719 42%, #050607 78%);
+}

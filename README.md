@@ -1,5 +1,7 @@
 # NIGHTSHOT — Spatial AR Survival Horror
 
+Versione corrente: `0.5.1-webxr-camera-fix`. In WebXR il livello DOM viene reso completamente trasparente durante la sessione per non coprire il pass-through della fotocamera. La modalità classica verifica inoltre che la fotocamera abbia realmente prodotto almeno un fotogramma prima di iniziare.
+
 Prototipo web di survival horror in realtà aumentata. La modalità principale usa WebXR `immersive-ar`, il reference space `local-floor` e hit testing: gli zombie occupano coordinate tridimensionali espresse in metri e non sono vincolati allo schermo. È disponibile una modalità classica con fotocamera e orientamento per i browser senza WebXR AR.
 
 ## Avvio
