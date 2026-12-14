@@ -1,0 +1,181 @@
+{
+  "engine": "686e5f6e3475a79731735b8135e777f0e45ff065",
+  "simulator": "38de02a087cfb0813bbd27c83a04a0705cb32273",
+  "profile": "expert",
+  "attemptLimitPerSector": 12,
+  "results": {
+    "160": {
+      "l": 160,
+      "sectorCount": 3,
+      "sectorsCompleted": 3,
+      "win": true,
+      "perfect": false,
+      "attempts": [
+        {
+          "sector": 1,
+          "entryType": 0,
+          "win": true,
+          "time": 8.49,
+          "why": "ok",
+          "collected": 7,
+          "total": 7
+        },
+        {
+          "sector": 2,
+          "entryType": 0,
+          "win": true,
+          "time": 9.67,
+          "why": "ok",
+          "collected": 6,
+          "total": 6
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": false,
+          "time": 7.14,
+          "why": "Inseguitore",
+          "collected": 7,
+          "total": 11
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": false,
+          "time": 8.86,
+          "why": "Inseguitore",
+          "collected": 5,
+          "total": 11
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": false,
+          "time": 8.73,
+          "why": "Inseguitore",
+          "collected": 5,
+          "total": 11
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": false,
+          "time": 18.17,
+          "why": "Ostacolo colpito",
+          "collected": 10,
+          "total": 11
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": false,
+          "time": 15.02,
+          "why": "Ostacolo colpito",
+          "collected": 8,
+          "total": 11
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": false,
+          "time": 10.79,
+          "why": "Ostacolo colpito",
+          "collected": 6,
+          "total": 11
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": false,
+          "time": 16.48,
+          "why": "Inseguitore",
+          "collected": 10,
+          "total": 11
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": false,
+          "time": 14.08,
+          "why": "Inseguitore",
+          "collected": 7,
+          "total": 11
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": true,
+          "time": 20.15,
+          "why": "ok",
+          "collected": 11,
+          "total": 11
+        }
+      ],
+      "time": 137.6
+    },
+    "180": {
+      "l": 180,
+      "sectorCount": 3,
+      "sectorsCompleted": 3,
+      "win": true,
+      "perfect": false,
+      "attempts": [
+        {
+          "sector": 1,
+          "entryType": 0,
+          "win": false,
+          "time": 30,
+          "why": "stalled",
+          "collected": 4,
+          "total": 7
+        },
+        {
+          "sector": 1,
+          "entryType": 0,
+          "win": false,
+          "time": 30,
+          "why": "stalled",
+          "collected": 4,
+          "total": 7
+        },
+        {
+          "sector": 1,
+          "entryType": 0,
+          "win": false,
+          "time": 30,
+          "why": "stalled",
+          "collected": 4,
+          "total": 7
+        },
+        {
+          "sector": 1,
+          "entryType": 0,
+          "win": true,
+          "time": 10.85,
+          "why": "ok",
+          "collected": 7,
+          "total": 7
+        },
+        {
+          "sector": 2,
+          "entryType": 0,
+          "win": true,
+          "time": 13.13,
+          "why": "ok",
+          "collected": 6,
+          "total": 6
+        },
+        {
+          "sector": 3,
+          "entryType": 0,
+          "win": true,
+          "time": 28.31,
+          "why": "ok",
+          "collected": 12,
+          "total": 12
+        }
+      ],
+      "time": 142.28
+    }
+  }
+}
