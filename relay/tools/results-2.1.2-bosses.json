@@ -1,0 +1,131 @@
+{
+  "engine": "1fda67dd794df3520d1ba41ad5c3ef18c549f436",
+  "simulator": "491f6ccd77de247dd2cef2424b789e1605a66560",
+  "attemptLimit": 6,
+  "results": {
+    "170": {
+      "novice": {
+        "wins": true,
+        "attempts": 1,
+        "last": {
+          "win": true,
+          "time": 28.99,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 31
+        }
+      },
+      "casual": {
+        "wins": true,
+        "attempts": 1,
+        "last": {
+          "win": true,
+          "time": 23.01,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 31
+        }
+      },
+      "medium": {
+        "wins": true,
+        "attempts": 1,
+        "last": {
+          "win": true,
+          "time": 19.26,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 31
+        }
+      },
+      "expert": {
+        "wins": true,
+        "attempts": 1,
+        "last": {
+          "win": true,
+          "time": 13.73,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 31
+        }
+      },
+      "elite": {
+        "wins": true,
+        "attempts": 1,
+        "last": {
+          "win": true,
+          "time": 12.79,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 31
+        }
+      }
+    },
+    "200": {
+      "novice": {
+        "wins": true,
+        "attempts": 1,
+        "last": {
+          "win": true,
+          "time": 31.91,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 32
+        }
+      },
+      "casual": {
+        "wins": true,
+        "attempts": 1,
+        "last": {
+          "win": true,
+          "time": 23.56,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 32
+        }
+      },
+      "medium": {
+        "wins": true,
+        "attempts": 3,
+        "last": {
+          "win": true,
+          "time": 19.01,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 32
+        }
+      },
+      "expert": {
+        "wins": true,
+        "attempts": 1,
+        "last": {
+          "win": true,
+          "time": 16.89,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 32
+        }
+      },
+      "elite": {
+        "wins": true,
+        "attempts": 1,
+        "last": {
+          "win": true,
+          "time": 14.04,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 32
+        }
+      }
+    }
+  }
+}
