@@ -1,21 +1,28 @@
-# RELAY — simulator and progression regression testing
+# RELAY — permanent simulation and regression tests
 
-The dependency-free Node.js simulator executes the physics and collision code from relay/index.html, using a minimal browser shim, without modifying campaign saves. Agents know map geometry and rules, use analog inputs, and do not use powers. Results are not human playtest data. Profiles are fixed across levels and differ in speed, input update period, noise, hesitation and planning clearance. A level is tested independently, with up to the specified attempts; the agent proceeds to the next even if unsuccessful. The default 90 s attempt cap and 25 s without progress limit prevent infinite tests. 
+The dependency-free Node.js simulator runs the embedded game physics, collision code and real campaign sector transitions via a minimal browser shim. Agents use analog inputs, know the field and the rules, and do not use powers or alter saves. Animation delays are excluded. Results are not human playtest data.
 
-## Run
-From repository root, Node.js:
+## Run (repository root)
+
 ```sh
+node relay/tools/test-sectors.cjs
 node relay/tools/simulator.cjs all 3 1 200
-node relay/tools/simulator.cjs medium 12 160 160
+node relay/tools/simulator.cjs expert 12 160 160
 ```
 
-JSON output includes successful levels, first-attempt wins, attempts, accumulated simulated seconds, per-world means and failures. The profiles are novice, casual, medium, expert, elite. A faster profile need not win more often: collisions increase with speed. The simulation does not measure phone sensor lag, human reaction time, actual rendering or perceived enjoyment.
+Profiles: novice, casual, medium, expert, elite. Their speed, steering update interval, noise, hesitation and planning margin remain fixed throughout the campaign. Each level is tested independently. Within a level, a successful sector carries the real marble into the next, and a failed sector retries from its entry checkpoint. If attempts are exhausted, the level is marked failed and the simulation proceeds to the next level. Default cap: 90 seconds per sector attempt, with a 25-second no-progress guard. Reported time includes failed attempts but excludes UI transitions. It is not full human campaign completion time.
 
-## Version 2.1.2
-Engine commit 1fda67dd794df3520d1ba41ad5c3ef18c549f436; simulator commit 491f6ccd77de247dd2cef2424b789e1605a66560.
-- results-2.1.2-novice-casual.json and results-2.1.2-medium-expert-elite.json: final five-profile benchmark.
-- results-2.1.2-bosses.json: targeted retest of redesigned levels 170 and 200.
-- results-2.1.1-targeted.json: prior stress tests of 160/170/186/200. Levels 160 and 186 are unchanged in 2.1.2 and were each completed by at least one agent with four attempts.
+## 3.0.1 Sectors Beta
 
-The three-attempt benchmark has 2 levels not won by any of the five profiles (160, 186). These are not proven impossible. More attempts produced wins on both. All 200 layouts therefore have at least one simulated win across the combined tests, but no single profile cleared all 200 within the standard attempt limit.
-The progression is longer and less spiky, but a 6–10 hour human campaign is not yet validated. Do not equate simulated aggregate time with campaign completion time.
+- Engine commit: 686e5f6e3475a79731735b8135e777f0e45ff065
+- Simulator commit: 38de02a087cfb0813bbd27c83a04a0705cb32273
+- 200 levels / 446 fields / 22 marble types / 20 final-sector bosses.
+- Field-count distribution: 45 levels with one field, 75 with two, 70 with three, 9 with four and the final level with five.
+- Structural tests check all 446 default-entry layouts, all 22 carry types on a representative level, checkpoint resume, once-per-level help, final boss chain and test-mode save isolation. These are state/geometry tests, not complete playthroughs.
+- Benchmark files: results-3.0.1-novice-casual.json and results-3.0.1-medium-expert-elite.json. 2,559 sector attempts, 2,118 sector clears, 916 level wins in 1,000 level trials; three attempts per sector. No single agent finished all 200 levels under that limit.
+- results-3.0.1-targeted.json: levels 160 and 180, the only levels missed by all profiles in the standard benchmark, were both completed by the expert with extended retries. All 200 levels therefore have at least one full simulated clear across the combined tests, not necessarily every possible carried-marble configuration.
+- Prior 2.1.1 and 2.1.2 benchmark JSONs remain available for comparison. Their one-field-per-level results are not directly comparable to sector attempt counts.
+
+The game preserves the existing unlocked level and cosmetics when migrating the v1 save on the same origin; old medals are archived, and the new sector campaign starts new medal/ghost records. The current sector checkpoint survives reloading via local storage. Arcade modes retain their one-field structure, except Ghost Race uses the sector campaign layout. Test navigation never saves campaign progress.
+
+Further human playtesting is required for phone sensor response, real rendering, readability, difficulty feel, and actual career duration.
