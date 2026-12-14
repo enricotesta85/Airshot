@@ -1,0 +1,423 @@
+{
+  "engine": "1fda67dd794df3520d1ba41ad5c3ef18c549f436",
+  "simulator": "491f6ccd77de247dd2cef2424b789e1605a66560",
+  "attemptLimit": 3,
+  "results": {
+    "novice": {
+      "levels": 200,
+      "wins": 184,
+      "first": 171,
+      "attempts": 251,
+      "seconds": 5294,
+      "wonSeconds": 3913.1,
+      "failures": [
+        {
+          "level": 90,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 150,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 160,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 166,
+          "reason": "Laser colpito"
+        },
+        {
+          "level": 174,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 177,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 180,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 183,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 184,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 185,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 186,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 187,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 188,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 190,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 195,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 196,
+          "reason": "Sequenza errata"
+        }
+      ],
+      "worlds": [
+        {
+          "world": 1,
+          "wins": 10,
+          "first": 10,
+          "seconds": 84,
+          "mean": 8.4
+        },
+        {
+          "world": 2,
+          "wins": 10,
+          "first": 10,
+          "seconds": 86,
+          "mean": 8.6
+        },
+        {
+          "world": 3,
+          "wins": 10,
+          "first": 10,
+          "seconds": 117,
+          "mean": 11.7
+        },
+        {
+          "world": 4,
+          "wins": 10,
+          "first": 10,
+          "seconds": 118,
+          "mean": 11.8
+        },
+        {
+          "world": 5,
+          "wins": 10,
+          "first": 10,
+          "seconds": 155,
+          "mean": 15.5
+        },
+        {
+          "world": 6,
+          "wins": 10,
+          "first": 10,
+          "seconds": 143,
+          "mean": 14.3
+        },
+        {
+          "world": 7,
+          "wins": 10,
+          "first": 9,
+          "seconds": 202,
+          "mean": 16.8
+        },
+        {
+          "world": 8,
+          "wins": 10,
+          "first": 9,
+          "seconds": 180,
+          "mean": 17.1
+        },
+        {
+          "world": 9,
+          "wins": 9,
+          "first": 9,
+          "seconds": 211,
+          "mean": 18.8
+        },
+        {
+          "world": 10,
+          "wins": 10,
+          "first": 10,
+          "seconds": 197,
+          "mean": 19.7
+        },
+        {
+          "world": 11,
+          "wins": 10,
+          "first": 10,
+          "seconds": 198,
+          "mean": 19.8
+        },
+        {
+          "world": 12,
+          "wins": 10,
+          "first": 10,
+          "seconds": 226,
+          "mean": 22.6
+        },
+        {
+          "world": 13,
+          "wins": 10,
+          "first": 10,
+          "seconds": 242,
+          "mean": 24.2
+        },
+        {
+          "world": 14,
+          "wins": 10,
+          "first": 9,
+          "seconds": 298,
+          "mean": 26.6
+        },
+        {
+          "world": 15,
+          "wins": 9,
+          "first": 6,
+          "seconds": 392,
+          "mean": 29.6
+        },
+        {
+          "world": 16,
+          "wins": 9,
+          "first": 8,
+          "seconds": 457,
+          "mean": 36.8
+        },
+        {
+          "world": 17,
+          "wins": 9,
+          "first": 8,
+          "seconds": 549,
+          "mean": 40.4
+        },
+        {
+          "world": 18,
+          "wins": 7,
+          "first": 5,
+          "seconds": 497,
+          "mean": 30.2
+        },
+        {
+          "world": 19,
+          "wins": 3,
+          "first": 3,
+          "seconds": 461,
+          "mean": 32.8
+        },
+        {
+          "world": 20,
+          "wins": 8,
+          "first": 5,
+          "seconds": 481,
+          "mean": 37.9
+        }
+      ]
+    },
+    "casual": {
+      "levels": 200,
+      "wins": 188,
+      "first": 179,
+      "attempts": 234,
+      "seconds": 3531.4,
+      "wonSeconds": 2949.4,
+      "failures": [
+        {
+          "level": 50,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 160,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 164,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 166,
+          "reason": "Laser colpito"
+        },
+        {
+          "level": 174,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 180,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 184,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 186,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 187,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 194,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 195,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 196,
+          "reason": "Ostacolo colpito"
+        }
+      ],
+      "worlds": [
+        {
+          "world": 1,
+          "wins": 10,
+          "first": 10,
+          "seconds": 65,
+          "mean": 6.5
+        },
+        {
+          "world": 2,
+          "wins": 10,
+          "first": 10,
+          "seconds": 64,
+          "mean": 6.4
+        },
+        {
+          "world": 3,
+          "wins": 10,
+          "first": 10,
+          "seconds": 87,
+          "mean": 8.7
+        },
+        {
+          "world": 4,
+          "wins": 10,
+          "first": 10,
+          "seconds": 88,
+          "mean": 8.8
+        },
+        {
+          "world": 5,
+          "wins": 9,
+          "first": 9,
+          "seconds": 137,
+          "mean": 11.6
+        },
+        {
+          "world": 6,
+          "wins": 10,
+          "first": 10,
+          "seconds": 109,
+          "mean": 10.9
+        },
+        {
+          "world": 7,
+          "wins": 10,
+          "first": 10,
+          "seconds": 120,
+          "mean": 12
+        },
+        {
+          "world": 8,
+          "wins": 10,
+          "first": 9,
+          "seconds": 136,
+          "mean": 12.9
+        },
+        {
+          "world": 9,
+          "wins": 10,
+          "first": 10,
+          "seconds": 141,
+          "mean": 14.1
+        },
+        {
+          "world": 10,
+          "wins": 10,
+          "first": 10,
+          "seconds": 142,
+          "mean": 14.2
+        },
+        {
+          "world": 11,
+          "wins": 10,
+          "first": 9,
+          "seconds": 151,
+          "mean": 14.6
+        },
+        {
+          "world": 12,
+          "wins": 10,
+          "first": 8,
+          "seconds": 204,
+          "mean": 16.5
+        },
+        {
+          "world": 13,
+          "wins": 10,
+          "first": 10,
+          "seconds": 176,
+          "mean": 17.6
+        },
+        {
+          "world": 14,
+          "wins": 10,
+          "first": 10,
+          "seconds": 194,
+          "mean": 19.4
+        },
+        {
+          "world": 15,
+          "wins": 10,
+          "first": 9,
+          "seconds": 225,
+          "mean": 21.2
+        },
+        {
+          "world": 16,
+          "wins": 9,
+          "first": 9,
+          "seconds": 253,
+          "mean": 24.4
+        },
+        {
+          "world": 17,
+          "wins": 8,
+          "first": 8,
+          "seconds": 335,
+          "mean": 29.6
+        },
+        {
+          "world": 18,
+          "wins": 8,
+          "first": 7,
+          "seconds": 271,
+          "mean": 22.6
+        },
+        {
+          "world": 19,
+          "wins": 7,
+          "first": 5,
+          "seconds": 315,
+          "mean": 27.2
+        },
+        {
+          "world": 20,
+          "wins": 7,
+          "first": 6,
+          "seconds": 319,
+          "mean": 25.8
+        }
+      ]
+    }
+  }
+}
