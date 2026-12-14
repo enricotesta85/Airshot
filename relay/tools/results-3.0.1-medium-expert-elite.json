@@ -1,0 +1,916 @@
+{
+  "engine": "686e5f6e3475a79731735b8135e777f0e45ff065",
+  "simulator": "38de02a087cfb0813bbd27c83a04a0705cb32273",
+  "attemptLimitPerSector": 3,
+  "results": {
+    "medium": {
+      "levels": 200,
+      "wins": 178,
+      "first": 146,
+      "fields": 446,
+      "clearedFields": 417,
+      "attemptedFields": 439,
+      "firstFields": 376,
+      "attempts": 531,
+      "seconds": 5684.5,
+      "wonSeconds": 4453.8,
+      "failures": [
+        {
+          "level": 79,
+          "sector": 2,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 110,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 114,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 144,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 148,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 150,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 154,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 160,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 164,
+          "sector": 1,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 165,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 166,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 175,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 180,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 185,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 186,
+          "sector": 4,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 190,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 193,
+          "sector": 2,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 194,
+          "sector": 1,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 195,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 196,
+          "sector": 4,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 198,
+          "sector": 4,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 199,
+          "sector": 3,
+          "entryType": 5,
+          "reason": "Ostacolo colpito"
+        }
+      ],
+      "worlds": [
+        {
+          "world": 1,
+          "wins": 10,
+          "first": 10,
+          "fields": 10,
+          "clearedFields": 10,
+          "seconds": 50,
+          "mean": 5
+        },
+        {
+          "world": 2,
+          "wins": 10,
+          "first": 10,
+          "fields": 10,
+          "clearedFields": 10,
+          "seconds": 49,
+          "mean": 4.9
+        },
+        {
+          "world": 3,
+          "wins": 10,
+          "first": 10,
+          "fields": 10,
+          "clearedFields": 10,
+          "seconds": 68,
+          "mean": 6.8
+        },
+        {
+          "world": 4,
+          "wins": 10,
+          "first": 9,
+          "fields": 15,
+          "clearedFields": 15,
+          "seconds": 107,
+          "mean": 10.7
+        },
+        {
+          "world": 5,
+          "wins": 10,
+          "first": 9,
+          "fields": 15,
+          "clearedFields": 15,
+          "seconds": 121,
+          "mean": 12.1
+        },
+        {
+          "world": 6,
+          "wins": 10,
+          "first": 9,
+          "fields": 15,
+          "clearedFields": 15,
+          "seconds": 119,
+          "mean": 11.9
+        },
+        {
+          "world": 7,
+          "wins": 10,
+          "first": 10,
+          "fields": 20,
+          "clearedFields": 20,
+          "seconds": 163,
+          "mean": 16.3
+        },
+        {
+          "world": 8,
+          "wins": 9,
+          "first": 9,
+          "fields": 20,
+          "clearedFields": 19,
+          "seconds": 186,
+          "mean": 18.1
+        },
+        {
+          "world": 9,
+          "wins": 10,
+          "first": 8,
+          "fields": 20,
+          "clearedFields": 20,
+          "seconds": 206,
+          "mean": 20.6
+        },
+        {
+          "world": 10,
+          "wins": 10,
+          "first": 10,
+          "fields": 20,
+          "clearedFields": 20,
+          "seconds": 196,
+          "mean": 19.6
+        },
+        {
+          "world": 11,
+          "wins": 9,
+          "first": 8,
+          "fields": 25,
+          "clearedFields": 24,
+          "seconds": 259,
+          "mean": 24.7
+        },
+        {
+          "world": 12,
+          "wins": 9,
+          "first": 8,
+          "fields": 25,
+          "clearedFields": 24,
+          "seconds": 273,
+          "mean": 26.6
+        },
+        {
+          "world": 13,
+          "wins": 10,
+          "first": 10,
+          "fields": 25,
+          "clearedFields": 25,
+          "seconds": 287,
+          "mean": 28.7
+        },
+        {
+          "world": 14,
+          "wins": 10,
+          "first": 7,
+          "fields": 25,
+          "clearedFields": 25,
+          "seconds": 372,
+          "mean": 37.2
+        },
+        {
+          "world": 15,
+          "wins": 7,
+          "first": 6,
+          "fields": 30,
+          "clearedFields": 27,
+          "seconds": 432,
+          "mean": 38.2
+        },
+        {
+          "world": 16,
+          "wins": 8,
+          "first": 4,
+          "fields": 30,
+          "clearedFields": 28,
+          "seconds": 500,
+          "mean": 50.5
+        },
+        {
+          "world": 17,
+          "wins": 7,
+          "first": 5,
+          "fields": 30,
+          "clearedFields": 25,
+          "seconds": 554,
+          "mean": 51.3
+        },
+        {
+          "world": 18,
+          "wins": 8,
+          "first": 0,
+          "fields": 30,
+          "clearedFields": 28,
+          "seconds": 523,
+          "mean": 52.2
+        },
+        {
+          "world": 19,
+          "wins": 7,
+          "first": 1,
+          "fields": 35,
+          "clearedFields": 31,
+          "seconds": 690,
+          "mean": 63.8
+        },
+        {
+          "world": 20,
+          "wins": 4,
+          "first": 3,
+          "fields": 36,
+          "clearedFields": 26,
+          "seconds": 528,
+          "mean": 48.6
+        }
+      ],
+      "nonNormalEntries": 54
+    },
+    "expert": {
+      "levels": 200,
+      "wins": 184,
+      "first": 162,
+      "fields": 446,
+      "clearedFields": 426,
+      "attemptedFields": 442,
+      "firstFields": 400,
+      "attempts": 504,
+      "seconds": 4700.7,
+      "wonSeconds": 3998.5,
+      "failures": [
+        {
+          "level": 78,
+          "sector": 2,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 79,
+          "sector": 2,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 114,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 120,
+          "sector": 2,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 146,
+          "sector": 2,
+          "entryType": 0,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 160,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 178,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 180,
+          "sector": 1,
+          "entryType": 0,
+          "reason": "stalled"
+        },
+        {
+          "level": 184,
+          "sector": 4,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 186,
+          "sector": 4,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 188,
+          "sector": 4,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 189,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 195,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 196,
+          "sector": 4,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 197,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 199,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Laser colpito"
+        }
+      ],
+      "worlds": [
+        {
+          "world": 1,
+          "wins": 10,
+          "first": 10,
+          "fields": 10,
+          "clearedFields": 10,
+          "seconds": 40,
+          "mean": 4
+        },
+        {
+          "world": 2,
+          "wins": 10,
+          "first": 10,
+          "fields": 10,
+          "clearedFields": 10,
+          "seconds": 39,
+          "mean": 3.9
+        },
+        {
+          "world": 3,
+          "wins": 10,
+          "first": 10,
+          "fields": 10,
+          "clearedFields": 10,
+          "seconds": 52,
+          "mean": 5.2
+        },
+        {
+          "world": 4,
+          "wins": 10,
+          "first": 9,
+          "fields": 15,
+          "clearedFields": 15,
+          "seconds": 90,
+          "mean": 9
+        },
+        {
+          "world": 5,
+          "wins": 10,
+          "first": 10,
+          "fields": 15,
+          "clearedFields": 15,
+          "seconds": 97,
+          "mean": 9.7
+        },
+        {
+          "world": 6,
+          "wins": 10,
+          "first": 10,
+          "fields": 15,
+          "clearedFields": 15,
+          "seconds": 98,
+          "mean": 9.8
+        },
+        {
+          "world": 7,
+          "wins": 10,
+          "first": 10,
+          "fields": 20,
+          "clearedFields": 20,
+          "seconds": 129,
+          "mean": 12.9
+        },
+        {
+          "world": 8,
+          "wins": 8,
+          "first": 7,
+          "fields": 20,
+          "clearedFields": 18,
+          "seconds": 162,
+          "mean": 14.5
+        },
+        {
+          "world": 9,
+          "wins": 10,
+          "first": 10,
+          "fields": 20,
+          "clearedFields": 20,
+          "seconds": 147,
+          "mean": 14.7
+        },
+        {
+          "world": 10,
+          "wins": 10,
+          "first": 9,
+          "fields": 20,
+          "clearedFields": 20,
+          "seconds": 173,
+          "mean": 17.3
+        },
+        {
+          "world": 11,
+          "wins": 10,
+          "first": 9,
+          "fields": 25,
+          "clearedFields": 25,
+          "seconds": 230,
+          "mean": 23
+        },
+        {
+          "world": 12,
+          "wins": 8,
+          "first": 7,
+          "fields": 25,
+          "clearedFields": 22,
+          "seconds": 205,
+          "mean": 19.2
+        },
+        {
+          "world": 13,
+          "wins": 10,
+          "first": 9,
+          "fields": 25,
+          "clearedFields": 25,
+          "seconds": 243,
+          "mean": 24.3
+        },
+        {
+          "world": 14,
+          "wins": 10,
+          "first": 9,
+          "fields": 25,
+          "clearedFields": 25,
+          "seconds": 287,
+          "mean": 28.7
+        },
+        {
+          "world": 15,
+          "wins": 9,
+          "first": 6,
+          "fields": 30,
+          "clearedFields": 28,
+          "seconds": 368,
+          "mean": 37.6
+        },
+        {
+          "world": 16,
+          "wins": 9,
+          "first": 7,
+          "fields": 30,
+          "clearedFields": 29,
+          "seconds": 396,
+          "mean": 39.2
+        },
+        {
+          "world": 17,
+          "wins": 10,
+          "first": 8,
+          "fields": 30,
+          "clearedFields": 30,
+          "seconds": 448,
+          "mean": 44.8
+        },
+        {
+          "world": 18,
+          "wins": 8,
+          "first": 6,
+          "fields": 30,
+          "clearedFields": 26,
+          "seconds": 434,
+          "mean": 39.8
+        },
+        {
+          "world": 19,
+          "wins": 6,
+          "first": 2,
+          "fields": 35,
+          "clearedFields": 31,
+          "seconds": 537,
+          "mean": 48.8
+        },
+        {
+          "world": 20,
+          "wins": 6,
+          "first": 4,
+          "fields": 36,
+          "clearedFields": 32,
+          "seconds": 526,
+          "mean": 58.8
+        }
+      ],
+      "nonNormalEntries": 52
+    },
+    "elite": {
+      "levels": 200,
+      "wins": 185,
+      "first": 169,
+      "fields": 446,
+      "clearedFields": 424,
+      "attemptedFields": 439,
+      "firstFields": 405,
+      "attempts": 491,
+      "seconds": 4624.5,
+      "wonSeconds": 3875.8,
+      "failures": [
+        {
+          "level": 79,
+          "sector": 2,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 105,
+          "sector": 1,
+          "entryType": 0,
+          "reason": "stalled"
+        },
+        {
+          "level": 144,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 160,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 166,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Laser colpito"
+        },
+        {
+          "level": 174,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 178,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 180,
+          "sector": 1,
+          "entryType": 0,
+          "reason": "stalled"
+        },
+        {
+          "level": 185,
+          "sector": 1,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 190,
+          "sector": 4,
+          "entryType": 0,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 191,
+          "sector": 1,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 193,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 195,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 197,
+          "sector": 3,
+          "entryType": 0,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 199,
+          "sector": 3,
+          "entryType": 5,
+          "reason": "Ostacolo colpito"
+        }
+      ],
+      "worlds": [
+        {
+          "world": 1,
+          "wins": 10,
+          "first": 10,
+          "fields": 10,
+          "clearedFields": 10,
+          "seconds": 33,
+          "mean": 3.3
+        },
+        {
+          "world": 2,
+          "wins": 10,
+          "first": 10,
+          "fields": 10,
+          "clearedFields": 10,
+          "seconds": 34,
+          "mean": 3.4
+        },
+        {
+          "world": 3,
+          "wins": 10,
+          "first": 10,
+          "fields": 10,
+          "clearedFields": 10,
+          "seconds": 45,
+          "mean": 4.5
+        },
+        {
+          "world": 4,
+          "wins": 10,
+          "first": 9,
+          "fields": 15,
+          "clearedFields": 15,
+          "seconds": 104,
+          "mean": 10.4
+        },
+        {
+          "world": 5,
+          "wins": 10,
+          "first": 10,
+          "fields": 15,
+          "clearedFields": 15,
+          "seconds": 90,
+          "mean": 9
+        },
+        {
+          "world": 6,
+          "wins": 10,
+          "first": 10,
+          "fields": 15,
+          "clearedFields": 15,
+          "seconds": 85,
+          "mean": 8.5
+        },
+        {
+          "world": 7,
+          "wins": 10,
+          "first": 9,
+          "fields": 20,
+          "clearedFields": 20,
+          "seconds": 142,
+          "mean": 14.2
+        },
+        {
+          "world": 8,
+          "wins": 9,
+          "first": 9,
+          "fields": 20,
+          "clearedFields": 19,
+          "seconds": 136,
+          "mean": 13.2
+        },
+        {
+          "world": 9,
+          "wins": 10,
+          "first": 10,
+          "fields": 20,
+          "clearedFields": 20,
+          "seconds": 133,
+          "mean": 13.3
+        },
+        {
+          "world": 10,
+          "wins": 10,
+          "first": 9,
+          "fields": 20,
+          "clearedFields": 20,
+          "seconds": 158,
+          "mean": 15.8
+        },
+        {
+          "world": 11,
+          "wins": 9,
+          "first": 8,
+          "fields": 25,
+          "clearedFields": 23,
+          "seconds": 273,
+          "mean": 20.6
+        },
+        {
+          "world": 12,
+          "wins": 10,
+          "first": 9,
+          "fields": 25,
+          "clearedFields": 25,
+          "seconds": 247,
+          "mean": 24.7
+        },
+        {
+          "world": 13,
+          "wins": 10,
+          "first": 10,
+          "fields": 25,
+          "clearedFields": 25,
+          "seconds": 224,
+          "mean": 22.4
+        },
+        {
+          "world": 14,
+          "wins": 10,
+          "first": 10,
+          "fields": 25,
+          "clearedFields": 25,
+          "seconds": 276,
+          "mean": 27.6
+        },
+        {
+          "world": 15,
+          "wins": 9,
+          "first": 7,
+          "fields": 30,
+          "clearedFields": 29,
+          "seconds": 334,
+          "mean": 32.7
+        },
+        {
+          "world": 16,
+          "wins": 9,
+          "first": 7,
+          "fields": 30,
+          "clearedFields": 29,
+          "seconds": 402,
+          "mean": 40
+        },
+        {
+          "world": 17,
+          "wins": 9,
+          "first": 6,
+          "fields": 30,
+          "clearedFields": 29,
+          "seconds": 496,
+          "mean": 46.3
+        },
+        {
+          "world": 18,
+          "wins": 7,
+          "first": 6,
+          "fields": 30,
+          "clearedFields": 25,
+          "seconds": 397,
+          "mean": 34.3
+        },
+        {
+          "world": 19,
+          "wins": 8,
+          "first": 7,
+          "fields": 35,
+          "clearedFields": 31,
+          "seconds": 477,
+          "mean": 47.4
+        },
+        {
+          "world": 20,
+          "wins": 5,
+          "first": 3,
+          "fields": 36,
+          "clearedFields": 29,
+          "seconds": 539,
+          "mean": 62
+        }
+      ],
+      "nonNormalEntries": 51
+    }
+  }
+}
