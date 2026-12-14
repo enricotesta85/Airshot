@@ -5,8 +5,8 @@ const PROFILES={
  novice:{speed:105,margin:12,interval:36,noise:.52,hesitation:.40},
  casual:{speed:140,margin:9,interval:28,noise:.34,hesitation:.25},
  medium:{speed:175,margin:7,interval:22,noise:.21,hesitation:.14},
- expert:{speed:220,margin:5,interval:15,noise:.12,hesitation:.06},
- elite:{speed:270,margin:4,interval:10,noise:.06,hesitation:0}
+ expert:{speed:220,margin:8,interval:15,noise:.12,hesitation:.06},
+ elite:{speed:270,margin:9,interval:10,noise:.06,hesitation:0}
 };
 const SHIM=`
 const performance={now:()=>1000};const elements=new Map();const context=new Proxy({}, {get(t,k){return k in t?t[k]:(...a)=>k==='createRadialGradient'?{addColorStop(){}}:undefined}});const board={getBoundingClientRect(){return {width:360,height:560,left:0,top:0}}};function el(id){if(!elements.has(id))elements.set(id,{style:{},parentElement:board,classList:{add(){},remove(){},toggle(){}},dataset:{},getBoundingClientRect(){return board.getBoundingClientRect()},getContext(){return context},replaceChildren(){},append(){},addEventListener(){},querySelectorAll(){return []}});return elements.get(id)}const document={getElementById:el,querySelectorAll(){return []},createElement:()=>el(Math.random()),addEventListener(){}},window={addEventListener(){},screen:{orientation:{angle:0}},devicePixelRatio:1},navigator={},localStorage={getItem(){return null},setItem(){}},ResizeObserver=class{observe(){}},requestAnimationFrame=()=>{};
@@ -18,7 +18,7 @@ function plan(target,margin){
  const r=active.r,obs=[];
  for(const b of field.balls)if(b!==active&&b!==target&&b!==grace&&!(b.state==='spent'&&(active.type===9||b.type===9||phasePower>0)))obs.push({x:b.x,y:b.y,r:b.r+r+margin});
  for(const h of field.hazards)if(h.visible&&phasePower<=0){obs.push({x:h.x,y:h.y,r:h.r+r+margin+(h.kind==='fixed'?0:7)});if(active.type===16)obs.push({x:W-h.x,y:H-h.y,r:h.r+r+margin+7})}
- if(field.hunter&&phasePower<=0)obs.push({...field.hunter,r:field.hunter.r+r+margin+10});
+ if(field.hunter&&roundElapsed>2.5&&phasePower<=0)obs.push({...field.hunter,r:field.hunter.r+r+margin+10});
  if(portalCooldown===0)for(const p of field.portals)obs.push({...p,r:p.r+4});
  const walls=field.walls.filter(w=>!w.removed&&!(w.kind==='gate'&&switched)&&!(w.kind==='laser'&&Math.sin(roundElapsed*2)<0)&&!(w.kind==='oneway'&&target.y<active.y));
  const inset=field.rule==='collapse'?Math.min(24,Math.max(0,roundElapsed-12)*.45):0;
@@ -43,6 +43,8 @@ function choose(rand,attempt){let idle=field.balls.filter(b=>b.state==='idle');
 function command(p,target,profile,rand){let dx=p.x-active.x,dy=p.y-active.y,d=Math.hypot(dx,dy),typ=active.type,t=typ===12?[0,1,2,4,11][Math.floor(activeAge/5)%5]:typ;let cap=typ===2?460:typ===14?260:typ===15?370:typ===11?375:340;
  let desired=Math.min(profile.speed, Math.max(42,d*(typ===11?2.3:typ===3?3:5)));
  if(field.rule==='impact'&&target.order===2){let strong=field.stage%2;desired=strong?Math.max((field.impactMin||145)+65,desired):Math.min(78,desired)}
+ // Skilled players brake proactively near non-target marbles and obstacles.
+ if(profile.interval<=22&&!(field.rule==='impact'&&target.order===2&&field.stage%2)){let clearance=Infinity;for(const b of field.balls){if(b===active||b===target||b===grace||b.state==='spent'&&(typ===9||b.type===9))continue;clearance=Math.min(clearance,dist(active,b)-active.r-b.r)}for(const b of field.hazards){if(!b.visible)continue;clearance=Math.min(clearance,dist(active,b)-active.r-b.r);if(typ===16)clearance=Math.min(clearance,dist(twinPoint(),b)-active.r-b.r)}for(const w of field.walls){if(w.removed||w.kind==='gate'&&switched)continue;clearance=Math.min(clearance,Math.hypot(active.x-clamp(active.x,w.x,w.x+w.w),active.y-clamp(active.y,w.y,w.y+w.h))-active.r)}if(clearance<55)desired=Math.min(desired,Math.max(72,90+clearance*2.7))}
  if(typ===6)desired=Math.max(desired,cap*.35);
  let x=dx/(d||1)*desired/cap,y=dy/(d||1)*desired/cap;let k=typ===11?.36:typ===3?.18:.10;x-=vx/cap*k;y-=vy/cap*k;
  const f=evolutionForce(active);x-=f.x;y-=f.y;
