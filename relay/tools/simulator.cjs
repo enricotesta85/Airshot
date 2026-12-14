@@ -1,6 +1,6 @@
 /* RELAY simulator — runs the real embedded engine with a headless browser shim.
    Usage: node relay/tools/simulator.cjs [profile|all] [attempts=3] [start=1] [end=200]
-   No dependencies. Does not change saves, skip collisions, or use powers. */
+   No dependencies. Uses real sector transitions and retries; no saves, collision bypasses or powers. */
 const PROFILES={
  novice:{speed:105,margin:12,interval:36,noise:.52,hesitation:.40},
  casual:{speed:140,margin:9,interval:28,noise:.34,hesitation:.25},
@@ -52,9 +52,11 @@ function command(p,target,profile,rand){let dx=p.x-active.x,dy=p.y-active.y,d=Ma
  if(field.rule==='gravity'){let a=-Math.floor(roundElapsed/9)%4*Math.PI/2;[x,y]=[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
  if(t===1){x=-x;y=-y}if(t===4)[x,y]=[y,-x];let a=(rand()-.5)*profile.noise;[x,y]=[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];let m=Math.hypot(x,y);if(m>1){x/=m;y/=m}return{x,y}
 }
-function play(l,attempt,profile){level=l;round=1;score=elapsed=0;setup();state='running';result=null;why='timeout';let rand=rng(l*8191+attempt*9929+11),target=null,p=null,lastActive=null,lastPlan=-999,delay=0,lastProgress=0,stuck=0;let interval=profile.interval;
+function playSector(l,attempt,profile){
+ const initialSector=sector,beginTime=elapsed,beginType=active.type;transitionLeft=0;state='running';result=null;why='timeout';
+ let rand=rng(l*8191+initialSector*104729+attempt*9929+11),target=null,p=null,lastActive=null,lastPlan=-999,delay=0,lastProgress=0,stuck=0;let interval=profile.interval;
  const budget=options.limit||90;
- for(let tick=0;tick<120*budget&&state==='running';tick++){
+ for(let tick=0;tick<120*budget&&state==='running'&&sector===initialSector;tick++){
   if(active!==lastActive){lastActive=active;target=null;delay=Math.round(profile.hesitation*120);lastPlan=-999}
   if(delay>0){delay--;joystick={x:0,y:0}}else if(tick%interval===0||!target||target.state==='active'||target.done){
    let next=choose(rand,attempt);let changed=next!==target;target=next;if(changed||tick-lastPlan>=Math.max(interval,28)||!p){p=plan(target,Math.max(2,profile.margin-attempt*2));lastPlan=tick}
@@ -63,10 +65,26 @@ function play(l,attempt,profile){level=l;round=1;score=elapsed=0;setup();state='
   if(tick%120===0){let metric=collected+(field.checkpoints?.filter(c=>c.done).length||0);if(metric>lastProgress){lastProgress=metric;stuck=0}else stuck++;if(stuck>25){why='stalled';break}}
   step(1/120)
  }
- return{win:result===true,time:Math.round(elapsed*100)/100,why:result===true?'ok':why,collected,total,target:field.target}
+ const win=result===true||sector>initialSector;
+ return{sector:initialSector,entryType:beginType,win,time:Math.round((elapsed-beginTime)*100)/100,why:win?'ok':why,collected,total}
 }
-let rows=[];for(let l=options.start||1;l<=(options.end||200);l++){let attempts=[];for(let a=0;a<options.attempts;a++){let x=play(l,a,options.profile);attempts.push(x);if(x.win)break}rows.push({l,attempts})}return rows;
+let rows=[];
+for(let l=options.start||1;l<=(options.end||200);l++){
+ level=l;round=1;score=elapsed=0;initSectors();setup();state='running';
+ let attempts=[],completed=0;
+ for(let k=1;k<=sectorCount;k++){
+  let passed=false;
+  for(let a=0;a<options.attempts;a++){
+   let x=playSector(l,a,options.profile);attempts.push(x);if(x.win){completed++;passed=true;break}
+   if(a+1<options.attempts){state='over';levelRetries++;restart();transitionLeft=0}
+  }
+  if(!passed)break
+ }
+ rows.push({l,sectorCount,sectorsCompleted:completed,win:completed===sectorCount,perfect:completed===sectorCount&&attempts.every(x=>x.win),attempts,time:Math.round(elapsed*100)/100})
 }
+return rows;
+}
+
 function simulate(html,opts={}){
  const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
  const name=opts.profile||'medium';if(!PROFILES[name])throw Error('unknown profile '+name);
@@ -75,9 +93,10 @@ function simulate(html,opts={}){
  return rows;
 }
 function summarize(rows){
- let wins=0,first=0,attempts=0,seconds=0,wonSeconds=0,failures=[],worlds=[];
- for(let i=0;i<rows.length;i++){let r=rows[i],a=r.attempts,last=a[a.length-1];attempts+=a.length;seconds+=a.reduce((s,v)=>s+v.time,0);if(last.win){wins++;wonSeconds+=last.time;if(a[0].win)first++}else failures.push({level:r.l,reason:last.why})}
- for(let i=0;i<20;i++){let rs=rows.filter(r=>Math.floor((r.l-1)/10)===i);if(!rs.length)continue;let w=rs.filter(r=>r.attempts.at(-1).win);worlds.push({world:i+1,wins:w.length,first:rs.filter(r=>r.attempts[0].win).length,seconds:Math.round(rs.reduce((s,r)=>s+r.attempts.reduce((t,a)=>t+a.time,0),0)),mean:w.length?+(w.reduce((s,r)=>s+r.attempts.at(-1).time,0)/w.length).toFixed(1):null})}
- return{levels:rows.length,wins,first,attempts,seconds:+seconds.toFixed(1),wonSeconds:+wonSeconds.toFixed(1),failures,worlds}
+ let wins=0,first=0,attempts=0,seconds=0,wonSeconds=0,failures=[],worlds=[],fields=0,clearedFields=0,firstFields=0,attemptedFields=0;
+ for(const r of rows){let a=r.attempts,last=a[a.length-1];attempts+=a.length;seconds+=r.time;fields+=r.sectorCount;clearedFields+=r.sectorsCompleted;attemptedFields+=new Set(a.map(x=>x.sector)).size;firstFields+=a.filter((x,i)=>x.win&&(i===0||a[i-1].sector!==x.sector)).length;if(r.win){wins++;wonSeconds+=r.time;if(r.perfect)first++}else failures.push({level:r.l,sector:last.sector,entryType:last.entryType,reason:last.why})}
+ for(let i=0;i<20;i++){let rs=rows.filter(r=>Math.floor((r.l-1)/10)===i);if(!rs.length)continue;let w=rs.filter(r=>r.win);worlds.push({world:i+1,wins:w.length,first:rs.filter(r=>r.perfect).length,fields:rs.reduce((s,r)=>s+r.sectorCount,0),clearedFields:rs.reduce((s,r)=>s+r.sectorsCompleted,0),seconds:Math.round(rs.reduce((s,r)=>s+r.time,0)),mean:w.length?+(w.reduce((s,r)=>s+r.time,0)/w.length).toFixed(1):null})}
+ return{levels:rows.length,wins,first,fields,clearedFields,attemptedFields,firstFields,attempts,seconds:+seconds.toFixed(1),wonSeconds:+wonSeconds.toFixed(1),failures,worlds}
 }
+
 if(typeof module!=='undefined'){module.exports={simulate,summarize,PROFILES};if(require.main===module){const fs=require('node:fs'),path=require('node:path'),html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),name=process.argv[2]||'all',attempts=Number(process.argv[3]||3),start=Number(process.argv[4]||1),end=Number(process.argv[5]||200);const out={};for(const p of name==='all'?Object.keys(PROFILES):[name])out[p]=summarize(simulate(html,{profile:p,attempts,start,end}));console.log(JSON.stringify(out,null,2))}}
