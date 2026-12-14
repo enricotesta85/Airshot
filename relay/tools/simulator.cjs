@@ -54,7 +54,7 @@ function command(p,target,profile,rand){let dx=p.x-active.x,dy=p.y-active.y,d=Ma
 }
 function playSector(l,attempt,profile){
  const initialSector=sector,beginTime=elapsed,beginType=active.type,beginTotal=total;transitionLeft=0;state='running';result=null;why='timeout';
- let rand=rng(l*8191+(initialSector-1)*104729+attempt*9929+11),target=null,p=null,lastActive=null,lastPlan=-999,delay=0,lastProgress=0,stuck=0;let interval=profile.interval;
+ let rand=rng(l*8191+(initialSector-1)*104729+attempt*9929+11+(options.seedOffset||0)*65537),target=null,p=null,lastActive=null,lastPlan=-999,delay=0,lastProgress=0,stuck=0;let interval=profile.interval;
  const budget=options.limit||90;
  for(let tick=0;tick<120*budget&&state==='running'&&sector===initialSector;tick++){
   if(active!==lastActive){lastActive=active;target=null;delay=Math.round(profile.hesitation*120);lastPlan=-999}
@@ -69,7 +69,7 @@ function playSector(l,attempt,profile){
  return{sector:initialSector,entryType:beginType,win,time:Math.round((elapsed-beginTime)*100)/100,why:win?'ok':why,collected:win?beginTotal:collected,total:beginTotal}
 }
 let rows=[];
-for(let l=options.start||1;l<=(options.end||200);l++){
+for(let l of (options.levels||Array.from({length:(options.end||200)-(options.start||1)+1},(_,i)=>(options.start||1)+i))){
  level=l;round=1;score=elapsed=0;initSectors();setup();state='running';
  let attempts=[],completed=0;
  for(let k=1;k<=sectorCount;k++){
