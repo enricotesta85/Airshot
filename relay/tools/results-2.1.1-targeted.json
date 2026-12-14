@@ -1,0 +1,171 @@
+{
+  "engine": "2890404b0c0348059a0c18089172489c2bf0c33c",
+  "simulator": "491f6ccd77de247dd2cef2424b789e1605a66560",
+  "attemptLimit": 12,
+  "results": {
+    "160": {
+      "medium": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 106.7,
+        "last": {
+          "win": false,
+          "time": 11.67,
+          "why": "Inseguitore",
+          "collected": 7,
+          "total": 11,
+          "target": 40
+        }
+      },
+      "expert": {
+        "wins": true,
+        "attempts": 4,
+        "seconds": 63,
+        "last": {
+          "win": true,
+          "time": 20.57,
+          "why": "ok",
+          "collected": 11,
+          "total": 11,
+          "target": 40
+        }
+      },
+      "elite": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 134.4,
+        "last": {
+          "win": false,
+          "time": 13.45,
+          "why": "Inseguitore",
+          "collected": 8,
+          "total": 11,
+          "target": 40
+        }
+      }
+    },
+    "170": {
+      "medium": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 75.9,
+        "last": {
+          "win": false,
+          "time": 4.54,
+          "why": "Sequenza errata",
+          "collected": 2,
+          "total": 12,
+          "target": 45
+        }
+      },
+      "expert": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 90,
+        "last": {
+          "win": false,
+          "time": 5.55,
+          "why": "Inseguitore",
+          "collected": 2,
+          "total": 12,
+          "target": 45
+        }
+      },
+      "elite": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 101.1,
+        "last": {
+          "win": false,
+          "time": 11.57,
+          "why": "Inseguitore",
+          "collected": 3,
+          "total": 12,
+          "target": 45
+        }
+      }
+    },
+    "186": {
+      "medium": {
+        "wins": true,
+        "attempts": 4,
+        "seconds": 84.3,
+        "last": {
+          "win": true,
+          "time": 29.57,
+          "why": "ok",
+          "collected": 12,
+          "total": 12,
+          "target": 41
+        }
+      },
+      "expert": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 44.8,
+        "last": {
+          "win": false,
+          "time": 3.57,
+          "why": "Ostacolo colpito",
+          "collected": 4,
+          "total": 12,
+          "target": 41
+        }
+      },
+      "elite": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 47.7,
+        "last": {
+          "win": false,
+          "time": 3.17,
+          "why": "Ostacolo colpito",
+          "collected": 4,
+          "total": 12,
+          "target": 41
+        }
+      }
+    },
+    "200": {
+      "medium": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 109.5,
+        "last": {
+          "win": false,
+          "time": 14.32,
+          "why": "Inseguitore",
+          "collected": 5,
+          "total": 12,
+          "target": 45
+        }
+      },
+      "expert": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 105.5,
+        "last": {
+          "win": false,
+          "time": 9.16,
+          "why": "Inseguitore",
+          "collected": 3,
+          "total": 12,
+          "target": 45
+        }
+      },
+      "elite": {
+        "wins": false,
+        "attempts": 12,
+        "seconds": 24.8,
+        "last": {
+          "win": false,
+          "time": 2.07,
+          "why": "Ostacolo colpito",
+          "collected": 1,
+          "total": 12,
+          "target": 45
+        }
+      }
+    }
+  }
+}
