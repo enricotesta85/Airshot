@@ -53,8 +53,8 @@ function command(p,target,profile,rand){let dx=p.x-active.x,dy=p.y-active.y,d=Ma
  if(t===1){x=-x;y=-y}if(t===4)[x,y]=[y,-x];let a=(rand()-.5)*profile.noise;[x,y]=[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];let m=Math.hypot(x,y);if(m>1){x/=m;y/=m}return{x,y}
 }
 function playSector(l,attempt,profile){
- const initialSector=sector,beginTime=elapsed,beginType=active.type;transitionLeft=0;state='running';result=null;why='timeout';
- let rand=rng(l*8191+initialSector*104729+attempt*9929+11),target=null,p=null,lastActive=null,lastPlan=-999,delay=0,lastProgress=0,stuck=0;let interval=profile.interval;
+ const initialSector=sector,beginTime=elapsed,beginType=active.type,beginTotal=total;transitionLeft=0;state='running';result=null;why='timeout';
+ let rand=rng(l*8191+(initialSector-1)*104729+attempt*9929+11),target=null,p=null,lastActive=null,lastPlan=-999,delay=0,lastProgress=0,stuck=0;let interval=profile.interval;
  const budget=options.limit||90;
  for(let tick=0;tick<120*budget&&state==='running'&&sector===initialSector;tick++){
   if(active!==lastActive){lastActive=active;target=null;delay=Math.round(profile.hesitation*120);lastPlan=-999}
@@ -66,7 +66,7 @@ function playSector(l,attempt,profile){
   step(1/120)
  }
  const win=result===true||sector>initialSector;
- return{sector:initialSector,entryType:beginType,win,time:Math.round((elapsed-beginTime)*100)/100,why:win?'ok':why,collected,total}
+ return{sector:initialSector,entryType:beginType,win,time:Math.round((elapsed-beginTime)*100)/100,why:win?'ok':why,collected:win?beginTotal:collected,total:beginTotal}
 }
 let rows=[];
 for(let l=options.start||1;l<=(options.end||200);l++){
@@ -99,4 +99,4 @@ function summarize(rows){
  return{levels:rows.length,wins,first,fields,clearedFields,attemptedFields,firstFields,attempts,seconds:+seconds.toFixed(1),wonSeconds:+wonSeconds.toFixed(1),failures,worlds}
 }
 
-if(typeof module!=='undefined'){module.exports={simulate,summarize,PROFILES};if(require.main===module){const fs=require('node:fs'),path=require('node:path'),html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),name=process.argv[2]||'all',attempts=Number(process.argv[3]||3),start=Number(process.argv[4]||1),end=Number(process.argv[5]||200);const out={};for(const p of name==='all'?Object.keys(PROFILES):[name])out[p]=summarize(simulate(html,{profile:p,attempts,start,end}));console.log(JSON.stringify(out,null,2))}}
+if(typeof module!=='undefined'){module.exports={simulate,summarize,PROFILES,SHIM};if(require.main===module){const fs=require('node:fs'),path=require('node:path'),html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),name=process.argv[2]||'all',attempts=Number(process.argv[3]||3),start=Number(process.argv[4]||1),end=Number(process.argv[5]||200);const out={};for(const p of name==='all'?Object.keys(PROFILES):[name])out[p]=summarize(simulate(html,{profile:p,attempts,start,end}));console.log(JSON.stringify(out,null,2))}}
