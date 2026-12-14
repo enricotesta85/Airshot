@@ -21,7 +21,7 @@ function plan(target,margin){
  if(field.hunter&&phasePower<=0)obs.push({...field.hunter,r:field.hunter.r+r+margin+10});
  if(portalCooldown===0)for(const p of field.portals)obs.push({...p,r:p.r+4});
  const walls=field.walls.filter(w=>!w.removed&&!(w.kind==='gate'&&switched)&&!(w.kind==='laser'&&Math.sin(roundElapsed*2)<0)&&!(w.kind==='oneway'&&target.y<active.y));
- const inset=field.rule==='collapse'?Math.min(32,Math.max(0,roundElapsed-8)*.6):0;
+ const inset=field.rule==='collapse'?Math.min(24,Math.max(0,roundElapsed-12)*.45):0;
  const valid=(x,y)=>x>=r+inset&&x<=W-r-inset&&y>=r+inset&&y<=H-r-inset&&obs.every(o=>(x-o.x)**2+(y-o.y)**2>=o.r**2)&&walls.every(w=>(x-clamp(x,w.x,w.x+w.w))**2+(y-clamp(y,w.y,w.y+w.h))**2>(r+margin)**2);
  const from={x:active.x,y:active.y},to={x:clamp(target.x,r+inset,W-r-inset),y:clamp(target.y,r+inset,H-r-inset)};
  function clear(a,b){let d=dist(a,b),n=Math.ceil(d/8);for(let i=1;i<=n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(!valid(x,y))return false}return true}
@@ -37,12 +37,12 @@ function plan(target,margin){
 function choose(rand,attempt){let idle=field.balls.filter(b=>b.state==='idle');
  if(field.checkpoints&&field.checkpoints.some(c=>!c.done)){let c=field.checkpoints.find(c=>!c.done);if(c&&c.after<=collected)return c}
  if(field.switcher&&!switched&&(idle.length===0||dist(active,field.switcher)<85))return field.switcher;
- if(idle.length){if(['sequence','color','combo'].includes(field.rule))return idle.sort((a,b)=>a.order-b.order)[0];if(['last','twin'].includes(field.rule)&&idle.length>1)idle=idle.filter(b=>b.order!==initialBallCount);let ranked=idle.map(b=>({b,d:dist(active,b)+(attempt?rand()*24:0)})).sort((a,b)=>a.d-b.d);return ranked[0].b}
+ if(idle.length){if(['sequence','color','combo'].includes(field.rule))return idle.sort((a,b)=>a.order-b.order)[0];if(['last','twin'].includes(field.rule)&&idle.length>1)idle=idle.filter(b=>b.order!==initialBallCount);let ranked=idle.map(b=>({b,d:dist(active,b)+(attempt?((b.order*31+attempt*7)%29):0)})).sort((a,b)=>a.d-b.d);return ranked[0].b}
  if(field.rule==='recycle'&&!recycled)return field.balls.find(b=>b.order===1)||currentExit();return currentExit()
 }
 function command(p,target,profile,rand){let dx=p.x-active.x,dy=p.y-active.y,d=Math.hypot(dx,dy),typ=active.type,t=typ===12?[0,1,2,4,11][Math.floor(activeAge/5)%5]:typ;let cap=typ===2?460:typ===14?260:typ===15?370:typ===11?375:340;
  let desired=Math.min(profile.speed, Math.max(42,d*(typ===11?2.3:typ===3?3:5)));
- if(field.rule==='impact'&&target.order===2){let strong=field.stage%2;desired=strong?Math.max(field.impactMin||145,desired):Math.min(78,desired)}
+ if(field.rule==='impact'&&target.order===2){let strong=field.stage%2;desired=strong?Math.max((field.impactMin||145)+65,desired):Math.min(78,desired)}
  if(typ===6)desired=Math.max(desired,cap*.35);
  let x=dx/(d||1)*desired/cap,y=dy/(d||1)*desired/cap;let k=typ===11?.36:typ===3?.18:.10;x-=vx/cap*k;y-=vy/cap*k;
  const f=evolutionForce(active);x-=f.x;y-=f.y;
@@ -55,7 +55,7 @@ function play(l,attempt,profile){level=l;round=1;score=elapsed=0;setup();state='
  for(let tick=0;tick<120*budget&&state==='running';tick++){
   if(active!==lastActive){lastActive=active;target=null;delay=Math.round(profile.hesitation*120);lastPlan=-999}
   if(delay>0){delay--;joystick={x:0,y:0}}else if(tick%interval===0||!target||target.state==='active'||target.done){
-   target=choose(rand,attempt);if(tick-lastPlan>=Math.max(interval,28)||!p||target.state==='active'||target.done){p=plan(target,Math.max(2,profile.margin-attempt*2));lastPlan=tick}
+   let next=choose(rand,attempt);let changed=next!==target;target=next;if(changed||tick-lastPlan>=Math.max(interval,28)||!p){p=plan(target,Math.max(2,profile.margin-attempt*2));lastPlan=tick}
    joystick=command(p,target,profile,rand);
   }
   if(tick%120===0){let metric=collected+(field.checkpoints?.filter(c=>c.done).length||0);if(metric>lastProgress){lastProgress=metric;stuck=0}else stuck++;if(stuck>25){why='stalled';break}}
