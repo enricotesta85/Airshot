@@ -52,7 +52,7 @@ const WORLDS=[
  ['Mastery','Precisione e percorso',[],'energy'],
  ['Singularity','Combinazione delle meccaniche',[],'combo']
 ];
-const RULES={none:'Attiva tutte le biglie, poi raggiungi EXIT.',impact:'Impatta la biglia numerata con la velocità indicata.',last:'La biglia con L va attivata per ultima.',clock:'Completa prima della scadenza.',dark:'Il campo è oscurato fuori dal raggio di luce.',twin:'Evita ostacoli anche con la sfera speculare; quando è attiva raggiungi EXIT.',gravity:'La direzione cambia periodicamente: segui la freccia.',collapse:'Il bordo del campo si restringe gradualmente.',hunter:'Evita la sfera rossa che ti insegue.',switch:'Tocca il pulsante verde per aprire il cancello EXIT.',sequence:'Attiva le biglie nell’ordine dei numeri.',chaos:'Zone e ostacoli cambiano proprietà periodicamente.',energy:'Limite di distanza: ottimizza il percorso.',combo:'Sequenza, energia e campo dinamico.',color:'Alterna i colori: segui i numeri.',contagion:'Le biglie esaurite crescono nel tempo.',recycle:'Riattiva una biglia marcata R prima di uscire.',perfect:'Non fermarti per più di 2 secondi dopo il primo relay.',dual:'L’ultima biglia determina il portale corretto.'};
+const RULES={none:'Attiva tutte le biglie, poi raggiungi EXIT.',impact:'Impatta la biglia numerata con la velocità indicata.',last:'La biglia con L va attivata per ultima.',clock:'Completa prima della scadenza.',dark:'Il campo è oscurato fuori dal raggio di luce.',twin:'Attiva L per ultima. Evita ostacoli con entrambe le sfere e raggiungi i due portali speculari.',gravity:'La direzione cambia periodicamente: segui la freccia.',collapse:'Il bordo del campo si restringe gradualmente.',hunter:'Evita la sfera rossa che ti insegue.',switch:'Tocca il pulsante verde per aprire il cancello EXIT.',sequence:'Attiva le biglie nell’ordine dei numeri.',chaos:'Zone e ostacoli cambiano proprietà periodicamente.',energy:'Limite di distanza: ottimizza il percorso.',combo:'Sequenza, energia e campo dinamico.',color:'Segui l’ordine dei numeri: le biglie consecutive sono di colore diverso.',contagion:'Le biglie esaurite crescono nel tempo.',recycle:'Riattiva una biglia marcata R prima di uscire.',perfect:'Non fermarti per più di 2 secondi dopo il primo relay.',dual:'L’ultima biglia determina il portale corretto.'};
 const POWERS=['REWIND','FREEZE','SHIELD','SLOW MOTION','RECALL','PHASE','BRAKE'];
 const TEST_ENABLED=true;let testMode=false,customLevel=null,dailyTier=1,runSeed=0,ghostSource=null;
 
@@ -66,10 +66,16 @@ function generate(l,seed,puzzle=false){
  used.push({...start,r:22},{...exit,r:28});
  const n=Math.min(9,2+Math.floor(wi/3)+(stage>=4?1:0)+(boss?1:0)+(puzzle?1:0));
  const special=world[2],previous=WORLDS.slice(0,wi).flatMap(w=>w[2]);
- let rule=stage<2?'none':world[3];if(wi>=16&&stage>=5)rule=['sequence','color','contagion','recycle','perfect','dual','energy','combo','chaos'][(wi*10+stage)%9];
+ let rule=stage<2?'none':world[3];if(wi>=16&&stage>=5)rule=[
+ ['color','sequence','recycle','dual','sequence'],
+ ['chaos','contagion','perfect','dual','chaos'],
+ ['energy','impact','color','perfect','energy'],
+ ['sequence','contagion','recycle','dual','combo']
+ ][wi-16][stage-5];
  if(wi===16&&stage===2)rule='sequence';if(wi===19&&boss)rule='combo';
  if(wi===3&&stage>=2)rule='impact';if(wi===9&&stage>=2)rule='clock';
  if(wi===11)rule='twin';
+ const bossNames=['First Relay','The Guardian','The Mirror','The Velocity Gate','The Architect','The Poles','The Nexus','The Glacier','The Reactor','The Clock','The Shadow','The Twins','The Orbit','The Collapse','The Devourer','The Lock','The Paradox','The Chaos','The Master','The Singularity'];
  const phase=Math.floor(stage/3);
  function place(x,y,r,gap=12){const p={x,y,r};if(x<r+8||x>W-r-8||y<r+8||y>H-r-8||used.some(q=>dist(p,q)<r+q.r+gap))return null;used.push(p);return p}
  function randomPlace(r,gap=12){for(let i=0;i<350;i++){let p=place(30+random()*300,75+random()*400,r,gap);if(p)return p}return null}
@@ -82,7 +88,7 @@ function generate(l,seed,puzzle=false){
   if(rule==='twin'&&i===n-1)type=16;if(rule==='recycle'&&i===0)type=21;
   if(rule==='color'&&i>0&&type===balls[i].type)type=type===0?2:0;
   let r=type===14?19:type===15?6.5:R;
-  let p=place(clamp(base+(random()-.5)*(stage<2?52:80),35,325),y,r,12)||randomPlace(r,12);
+  let p=place(clamp(base+(random()-.5)*(stage<2?32:80),35,325),y,r,12)||randomPlace(r,12);
   if(!p)throw Error('Impossibile collocare biglia '+l);
   balls.push({...p,type,state:'idle',order:i+1,id:i+1});
  }
@@ -101,10 +107,10 @@ function generate(l,seed,puzzle=false){
  }
  let switcher=null;if(rule==='switch'){switcher=randomPlace(13,10);if(!switcher)switcher={x:180,y:490,r:13}}
  let hunter=null;if(rule==='hunter'||boss&&wi>=14){const p=randomPlace(18,10);if(p)hunter={...p,r:13}}
- if(boss&&wi<14){const p=randomPlace(33,8);if(p)hazards.push({x:p.x,y:p.y,ox:p.x,oy:p.y,r:15,kind:'rotating',phase:0,visible:true,boss:true})}
+ if(boss&&wi<14){const p=randomPlace(33,8);if(p)hazards.push({x:p.x,y:p.y,ox:p.x,oy:p.y,r:15,kind:wi===0?'moving':wi===2?'mirror':wi===10?'blink':'rotating',phase:0,visible:true,boss:true})}
  const route=balls.reduce((sum,b,i)=>i?sum+dist(b,balls[i-1]):sum,0)+dist(balls[balls.length-1],exit);
  const target=Math.round(12+n*4+wi*.8+(boss?10:0));
- return{level:l,wi,stage,world:world[0],topic:world[1],boss,rule,balls,hazards,portals,zones,walls,exit,exit2:rule==='dual'?{x:285,y:35,r:20}:null,switcher,hunter,target,energy:Math.max(950,route*1.65),timeLimit:target*2.1,route,seed};
+ return{level:l,wi,stage,world:world[0],topic:world[1],boss,bossName:bossNames[wi],rule,balls,hazards,portals,zones,walls,exit,exit2:rule==='dual'?{x:285,y:35,r:20}:null,switcher,hunter,target,energy:Math.max(950,route*1.65),timeLimit:target*2.1,route,seed};
 }
 let distanceTravel=0,wallHits=0,activeAge=0,still=0,charges=0,powerUsed=false,powerIndex=0,shield=0,freeze=0,slow=0,phasePower=0,snapshots=[],snapshotClock=0,path=[],pathClock=0,switched=false,revived=false,recycled=false,charge=0,heading=null,oneshot=null,initialBallCount=0,levelSeed=0;
 function testing(){return testMode||mode==='lab'}
@@ -130,7 +136,7 @@ function setup(){
  let seed=mode==='daily'?hash(day()+dailyTier):['career','zen','ghost'].includes(mode)?difficulty*9137+127:mode==='puzzle'?level*19433+8:mode==='random'?runSeed+round:round*3929+(mode==='time'?57:14);
  levelSeed=seed;field=generate(difficulty,seed,mode==='puzzle');
  if(mode==='lab'&&customLevel){field.balls=[{x:180,y:525,type:0,state:'active',r:R},...customLevel.map((b,i)=>({...b,r:b.type===14?19:b.type===15?6.5:R,state:'idle',order:i+1,id:i+1}))];field.hazards=[];field.rule='none';field.target=45}
- if(mode==='chaos')field.rule='chaos';if(mode==='oneshot')field.rule='none';if(mode==='zen')field.rule=field.rule==='clock'?'none':field.rule;
+ if(mode==='chaos'){field.rule='chaos';if(!field.zones.length)field.zones.push({x:180,y:280,r:70,kind:'chaos'});}if(mode==='oneshot')field.rule='none';if(mode==='zen')field.rule=field.rule==='clock'?'none':field.rule;
  active=field.balls[0];total=initialBallCount=field.balls.length-1;collected=0;vx=vy=0;grace=null;portalCooldown=0;particles=[];trail=[];roundElapsed=0;distanceTravel=wallHits=activeAge=still=charges=0;powerUsed=false;powerIndex=(difficulty-1)%POWERS.length;shield=freeze=slow=phasePower=0;snapshots=[];snapshotClock=pathClock=0;path=[];switched=revived=recycled=false;charge=0;heading=oneshot=null;clearPointer();updateHUD();
 }
 function start(m,l){const prior=inputMode;mode=m;level=clamp(l|| (m==='career'?saved.unlocked:m==='puzzle'?saved.puzzle:1),1,m==='puzzle'?20:200);round=1;score=0;elapsed=0;runSeed=m==='random'?Math.floor(Math.random()*1e9):0;state='ready';showScreen('play');$('modeTitle').textContent=LABELS[mode];setup();inputMode=prior==='sensor'&&zero&&performance.now()-lastSensor<1500?'sensor':'touch';begin();resize();draw();setStatus();}
@@ -161,7 +167,7 @@ function transfer(b){
  old.state='spent';old.spentAt=roundElapsed;
  if(old.type===10){field.hazards=field.hazards.filter(h=>dist(h,old)>100);field.walls=field.walls.filter(w=>Math.hypot(w.x+w.w/2-old.x,w.y+w.h/2-old.y)>90);burst(old.x,old.y,'#ff6646')}
  if(old.type===11||old.type===13||old.type===18)field.zones.push({x:old.x,y:old.y,r:43,kind:old.type===11?'ice':old.type===13?'mud':'boost'});
- if(old.type===16&&field.switcher)switched=true;
+ if(old.type===16&&field.switcher)switched=true;if(old.type===20)field.zones.push({x:old.x,y:old.y,r:37,kind:'mud'});
  active=b;b.state='active';b.x=clamp(b.x+dx/d*2,b.r,W-b.r);b.y=clamp(b.y+dy/d*2,b.r,H-b.r);vx=dx/d*30;vy=dy/d*30;grace=old;activeAge=still=charge=0;heading=oneshot=null;
  if(!wasSpent){collected++;score++;if(!testing()){saved.transfers++;save()}}else{revived=true;recycled=true}
  burst(b.x,b.y,TYPES[b.type].c);navigator.vibrate?.(25);trail=[];updateHUD()
@@ -170,11 +176,11 @@ function finish(won,reason){
  if(state!=='running')return;state='over';let stars=0,plat=false;const clean=!powerUsed&&wallHits===0;let bonus=field.stage%3===0?distanceTravel<=field.route*1.55:field.stage%3===1?wallHits===0:!powerUsed;
  if(won){stars=1+(roundElapsed<=field.target?1:0)+(roundElapsed<=field.target&&bonus&&!powerUsed?1:0);plat=stars===3&&roundElapsed<=field.target*.65&&clean}
  if(!testing()){saved.games++;if(won)saved.wins++;if(['endless','survival','perfect','time','speedrun','random','chaos','oneshot'].includes(mode))saved.records[mode]=Math.max(saved.records[mode]||0,score);if(mode==='endless')saved.endless=Math.max(saved.endless,score);if(mode==='time')saved.time=Math.max(saved.time,score);
- if(won&&mode==='career'){saved.unlocked=Math.min(200,Math.max(saved.unlocked,level+1));const old=saved.medals[level]||{};saved.medals[level]={stars:Math.max(old.stars||0,stars),plat:!!(old.plat||plat),time:Math.min(old.time??Infinity,roundElapsed)};if(!powerUsed&&(!old.time||roundElapsed<=old.time))saved.ghosts[level]=path.filter((_,i)=>i%2===0)}
+ if(won&&mode==='speedrun'&&round===10)saved.records.speedrunTime=Math.min(saved.records.speedrunTime??Infinity,elapsed);if(won&&mode==='career'){saved.unlocked=Math.min(200,Math.max(saved.unlocked,level+1));const old=saved.medals[level]||{};saved.medals[level]={stars:Math.max(old.stars||0,stars),plat:!!(old.plat||plat),time:Math.min(old.time??Infinity,roundElapsed)};if(!powerUsed&&(!old.time||roundElapsed<=old.time))saved.ghosts[level]=path.filter((_,i)=>i%2===0).slice(0,600).map(p=>p.map(Math.round))}
  if(won&&mode==='puzzle')saved.puzzle=Math.min(20,Math.max(saved.puzzle,level+1));if(won&&mode==='daily'){let k=day()+'-'+dailyTier;saved.daily[k]=Math.min(saved.daily[k]??Infinity,elapsed)}save()}
  const continuous=['endless','time','perfect','speedrun','random','chaos','oneshot'].includes(mode);
  if(won&&continuous&&!(mode==='speedrun'&&round>=10)){round++;setup();state='running';return}
- let btn=[];if(mode==='career'&&(won||testMode)&&level<200)btn.push([testMode?'TEST · LIVELLO SUCCESSIVO':'PROSSIMO LIVELLO',()=>start(mode,level+1)]);if(won&&mode==='puzzle'&&level<20)btn.push(['PROSSIMO PUZZLE',()=>start(mode,level+1)]);btn.push(['RIGIOCA',restart],['MENU',home]);
+ let btn=[];if(testMode&&mode==='career')btn.push(['SCEGLI LIVELLO',()=>{closeDialog();levelsMenu()}]);if(mode==='career'&&(won||testMode)&&level<200)btn.push([testMode?'TEST · LIVELLO SUCCESSIVO':'PROSSIMO LIVELLO',()=>start(mode,level+1)]);if(won&&mode==='puzzle'&&level<20)btn.push(['PROSSIMO PUZZLE',()=>start(mode,level+1)]);btn.push(['RIGIOCA',restart],['MENU',home]);
  dialog(won?'RELAY COMPLETATO':reason==='Tempo scaduto'?'TEMPO SCADUTO':'SEGNALE PERSO',reason+' · '+score+' relay · '+elapsed.toFixed(1)+' s'+(won?' · '+'★'.repeat(stars)+(plat?' PLATINUM':''):'')+(testing()?' · TEST: nessun record':''),btn)
 }
 
@@ -208,7 +214,7 @@ function step(dt){
  let dx=active.x-px,dy=active.y-py;distanceTravel+=Math.hypot(dx,dy);rollMarble(active,dx,dy);
  if(typ===19&&distanceTravel>0&&Math.floor(distanceTravel/65)>Math.floor((distanceTravel-Math.hypot(dx,dy))/65)&&field.walls.length<18){let wx=px-(vx/(speed||1))*30,wy=py-(vy/(speed||1))*30;if(field.balls.every(b=>b===active||Math.hypot(wx-b.x,wy-b.y)>b.r+25)&&wy>70&&wy<490&&wx>20&&wx<340)field.walls.push({x:wx-12,y:wy-3,w:24,h:6,kind:'solid'})}
  if(rule==='perfect'&&collected>0){still=speed<15?still+dt:0;if(still>2){finish(false,'Staffetta interrotta');return}}
- for(const h of field.hazards){if(!freeze){if(h.kind==='moving')h.x=h.ox+22*Math.sin(roundElapsed*1.6+h.phase);if(h.kind==='rotating'){h.x=h.ox+22*Math.cos(roundElapsed*1.4+h.phase);h.y=h.oy+22*Math.sin(roundElapsed*1.4+h.phase)}h.visible=h.kind!=='blink'||Math.sin(roundElapsed*2+h.phase)>-.2}if(h.visible&&phasePower<=0&&(dist(h,active)<r+h.r||typ===16&&dist(h,twinPoint())<r+h.r)){if(fail('Ostacolo colpito'))return}}
+ for(const h of field.hazards){if(!freeze){if(h.kind==='moving')h.x=h.ox+22*Math.sin(roundElapsed*1.6+h.phase);if(h.kind==='mirror'){h.x=h.ox+clamp((W/2-active.x)*.18,-22,22);h.y=h.oy+clamp((H/2-active.y)*.10,-22,22)}if(h.kind==='rotating'){h.x=h.ox+22*Math.cos(roundElapsed*1.4+h.phase);h.y=h.oy+22*Math.sin(roundElapsed*1.4+h.phase)}h.visible=h.kind!=='blink'||Math.sin(roundElapsed*2+h.phase)>-.2}if(h.visible&&phasePower<=0&&(dist(h,active)<r+h.r||typ===16&&dist(h,twinPoint())<r+h.r)){if(fail('Ostacolo colpito'))return}}
  if(field.hunter){let h=field.hunter,d=dist(h,active);if(d>0&&!freeze){h.x+=(active.x-h.x)/d*dt*(32+field.wi*1.6);h.y+=(active.y-h.y)/d*dt*(32+field.wi*1.6)}if(d<r+h.r&&phasePower<=0&&fail('Inseguitore'))return}
  if(field.switcher&&dist(field.switcher,active)<r+field.switcher.r)switched=true;
  if(rule==='contagion')for(const b of field.balls)if(b.state==='spent')b.r=Math.min(18,b.r+dt*.65);
@@ -222,7 +228,7 @@ function step(dt){
    if(fail('Biglia già utilizzata'))return;continue
   }
   if(['sequence','color','combo'].includes(rule)&&b.order!==Math.min(...field.balls.filter(q=>q.state==='idle').map(q=>q.order))){if(fail('Sequenza errata'))return;continue}
-  if(rule==='last'&&b.order===initialBallCount&&collected<total-1){if(fail('Questa biglia va attivata per ultima'))return;continue}
+  if((rule==='last'||rule==='twin')&&b.order===initialBallCount&&collected<total-1){if(fail('Questa biglia va attivata per ultima'))return;continue}
   if(rule==='impact'&&b.order===2&&(field.stage%2?speed<180:speed>120)){active.x=px;active.y=py;vx*=-.35;vy*=-.35;continue}
   transfer(b);break
  }
@@ -232,7 +238,7 @@ function step(dt){
  trail.push({x:active.x,y:active.y});if(trail.length>30)trail.shift();for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);recordSnapshot(dt)
 }
 
-function updateHUD(){if(!field)return;$('testbar').style.display=TEST_ENABLED&&testMode&&mode==='career'?'flex':'none';$('prevTest').disabled=level<=1;$('skipTest').disabled=level>=200;$('powerBtn').textContent=powerUsed?'POTERE USATO':POWERS[powerIndex];$('powerBtn').disabled=powerUsed||!['career','zen','lab'].includes(mode);$('challenge').textContent=field.world.toUpperCase()+(field.boss?' · BOSS':'')+' · '+ruleText()+(field.rule==='clock'?' '+Math.max(0,field.timeLimit-roundElapsed-charges).toFixed(0)+'s':field.rule==='energy'||field.rule==='combo'?' '+Math.max(0,field.energy-distanceTravel).toFixed(0)+' m':active&&active.type===20?' '+Math.max(0,(field.stage<3?15:11)-activeAge).toFixed(1)+'s':'');$('levelLabel').textContent=['career','puzzle','zen','ghost'].includes(mode)?'LIVELLO':'CAMPO';$('levelVal').textContent=String(['career','puzzle','zen','ghost'].includes(mode)?level:round).padStart(2,'0');$('relayVal').textContent=collected+'/'+total;$('scoreLabel').textContent=mode==='time'?'RESTANO':mode==='endless'?'PUNTI':'TEMPO';$('scoreVal').textContent=mode==='time'?Math.max(0,60-elapsed-charges*.5).toFixed(1):mode==='endless'?score:elapsed.toFixed(1);if(active){$('typeState').style.color=TYPES[active.type].c;$('typeState').textContent='● '+TYPES[active.type].name}}
+function updateHUD(){if(!field)return;$('testbar').style.display=TEST_ENABLED&&testMode&&mode==='career'?'flex':'none';$('prevTest').disabled=level<=1;$('skipTest').disabled=level>=200;$('powerBtn').textContent=powerUsed?'POTERE USATO':POWERS[powerIndex];$('powerBtn').disabled=powerUsed||!['career','zen','lab'].includes(mode);$('challenge').textContent=field.world.toUpperCase()+(field.boss?' · '+field.bossName.toUpperCase():'')+' · '+ruleText()+(field.rule==='gravity'?' '+['↑','→','↓','←'][Math.floor(roundElapsed/9)%4]:field.rule==='clock'?' '+Math.max(0,field.timeLimit-roundElapsed-charges).toFixed(0)+'s':field.rule==='energy'||field.rule==='combo'?' '+Math.max(0,field.energy-distanceTravel).toFixed(0)+' m':active&&active.type===20?' '+Math.max(0,(field.stage<3?15:11)-activeAge).toFixed(1)+'s':'');$('levelLabel').textContent=['career','puzzle','zen','ghost'].includes(mode)?'LIVELLO':'CAMPO';$('levelVal').textContent=String(['career','puzzle','zen','ghost'].includes(mode)?level:round).padStart(2,'0');$('relayVal').textContent=collected+'/'+total;$('scoreLabel').textContent=mode==='time'?'RESTANO':mode==='endless'?'PUNTI':'TEMPO';$('scoreVal').textContent=mode==='time'?Math.max(0,60-elapsed-charges*.5).toFixed(1):mode==='endless'?score:elapsed.toFixed(1);if(active){$('typeState').style.color=TYPES[active.type].c;$('typeState').textContent='● '+TYPES[active.type].name}}
 function circle(x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
 
 const MARBLE_Q=[0.26,0.12,0.22,Math.sqrt(1-.26*.26-.12*.12-.22*.22)];
@@ -269,7 +275,7 @@ function drawMarble(b){
  sheen.addColorStop(0,'#ffffffdd');sheen.addColorStop(.26,'#ffffff70');sheen.addColorStop(1,'#ffffff00');circle(b.x,b.y,r,sheen);
  ctx.beginPath();ctx.arc(b.x,b.y,r*.78,.18,1.32);ctx.lineWidth=1.15;ctx.strokeStyle='#d5faff65';ctx.stroke();ctx.restore();
  if(spent){ctx.fillStyle='#e2e8f4';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('×',b.x,b.y+3)}
- if(isActive){circle(b.x,b.y,r+6,null,col,1.15)}else if(!spent&&b.order){ctx.fillStyle='#e6f4ff';ctx.font='bold 9px system-ui';ctx.textAlign='center';let label=field.rule==='last'&&b.order===initialBallCount?'L':field.rule==='recycle'&&b.order===1?'R':field.rule==='impact'&&b.order===2?'!':['sequence','color','combo','dual'].includes(field.rule)?b.order:'';if(label)ctx.fillText(String(label),b.x,b.y-r-4)}
+ if(isActive){circle(b.x,b.y,r+6,null,col,1.15)}else if(!spent&&b.order){ctx.fillStyle='#e6f4ff';ctx.font='bold 9px system-ui';ctx.textAlign='center';let label=(field.rule==='last'||field.rule==='twin')&&b.order===initialBallCount?'L':field.rule==='recycle'&&b.order===1?'R':field.rule==='impact'&&b.order===2?'!':['sequence','color','combo','dual'].includes(field.rule)?b.order:'';if(label)ctx.fillText(String(label),b.x,b.y-r-4)}
 }
 function draw(){if(!field||!ctx)return;let v=view;ctx.setTransform(v.dpr,0,0,v.dpr,0,0);ctx.clearRect(0,0,v.w,v.h);ctx.translate(v.x,v.y);ctx.scale(v.scale,v.scale);ctx.fillStyle='#080e1a';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#132237';ctx.lineWidth=.5;for(let x=0;x<=W;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<=H;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.strokeStyle='#31516b';ctx.strokeRect(.5,.5,W-1,H-1);let unlocked=collected===total&&(!field.switcher||switched)&&(field.rule!=='recycle'||recycled),e=field.exit,c=unlocked?'#56ffac':'#38536b';circle(e.x,e.y,e.r,'#102521',c,2);circle(e.x,e.y,13,null,c,1);ctx.fillStyle=c;ctx.font='9px system-ui';ctx.textAlign='center';ctx.fillText(unlocked?'EXIT':'LOCK',e.x,e.y+3);if(field.exit2){circle(field.exit2.x,field.exit2.y,20,'#102521',unlocked?'#56ffac':'#38536b',2);ctx.fillStyle='#85ddbd';ctx.font='9px system-ui';ctx.fillText('PARI',field.exit2.x,field.exit2.y+3)}
 for(const z of field.zones){let c=({ice:'#9ce9ff',mud:'#b69b67',boost:'#f8de66',gravity:'#ad7aff',wind:'#74baff',belt:'#62e5ae',orbit:'#de8bff',chaos:'#ff8abf'})[z.kind]||'#ad7aff';circle(z.x,z.y,z.r,c+'20',c,1);ctx.fillStyle=c;ctx.font='9px system-ui';ctx.fillText(({ice:'ICE',mud:'SLOW',boost:'BOOST',gravity:'↻',wind:'WIND',belt:'BELT',orbit:'ORBIT',chaos:'?'})[z.kind]||'↻',z.x,z.y+3)}
@@ -278,7 +284,7 @@ if(field.switcher){circle(field.switcher.x,field.switcher.y,field.switcher.r,swi
 if(field.hunter){circle(field.hunter.x,field.hunter.y,field.hunter.r,'#6d162e','#ff5274',2);circle(field.hunter.x,field.hunter.y,5,'#ff88a0')}
 if(field.rule==='collapse'){let i=Math.min(32,Math.max(0,roundElapsed-8)*.6);ctx.strokeStyle='#ff5379';ctx.lineWidth=2;ctx.strokeRect(i,i,W-2*i,H-2*i)}
 for(const b of field.balls){if(b.state==='spent'&&[7,8].includes(b.type))circle(b.x,b.y,90,null,TYPES[b.type].c+'45',1)}
-if(active.type===16){const p=twinPoint();circle(p.x,p.y,p.r,'#e79dff33','#e79dff',2);circle(p.x,p.y,p.r+4,null,'#e79dff70')}
+if(field.rule==='twin'){const tx=W-field.exit.x,ty=H-field.exit.y;circle(tx,ty,field.exit.r,'#291737',unlocked?'#e79dff':'#604479',2);ctx.fillStyle='#e79dff';ctx.font='9px system-ui';ctx.fillText('TWIN',tx,ty+3)}if(active.type===16){const p=twinPoint();circle(p.x,p.y,p.r,'#e79dff33','#e79dff',2);circle(p.x,p.y,p.r+4,null,'#e79dff70')}
 if(mode==='ghost'){let g=saved.ghosts[level]?.[Math.floor(roundElapsed*5)];if(g)circle(g[0],g[1],10,'#b6faff30','#b6faff70')}
 for(let p of field.portals){circle(p.x,p.y,p.r,'#9b69e522','#ad7aff',2);circle(p.x,p.y,p.r-5,null,'#ad7aff')}
 for(let h of field.hazards){ctx.globalAlpha=h.visible?1:.18;circle(h.x,h.y,h.r,'#080a10','#ed4766',1.8);ctx.strokeStyle='#ed4766';ctx.beginPath();ctx.moveTo(h.x-4,h.y-4);ctx.lineTo(h.x+4,h.y+4);ctx.moveTo(h.x+4,h.y-4);ctx.lineTo(h.x-4,h.y+4);ctx.stroke();ctx.globalAlpha=1}
@@ -291,7 +297,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function details(title,body){$('detailTitle').textContent=title;$('detailBody').innerHTML=body;showScreen('details')}
 $('tutorialBtn').onclick=()=>details('TUTORIAL','<h3>RELAY EVOLUTION</h3><p>Inclina il telefono o trascina il dito. Attiva le biglie e raggiungi EXIT. Le biglie esaurite diventano ostacoli o modificano il campo. Le regole sono scritte sopra la tavola. Premi REGOLE durante la partita per rileggere.</p><h3>BIGLIE · 22</h3><div class="types">'+TYPES.map(t=>'<div><i class="chip" style="--c:'+t.c+'"></i><b>'+t.name+'</b> '+t.desc+'</div>').join('')+'</div><h3>STELLE</h3><p>Una per completare, due entro il tempo, tre con il bonus indicato nelle regole e senza poteri. Platinum per un tempo eccezionale senza urti. Il test non salva risultati.</p><h3>POTERI</h3><p>Uno a livello, indicato dal pulsante. Rewind, Freeze, Shield, Slow Motion, Recall, Phase, Brake.</p><div class="sens">Sensibilità <input type="range" min="0.5" max="1.7" step="0.1" value="'+sensitivity+'" id="sensitivity"></div>');
 $('detailBody').addEventListener('input',e=>{if(e.target.id==='sensitivity')sensitivity=Number(e.target.value)});
-$('statsBtn').onclick=()=>{let medals=Object.values(saved.medals);details('STATISTICHE','<h3>Carriera</h3><p>Livello '+saved.unlocked+' / 200 · '+medals.reduce((a,b)=>a+b.stars,0)+' / 600 stelle · '+medals.filter(m=>m.plat).length+' Platinum</p><h3>Partite</h3><p>'+saved.wins+' / '+saved.games+' campi completati<br>'+saved.transfers+' trasferimenti</p><h3>Record</h3><p>'+Object.entries(saved.records).map(([k,v])=>(LABELS[k]||k)+': '+v).join('<br>')+'</p>')};
+$('statsBtn').onclick=()=>{let medals=Object.values(saved.medals);details('STATISTICHE','<h3>Carriera</h3><p>Livello '+saved.unlocked+' / 200 · '+medals.reduce((a,b)=>a+b.stars,0)+' / 600 stelle · '+medals.filter(m=>m.plat).length+' Platinum</p><h3>Partite</h3><p>'+saved.wins+' / '+saved.games+' campi completati<br>'+saved.transfers+' trasferimenti</p><h3>Record</h3><p>'+Object.entries(saved.records).map(([k,v])=>(k==='speedrunTime'?'Speedrun migliore (s)':LABELS[k]||k)+': '+(k==='speedrunTime'?v.toFixed(1):v)).join('<br>')+'</p>')};
 function levelsMenu(m='career'){details('LIVELLI · '+(testMode?'TEST':'CARRIERA'),WORLDS.map((w,wi)=>'<div class="worldhead">'+(wi+1)+' · '+w[0]+' — '+w[1]+'</div><div class="levels">'+Array.from({length:10},(_,i)=>{let l=wi*10+i+1,med=saved.medals[l];return '<button data-level="'+l+'" '+(!testMode&&l>saved.unlocked?'disabled':'')+' class="'+(med?'done':'')+'">'+l+(i===9?' ◆':'')+'<small>'+(med?'★'.repeat(med.stars)+(med.plat?' P':''):'·')+'</small></button>'}).join('')+'</div>').join(''));$('detailBody').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start(m,Number(b.dataset.level)))}
 $('levelsBtn').onclick=()=>levelsMenu();
 $('testToggle').onclick=()=>{if(!TEST_ENABLED)return;testMode=!testMode;home();if(testMode)levelsMenu()};
