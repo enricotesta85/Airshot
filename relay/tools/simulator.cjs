@@ -106,6 +106,16 @@ function playSector(l,attempt,profile){
  }
  return row
 }
+if(options.sectorCases){
+ if(full)throw Error('Sector diagnostics are not Full Career');
+ const out=[];
+ for(const c of options.sectorCases){
+  level=c.level;round=1;score=elapsed=0;initSectors();sector=c.sector;entry={type:c.entryType||0,rotation:null};setup();state='running';
+  let attempts=[];for(let a=0;a<options.attempts;a++){let x=playSector(level,a,options.profile);attempts.push(x);if(x.win)break;if(a+1<options.attempts){state='over';restart();transitionLeft=0}}
+  out.push({...c,win:attempts.at(-1).win,first:attempts[0].win,attempts,time:Math.round(elapsed*100)/100});
+ }
+ return out;
+}
 let rows=[];
 if(full&&((options.start||1)!==1||options.levels))throw Error('Full Career must start at 1 and cannot skip levels');
 const prefix=full?(options.completedPrefix||[]):[];
