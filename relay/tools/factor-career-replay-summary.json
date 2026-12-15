@@ -1,0 +1,156 @@
+{
+  "profiles": [
+    {
+      "profile": "novice",
+      "baseline": {
+        "failures": 107,
+        "seconds": 3230,
+        "first": 3,
+        "wins": 11
+      },
+      "replay": {
+        "failures": 57,
+        "seconds": 2142,
+        "first": 6,
+        "wins": 11
+      }
+    },
+    {
+      "profile": "casual",
+      "baseline": {
+        "failures": 9,
+        "seconds": 702,
+        "first": 6,
+        "wins": 11
+      },
+      "replay": {
+        "failures": 6,
+        "seconds": 628,
+        "first": 9,
+        "wins": 11
+      }
+    },
+    {
+      "profile": "medium",
+      "baseline": {
+        "failures": 24,
+        "seconds": 622,
+        "first": 4,
+        "wins": 11
+      },
+      "replay": {
+        "failures": 18,
+        "seconds": 586,
+        "first": 6,
+        "wins": 11
+      }
+    },
+    {
+      "profile": "expert",
+      "baseline": {
+        "failures": 46,
+        "seconds": 944,
+        "first": 2,
+        "wins": 11
+      },
+      "replay": {
+        "failures": 15,
+        "seconds": 660,
+        "first": 5,
+        "wins": 11
+      }
+    },
+    {
+      "profile": "elite",
+      "baseline": {
+        "failures": 36,
+        "seconds": 1534,
+        "first": 3,
+        "wins": 11
+      },
+      "replay": {
+        "failures": 19,
+        "seconds": 850,
+        "first": 3,
+        "wins": 11
+      }
+    }
+  ],
+  "selectedBefore": 222,
+  "selectedAfter": 115,
+  "base": {
+    "failures": 856,
+    "seconds": 47504,
+    "first": 758,
+    "wins": 1000
+  },
+  "reconstructed": {
+    "failures": 749,
+    "seconds": 45339,
+    "first": 769,
+    "wins": 1000
+  },
+  "bands": [
+    {
+      "start": 1,
+      "end": 20,
+      "baseFailures": 0,
+      "reconstructedFailures": 0
+    },
+    {
+      "start": 21,
+      "end": 40,
+      "baseFailures": 1,
+      "reconstructedFailures": 1
+    },
+    {
+      "start": 41,
+      "end": 60,
+      "baseFailures": 6,
+      "reconstructedFailures": 6
+    },
+    {
+      "start": 61,
+      "end": 80,
+      "baseFailures": 6,
+      "reconstructedFailures": 6
+    },
+    {
+      "start": 81,
+      "end": 100,
+      "baseFailures": 17,
+      "reconstructedFailures": 17
+    },
+    {
+      "start": 101,
+      "end": 120,
+      "baseFailures": 58,
+      "reconstructedFailures": 58
+    },
+    {
+      "start": 121,
+      "end": 140,
+      "baseFailures": 84,
+      "reconstructedFailures": 60
+    },
+    {
+      "start": 141,
+      "end": 160,
+      "baseFailures": 176,
+      "reconstructedFailures": 148
+    },
+    {
+      "start": 161,
+      "end": 180,
+      "baseFailures": 214,
+      "reconstructedFailures": 186
+    },
+    {
+      "start": 181,
+      "end": 200,
+      "baseFailures": 294,
+      "reconstructedFailures": 267
+    }
+  ],
+  "notes": "Targeted sequential-skill replay for changed levels only; unchanged results reused to estimate whole-campaign effect, not five fresh complete runs."
+}
