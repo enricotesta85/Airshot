@@ -14,6 +14,24 @@ const performance={now:()=>1000};const elements=new Map();const context=new Prox
 function agent(options){
 updateHUD=()=>{};recordSnapshot=()=>{};burst=()=>{};save=()=>{};testMode=true;mode='career';inputMode='touch';
 let result,why;finish=(won,reason)=>{state='over';result=won;why=reason};
+const full=!!options.fullCareer;
+let learning=null,careerExperience=0,currentStrategy=null;
+const clamp01=x=>Math.max(0,Math.min(1,x));
+function strategy(base,a){
+ // Bounded skill development across the campaign; retry policy is not a physics change.
+ const skill=clamp01(careerExperience/440),growth=options.growth===false?0:skill;
+ const pace=[1,.82,.65,.95,.56,.74,1.08,.48][a%8];
+ const slow=learning?.lastReason==='Inseguitore'||learning?.lastReason==='Tempo scaduto'?Math.max(.78,pace):pace;
+ return {...base,speed:Math.max(70,base.speed*(1+.14*growth)*slow),
+ interval:Math.max(7,Math.round(base.interval*(1-.18*growth))),
+ noise:base.noise*(1-.30*growth)*(a?Math.max(.45,1-a*.035):1),
+ hesitation:base.hesitation*(1-.25*growth),
+ margin:Math.max(2,Math.min(15,base.margin+[0,2,-2,4,-4,1,-1,3][a%8])),
+ strategy:a,skill:growth};
+}
+function targetKey(t){return t?.order!=null?'b'+t.order:t===field.switcher?'switch':field.checkpoints?.includes(t)?'key'+field.checkpoints.indexOf(t):'exit'}
+function learnedRisk(t){if(!learning)return 0;const k=collected+'|'+targetKey(t);return (learning.bad[k]||0)*35}
+
 function plan(target,margin){
  const r=active.r,obs=[];
  for(const b of field.balls)if(b!==active&&b!==target&&b!==grace&&!(b.state==='spent'&&(active.type===9||b.type===9||phasePower>0)))obs.push({x:b.x,y:b.y,r:b.r+r+margin});
@@ -25,6 +43,12 @@ function plan(target,margin){
  const valid=(x,y)=>x>=r+inset&&x<=W-r-inset&&y>=r+inset&&y<=H-r-inset&&obs.every(o=>(x-o.x)**2+(y-o.y)**2>=o.r**2)&&walls.every(w=>(x-clamp(x,w.x,w.x+w.w))**2+(y-clamp(y,w.y,w.y+w.h))**2>(r+margin)**2);
  const from={x:active.x,y:active.y},to={x:clamp(target.x,r+inset,W-r-inset),y:clamp(target.y,r+inset,H-r-inset)};
  function clear(a,b){let d=dist(a,b),n=Math.ceil(d/8);for(let i=1;i<=n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(!valid(x,y))return false}return true}
+ if(full&&target.state==='idle'&&currentStrategy?.strategy>0&&!clear(from,to)){
+ // The contact circle, not the marble centre, is the actual goal. Try a reachable approach.
+ const reach=r+target.r-1.5,ang=Math.atan2(from.y-target.y,from.x-target.x);
+ let approaches=[];for(let j=0;j<12;j++){let a=ang+j*Math.PI/6;let p={x:target.x+Math.cos(a)*reach,y:target.y+Math.sin(a)*reach};if(valid(p.x,p.y)&&clear(from,p))approaches.push(p)}
+ if(approaches.length)return approaches.sort((a,b)=>dist(from,a)-dist(from,b))[0];
+ }
  if(clear(from,to))return to;
  let nodes=[from,to];for(const o of obs)for(let k=0;k<8;k++){let a=k*Math.PI/4,x=o.x+Math.cos(a)*(o.r+9),y=o.y+Math.sin(a)*(o.r+9);if(valid(x,y))nodes.push({x,y})}
  for(const w of walls)for(const dx of [-1,1])for(const dy of [-1,1]){let x=dx<0?w.x-r-margin-5:w.x+w.w+r+margin+5,y=dy<0?w.y-r-margin-5:w.y+w.h+r+margin+5;if(valid(x,y))nodes.push({x,y})}
@@ -37,7 +61,9 @@ function plan(target,margin){
 function choose(rand,attempt){let idle=field.balls.filter(b=>b.state==='idle');
  if(field.checkpoints&&field.checkpoints.some(c=>!c.done)){let c=field.checkpoints.find(c=>!c.done);if(c&&c.after<=collected)return c}
  if(field.switcher&&!switched&&(idle.length===0||dist(active,field.switcher)<85))return field.switcher;
- if(idle.length){if(['sequence','color','combo'].includes(field.rule))return idle.sort((a,b)=>a.order-b.order)[0];if(['last','twin'].includes(field.rule)&&idle.length>1)idle=idle.filter(b=>b.order!==initialBallCount);let ranked=idle.map(b=>({b,d:dist(active,b)+(attempt?((b.order*31+attempt*7)%29):0)})).sort((a,b)=>a.d-b.d);return ranked[0].b}
+ if(idle.length){if(['sequence','color','combo'].includes(field.rule))return idle.sort((a,b)=>a.order-b.order)[0];if(['last','twin'].includes(field.rule)&&idle.length>1)idle=idle.filter(b=>b.order!==initialBallCount);let ranked=idle.map(b=>({b,d:dist(active,b)+(attempt?((b.order*31+attempt*7)%29):0)}));
+ if(full&&attempt){for(const x of ranked){let b=x.b,variant=attempt%7;x.d+=learnedRisk(b);if(variant===2)x.d+=b.order*12;if(variant===3)x.d-=b.order*8;if(variant===4)x.d+=Math.abs(b.x-active.x)*.45;if(variant===5)x.d+=(b.type===11||b.type===16?90:0);if(variant===6)x.d+=((b.order*71+attempt*43)%109)}}
+ return ranked.sort((a,b)=>a.d-b.d)[0].b}
  if(field.rule==='recycle'&&!recycled)return field.balls.find(b=>b.order===1)||currentExit();return currentExit()
 }
 function command(p,target,profile,rand){let dx=p.x-active.x,dy=p.y-active.y,d=Math.hypot(dx,dy),typ=active.type,t=typ===12?[0,1,2,4,11][Math.floor(activeAge/5)%5]:typ;let cap=typ===2?460:typ===14?260:typ===15?370:typ===11?375:340;
@@ -45,6 +71,14 @@ function command(p,target,profile,rand){let dx=p.x-active.x,dy=p.y-active.y,d=Ma
  if(field.rule==='impact'&&target.order===2){let strong=field.stage%2;desired=strong?Math.max((field.impactMin||145)+65,desired):Math.min(78,desired)}
  // Skilled players brake proactively near non-target marbles and obstacles.
  if(profile.interval<=22&&!(field.rule==='impact'&&target.order===2&&field.stage%2)){let clearance=Infinity;for(const b of field.balls){if(b===active||b===target||b===grace||b.state==='spent'&&(typ===9||b.type===9))continue;clearance=Math.min(clearance,dist(active,b)-active.r-b.r)}for(const b of field.hazards){if(!b.visible)continue;clearance=Math.min(clearance,dist(active,b)-active.r-b.r);if(typ===16)clearance=Math.min(clearance,dist(twinPoint(),b)-active.r-b.r)}for(const w of field.walls){if(w.removed||w.kind==='gate'&&switched)continue;clearance=Math.min(clearance,Math.hypot(active.x-clamp(active.x,w.x,w.x+w.w),active.y-clamp(active.y,w.y,w.y+w.h))-active.r)}if(clearance<55)desired=Math.min(desired,Math.max(72,90+clearance*2.7))}
+ if(full&&!(field.rule==='impact'&&target.order===2&&field.stage%2)){
+ // Reduce speed near obstacles in the direction of travel, especially after failures.
+ const dirX=dx/(d||1),dirY=dy/(d||1);let clearance=Infinity;
+ const look=(o,rr)=>{let ox=o.x-active.x,oy=o.y-active.y,forward=ox*dirX+oy*dirY,lateral=Math.abs(ox*dirY-oy*dirX);if(forward>0&&lateral<rr+8)clearance=Math.min(clearance,forward-Math.sqrt(Math.max(0,rr*rr-lateral*lateral)))};
+ for(const o of field.hazards)if(o.visible){look(o,o.r+active.r);if(typ===16)look({x:W-o.x,y:H-o.y},o.r+active.r)}
+ for(const b of field.balls)if(b!==active&&b!==target&&b!==grace&&!(b.state==='spent'&&(typ===9||b.type===9)))look(b,b.r+active.r);
+ if(clearance<65)desired=Math.min(desired,Math.max(48,55+Math.max(0,clearance)*2.1));
+ }
  if(typ===6)desired=Math.max(desired,cap*.35);
  let x=dx/(d||1)*desired/cap,y=dy/(d||1)*desired/cap;let k=typ===11?.36:typ===3?.18:.10;x-=vx/cap*k;y-=vy/cap*k;
  const f=evolutionForce(active);x-=f.x;y-=f.y;
@@ -59,28 +93,35 @@ function playSector(l,attempt,profile){
  for(let tick=0;tick<120*budget&&state==='running'&&sector===initialSector;tick++){
   if(active!==lastActive){lastActive=active;target=null;delay=Math.round(profile.hesitation*120);lastPlan=-999}
   if(delay>0){delay--;joystick={x:0,y:0}}else if(tick%interval===0||!target||target.state==='active'||target.done){
-   let next=choose(rand,attempt);let changed=next!==target;target=next;if(changed||tick-lastPlan>=Math.max(interval,28)||!p){p=plan(target,Math.max(2,profile.margin-attempt*2));lastPlan=tick}
+   let next=choose(rand,attempt);let changed=next!==target;target=next;if(changed||tick-lastPlan>=Math.max(interval,full?16:28)||!p){p=plan(target,full?profile.margin:Math.max(2,profile.margin-attempt*2));lastPlan=tick}
    joystick=command(p,target,profile,rand);
   }
   if(tick%120===0){let metric=collected+(field.checkpoints?.filter(c=>c.done).length||0);if(metric>lastProgress){lastProgress=metric;stuck=0}else stuck++;if(stuck>25){why='stalled';break}}
   step(1/120)
  }
  const win=result===true||sector>initialSector;
- return{sector:initialSector,entryType:beginType,win,time:Math.round((elapsed-beginTime)*100)/100,why:win?'ok':why,collected:win?beginTotal:collected,total:beginTotal}
+ const row={sector:initialSector,entryType:beginType,win,time:Math.round((elapsed-beginTime)*100)/100,why:win?'ok':why,collected:win?beginTotal:collected,total:beginTotal};
+ if(full){row.strategy=profile.strategy;row.speed=Math.round(profile.speed);row.skill=+profile.skill.toFixed(3);
+ if(!win){row.failedTarget=targetKey(target);row.failedAt=[Math.round(active.x),Math.round(active.y)];const key=collected+'|'+row.failedTarget;learning.bad[key]=(learning.bad[key]||0)+1;learning.lastReason=why}
+ }
+ return row
 }
 let rows=[];
+if(full&&((options.start||1)!==1||options.levels))throw Error('Full Career must start at 1 and cannot skip levels');
 for(let l of (options.levels||Array.from({length:(options.end||200)-(options.start||1)+1},(_,i)=>(options.start||1)+i))){
  level=l;round=1;score=elapsed=0;initSectors();setup();state='running';
  let attempts=[],completed=0;
  for(let k=1;k<=sectorCount;k++){
   let passed=false;
+  learning={bad:{},lastReason:null};
   for(let a=0;a<options.attempts;a++){
-   let x=playSector(l,a,options.profile);attempts.push(x);if(x.win){completed++;passed=true;break}
+   currentStrategy=full?strategy(options.profile,a):null;
+   let x=playSector(l,a,currentStrategy||options.profile);attempts.push(x);if(x.win){completed++;careerExperience++;passed=true;break}
    if(a+1<options.attempts){state='over';levelRetries++;restart();transitionLeft=0}
   }
   if(!passed)break
  }
- rows.push({l,sectorCount,sectorsCompleted:completed,win:completed===sectorCount,perfect:completed===sectorCount&&attempts.every(x=>x.win),attempts,time:Math.round(elapsed*100)/100})
+ rows.push({l,sectorCount,sectorsCompleted:completed,win:completed===sectorCount,perfect:completed===sectorCount&&attempts.every(x=>x.win),attempts,time:Math.round(elapsed*100)/100});if(full&&completed!==sectorCount)break
 }
 return rows;
 }
@@ -88,7 +129,7 @@ return rows;
 function simulate(html,opts={}){
  const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
  const name=opts.profile||'medium';if(!PROFILES[name])throw Error('unknown profile '+name);
- const options={...opts,profile:PROFILES[name],attempts:opts.attempts||3};
+ const options={...opts,profile:PROFILES[name],attempts:opts.attempts||(opts.fullCareer?100:3)};if(!Number.isInteger(options.attempts)||options.attempts<1||options.attempts>100)throw Error('attempts must be 1..100');
  const rows=new Function('options',SHIM+js+'\nreturn ('+agent.toString()+')(options);')(options);
  return rows;
 }
@@ -99,4 +140,10 @@ function summarize(rows){
  return{levels:rows.length,wins,first,fields,clearedFields,attemptedFields,firstFields,attempts,seconds:+seconds.toFixed(1),wonSeconds:+wonSeconds.toFixed(1),failures,worlds}
 }
 
-if(typeof module!=='undefined'){module.exports={simulate,summarize,PROFILES,SHIM};if(require.main===module){const fs=require('node:fs'),path=require('node:path'),html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),name=process.argv[2]||'all',attempts=Number(process.argv[3]||3),start=Number(process.argv[4]||1),end=Number(process.argv[5]||200);const out={};for(const p of name==='all'?Object.keys(PROFILES):[name])out[p]=summarize(simulate(html,{profile:p,attempts,start,end}));console.log(JSON.stringify(out,null,2))}}
+function summarizeCareer(rows){
+ const s=summarize(rows),last=rows.at(-1),complete=rows.length===200&&rows.every(r=>r.win);
+ const failures=rows.flatMap(r=>r.attempts.filter(a=>!a.win)),reasons={};for(const a of failures)reasons[a.why]=(reasons[a.why]||0)+1;
+ const hardest=rows.map(r=>({level:r.l,win:r.win,attempts:r.attempts.length,failed:r.attempts.filter(a=>!a.win).length,seconds:r.time})).sort((a,b)=>b.failed-a.failed||b.seconds-a.seconds).slice(0,10);
+ const totalSeconds=s.seconds;return {...s,complete,highestUnlocked:complete?200:last.win?Math.min(200,last.l+1):last.l,blocked:complete||last.win?null:{level:last.l,sector:last.attempts.at(-1).sector,reason:last.attempts.at(-1).why},failedAttempts:failures.length,reasons,hardest,activeSeconds:totalSeconds,estimatedSessionSeconds:Math.round(totalSeconds+failures.length*3+Math.max(0,s.clearedFields-s.wins)*.45+s.wins*2),allFields:446};
+}
+if(typeof module!=='undefined'){module.exports={simulate,summarize,summarizeCareer,PROFILES,SHIM};if(require.main===module){const fs=require('node:fs'),path=require('node:path'),html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),name=process.argv[2]||'all',attempts=Number(process.argv[3]||3),start=Number(process.argv[4]||1),end=Number(process.argv[5]||200);const out={};for(const p of name==='all'?Object.keys(PROFILES):[name])out[p]=summarize(simulate(html,{profile:p,attempts,start,end}));console.log(JSON.stringify(out,null,2))}}
