@@ -1,0 +1,204 @@
+{
+  "engineCommit": "d86bdc190b913205d0448ad595eb4ed738ff057f",
+  "simulatorCommit": "dede3a39c5e6752a879ac94b269bc26c70b794e8",
+  "attemptLimit": 100,
+  "seedOffset": 0,
+  "profiles": [
+    {
+      "profile": "novice",
+      "complete": true,
+      "levels": 200,
+      "fields": 446,
+      "attempts": 878,
+      "failures": 432,
+      "activeSeconds": 19287.7,
+      "estimatedSessionSeconds": 21094,
+      "maxSectorAttempts": 35,
+      "maxSectorLevel": 195,
+      "maxSector": 3,
+      "firstAttemptLevels": 140,
+      "hardest": [
+        {
+          "level": 187,
+          "win": true,
+          "attempts": 37,
+          "failed": 34,
+          "seconds": 992.52
+        },
+        {
+          "level": 195,
+          "win": true,
+          "attempts": 37,
+          "failed": 34,
+          "seconds": 913.1
+        },
+        {
+          "level": 196,
+          "win": true,
+          "attempts": 31,
+          "failed": 27,
+          "seconds": 1005.24
+        }
+      ],
+      "finalLevelSeconds": 84.21,
+      "finalLevelAttempts": 5
+    },
+    {
+      "profile": "casual",
+      "complete": true,
+      "levels": 200,
+      "fields": 446,
+      "attempts": 541,
+      "failures": 95,
+      "activeSeconds": 8163.8,
+      "estimatedSessionSeconds": 8960,
+      "maxSectorAttempts": 9,
+      "maxSectorLevel": 196,
+      "maxSector": 4,
+      "firstAttemptLevels": 162,
+      "hardest": [
+        {
+          "level": 196,
+          "win": true,
+          "attempts": 12,
+          "failed": 8,
+          "seconds": 301.37
+        },
+        {
+          "level": 157,
+          "win": true,
+          "attempts": 9,
+          "failed": 6,
+          "seconds": 208.89
+        },
+        {
+          "level": 188,
+          "win": true,
+          "attempts": 10,
+          "failed": 6,
+          "seconds": 188.41
+        }
+      ],
+      "finalLevelSeconds": 65.86,
+      "finalLevelAttempts": 5
+    },
+    {
+      "profile": "medium",
+      "complete": true,
+      "levels": 200,
+      "fields": 446,
+      "attempts": 555,
+      "failures": 109,
+      "activeSeconds": 6528.5,
+      "estimatedSessionSeconds": 7366,
+      "maxSectorAttempts": 8,
+      "maxSectorLevel": 175,
+      "maxSector": 3,
+      "firstAttemptLevels": 141,
+      "hardest": [
+        {
+          "level": 175,
+          "win": true,
+          "attempts": 11,
+          "failed": 8,
+          "seconds": 189.37
+        },
+        {
+          "level": 166,
+          "win": true,
+          "attempts": 9,
+          "failed": 6,
+          "seconds": 106.07
+        },
+        {
+          "level": 174,
+          "win": true,
+          "attempts": 9,
+          "failed": 6,
+          "seconds": 90.74
+        }
+      ],
+      "finalLevelSeconds": 79.18,
+      "finalLevelAttempts": 6
+    },
+    {
+      "profile": "expert",
+      "complete": true,
+      "levels": 200,
+      "fields": 446,
+      "attempts": 556,
+      "failures": 110,
+      "activeSeconds": 6445.6,
+      "estimatedSessionSeconds": 7286,
+      "maxSectorAttempts": 15,
+      "maxSectorLevel": 195,
+      "maxSector": 3,
+      "firstAttemptLevels": 158,
+      "hardest": [
+        {
+          "level": 195,
+          "win": true,
+          "attempts": 17,
+          "failed": 14,
+          "seconds": 114.59
+        },
+        {
+          "level": 144,
+          "win": true,
+          "attempts": 16,
+          "failed": 13,
+          "seconds": 164.48
+        },
+        {
+          "level": 197,
+          "win": true,
+          "attempts": 9,
+          "failed": 6,
+          "seconds": 198.03
+        }
+      ],
+      "finalLevelSeconds": 52.87,
+      "finalLevelAttempts": 5
+    },
+    {
+      "profile": "elite",
+      "complete": true,
+      "levels": 200,
+      "fields": 446,
+      "attempts": 556,
+      "failures": 110,
+      "activeSeconds": 7078.8,
+      "estimatedSessionSeconds": 7920,
+      "maxSectorAttempts": 20,
+      "maxSectorLevel": 133,
+      "maxSector": 2,
+      "firstAttemptLevels": 157,
+      "hardest": [
+        {
+          "level": 133,
+          "win": true,
+          "attempts": 22,
+          "failed": 20,
+          "seconds": 728.55
+        },
+        {
+          "level": 171,
+          "win": true,
+          "attempts": 9,
+          "failed": 6,
+          "seconds": 158.67
+        },
+        {
+          "level": 198,
+          "win": true,
+          "attempts": 9,
+          "failed": 5,
+          "seconds": 102.93
+        }
+      ],
+      "finalLevelSeconds": 52.72,
+      "finalLevelAttempts": 5
+    }
+  ],
+  "notes": "One deterministic career per profile. Novice continued from consecutively cleared prefixes due execution time limits. No level skipped. Earlier expert, medium and casual runs never used retry index >=20, so extended retry policy is not exercised in those runs. Elite revalidated on final policy. Session estimates add 3s per failed attempt, 0.45s per intra-level sector transition and 2s per cleared level; no human playtest."
+}
