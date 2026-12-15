@@ -1,0 +1,1080 @@
+{
+  "selected": {
+    "195:3": [
+      "laser"
+    ],
+    "118:3": [
+      "checkpoint"
+    ],
+    "144:3": [
+      "hunter"
+    ],
+    "198:4": [
+      "laser"
+    ],
+    "174:3": [
+      "checkpoint"
+    ],
+    "133:2": [
+      "checkpoint"
+    ],
+    "180:3": [
+      "hunter"
+    ],
+    "143:3": [
+      "hunter"
+    ],
+    "175:3": [
+      "moving"
+    ],
+    "160:3": [
+      "hunter"
+    ],
+    "166:3": [
+      "checkpoint"
+    ],
+    "157:3": [
+      "checkpoint"
+    ],
+    "169:3": [
+      "moving"
+    ],
+    "129:2": [
+      "checkpoint"
+    ],
+    "125:1": [
+      "addFixed"
+    ]
+  },
+  "audit": [
+    {
+      "l": 195,
+      "p": [
+        [
+          "195:3",
+          [
+            "laser"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 0,
+        "fail": 11,
+        "time": 324,
+        "fields": 13
+      },
+      "after": {
+        "wins": 3,
+        "first": 0,
+        "fail": 10,
+        "time": 331,
+        "fields": 13
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 196,
+      "p": [
+        [
+          "196:4",
+          [
+            "laser"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 0,
+        "first": 0,
+        "fail": 21,
+        "time": 491,
+        "fields": 12
+      },
+      "after": {
+        "wins": 0,
+        "first": 0,
+        "fail": 21,
+        "time": 489,
+        "fields": 12
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 188,
+      "p": [
+        [
+          "188:4",
+          [
+            "laser"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 1,
+        "fail": 9,
+        "time": 466,
+        "fields": 18
+      },
+      "after": {
+        "wins": 2,
+        "first": 1,
+        "fail": 12,
+        "time": 498,
+        "fields": 17
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 118,
+      "p": [
+        [
+          "118:3",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 3,
+        "fail": 6,
+        "time": 259,
+        "fields": 13
+      },
+      "after": {
+        "wins": 4,
+        "first": 3,
+        "fail": 5,
+        "time": 346,
+        "fields": 14
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 144,
+      "p": [
+        [
+          "144:3",
+          [
+            "hunter"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 2,
+        "first": 1,
+        "fail": 12,
+        "time": 353,
+        "fields": 12
+      },
+      "after": {
+        "wins": 3,
+        "first": 2,
+        "fail": 8,
+        "time": 317,
+        "fields": 13
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 187,
+      "p": [
+        [
+          "187:3",
+          [
+            "checkpoint"
+          ]
+        ],
+        [
+          "187:1",
+          [
+            "moving"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 0,
+        "fail": 12,
+        "time": 372,
+        "fields": 13
+      },
+      "after": {
+        "wins": 2,
+        "first": 0,
+        "fail": 14,
+        "time": 348,
+        "fields": 12
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 156,
+      "p": [
+        [
+          "156:3",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 5,
+        "first": 1,
+        "fail": 7,
+        "time": 412,
+        "fields": 15
+      },
+      "after": {
+        "wins": 5,
+        "first": 1,
+        "fail": 8,
+        "time": 441,
+        "fields": 15
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 198,
+      "p": [
+        [
+          "198:4",
+          [
+            "laser"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 0,
+        "fail": 15,
+        "time": 431,
+        "fields": 17
+      },
+      "after": {
+        "wins": 3,
+        "first": 0,
+        "fail": 14,
+        "time": 431,
+        "fields": 17
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 148,
+      "p": [
+        [
+          "148:2",
+          [
+            "hunter"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 2,
+        "fail": 9,
+        "time": 334,
+        "fields": 12
+      },
+      "after": {
+        "wins": 3,
+        "first": 2,
+        "fail": 9,
+        "time": 373,
+        "fields": 13
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 168,
+      "p": [
+        [
+          "168:1",
+          [
+            "moving"
+          ]
+        ],
+        [
+          "168:3",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 0,
+        "fail": 13,
+        "time": 473,
+        "fields": 14
+      },
+      "after": {
+        "wins": 3,
+        "first": 1,
+        "fail": 13,
+        "time": 412,
+        "fields": 13
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 174,
+      "p": [
+        [
+          "174:3",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 3,
+        "fail": 4,
+        "time": 316,
+        "fields": 14
+      },
+      "after": {
+        "wins": 5,
+        "first": 3,
+        "fail": 3,
+        "time": 298,
+        "fields": 15
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 133,
+      "p": [
+        [
+          "133:2",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 5,
+        "first": 2,
+        "fail": 4,
+        "time": 208,
+        "fields": 10
+      },
+      "after": {
+        "wins": 5,
+        "first": 3,
+        "fail": 3,
+        "time": 187,
+        "fields": 10
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 180,
+      "p": [
+        [
+          "180:3",
+          [
+            "hunter"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 3,
+        "fail": 5,
+        "time": 307,
+        "fields": 14
+      },
+      "after": {
+        "wins": 4,
+        "first": 3,
+        "fail": 4,
+        "time": 315,
+        "fields": 14
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 143,
+      "p": [
+        [
+          "143:3",
+          [
+            "hunter"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 2,
+        "first": 2,
+        "fail": 13,
+        "time": 280,
+        "fields": 8
+      },
+      "after": {
+        "wins": 3,
+        "first": 2,
+        "fail": 10,
+        "time": 260,
+        "fields": 9
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 175,
+      "p": [
+        [
+          "175:3",
+          [
+            "moving"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 2,
+        "first": 1,
+        "fail": 12,
+        "time": 344,
+        "fields": 11
+      },
+      "after": {
+        "wins": 3,
+        "first": 0,
+        "fail": 13,
+        "time": 375,
+        "fields": 12
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 160,
+      "p": [
+        [
+          "160:3",
+          [
+            "hunter"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 2,
+        "first": 2,
+        "fail": 9,
+        "time": 268,
+        "fields": 12
+      },
+      "after": {
+        "wins": 3,
+        "first": 2,
+        "fail": 7,
+        "time": 272,
+        "fields": 13
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 166,
+      "p": [
+        [
+          "166:3",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 2,
+        "first": 2,
+        "fail": 9,
+        "time": 341,
+        "fields": 12
+      },
+      "after": {
+        "wins": 3,
+        "first": 2,
+        "fail": 7,
+        "time": 329,
+        "fields": 13
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 197,
+      "p": [
+        [
+          "197:3",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 2,
+        "fail": 6,
+        "time": 317,
+        "fields": 14
+      },
+      "after": {
+        "wins": 4,
+        "first": 0,
+        "fail": 8,
+        "time": 371,
+        "fields": 14
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 163,
+      "p": [
+        [
+          "163:3",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 1,
+        "fail": 10,
+        "time": 543,
+        "fields": 14
+      },
+      "after": {
+        "wins": 3,
+        "first": 1,
+        "fail": 11,
+        "time": 499,
+        "fields": 13
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 199,
+      "p": [
+        [
+          "199:3",
+          [
+            "moving"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 3,
+        "fail": 5,
+        "time": 247,
+        "fields": 13
+      },
+      "after": {
+        "wins": 4,
+        "first": 3,
+        "fail": 5,
+        "time": 263,
+        "fields": 13
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 157,
+      "p": [
+        [
+          "157:3",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 2,
+        "first": 1,
+        "fail": 14,
+        "time": 444,
+        "fields": 12
+      },
+      "after": {
+        "wins": 4,
+        "first": 1,
+        "fail": 9,
+        "time": 417,
+        "fields": 14
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 159,
+      "p": [
+        [
+          "159:3",
+          [
+            "checkpoint"
+          ]
+        ],
+        [
+          "159:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 2,
+        "fail": 5,
+        "time": 377,
+        "fields": 14
+      },
+      "after": {
+        "wins": 4,
+        "first": 1,
+        "fail": 6,
+        "time": 381,
+        "fields": 14
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 169,
+      "p": [
+        [
+          "169:3",
+          [
+            "moving"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 0,
+        "fail": 12,
+        "time": 526,
+        "fields": 13
+      },
+      "after": {
+        "wins": 3,
+        "first": 1,
+        "fail": 11,
+        "time": 509,
+        "fields": 13
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 171,
+      "p": [
+        [
+          "171:1",
+          [
+            "moving"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 2,
+        "first": 1,
+        "fail": 11,
+        "time": 355,
+        "fields": 8
+      },
+      "after": {
+        "wins": 2,
+        "first": 0,
+        "fail": 13,
+        "time": 437,
+        "fields": 8
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 124,
+      "p": [
+        [
+          "124:1",
+          [
+            "moving"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 1,
+        "fail": 9,
+        "time": 249,
+        "fields": 9
+      },
+      "after": {
+        "wins": 3,
+        "first": 1,
+        "fail": 9,
+        "time": 270,
+        "fields": 9
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 179,
+      "p": [
+        [
+          "179:3",
+          [
+            "moving"
+          ]
+        ],
+        [
+          "179:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 5,
+        "first": 4,
+        "fail": 2,
+        "time": 265,
+        "fields": 15
+      },
+      "after": {
+        "wins": 4,
+        "first": 4,
+        "fail": 3,
+        "time": 254,
+        "fields": 14
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 183,
+      "p": [
+        [
+          "183:2",
+          [
+            "moving"
+          ]
+        ],
+        [
+          "183:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 3,
+        "fail": 4,
+        "time": 266,
+        "fields": 14
+      },
+      "after": {
+        "wins": 4,
+        "first": 2,
+        "fail": 6,
+        "time": 306,
+        "fields": 14
+      },
+      "harder": false,
+      "accepted": false
+    },
+    {
+      "l": 129,
+      "p": [
+        [
+          "129:2",
+          [
+            "checkpoint"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 2,
+        "fail": 6,
+        "time": 298,
+        "fields": 9
+      },
+      "after": {
+        "wins": 5,
+        "first": 2,
+        "fail": 3,
+        "time": 235,
+        "fields": 10
+      },
+      "harder": false,
+      "accepted": true
+    },
+    {
+      "l": 125,
+      "p": [
+        [
+          "125:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 4,
+        "fail": 3,
+        "time": 136,
+        "fields": 9
+      },
+      "after": {
+        "wins": 4,
+        "first": 3,
+        "fail": 4,
+        "time": 141,
+        "fields": 9
+      },
+      "harder": true,
+      "accepted": true
+    },
+    {
+      "l": 127,
+      "p": [
+        [
+          "127:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 3,
+        "fail": 6,
+        "time": 93,
+        "fields": 8
+      },
+      "after": {
+        "wins": 3,
+        "first": 2,
+        "fail": 7,
+        "time": 127,
+        "fields": 8
+      },
+      "harder": true,
+      "accepted": false
+    },
+    {
+      "l": 134,
+      "p": [
+        [
+          "134:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 5,
+        "first": 4,
+        "fail": 1,
+        "time": 204,
+        "fields": 15
+      },
+      "after": {
+        "wins": 5,
+        "first": 4,
+        "fail": 1,
+        "time": 206,
+        "fields": 15
+      },
+      "harder": true,
+      "accepted": false
+    },
+    {
+      "l": 141,
+      "p": [
+        [
+          "141:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 5,
+        "first": 5,
+        "fail": 0,
+        "time": 179,
+        "fields": 15
+      },
+      "after": {
+        "wins": 5,
+        "first": 5,
+        "fail": 0,
+        "time": 184,
+        "fields": 15
+      },
+      "harder": true,
+      "accepted": false
+    },
+    {
+      "l": 145,
+      "p": [
+        [
+          "145:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 3,
+        "fail": 4,
+        "time": 213,
+        "fields": 13
+      },
+      "after": {
+        "wins": 4,
+        "first": 3,
+        "fail": 4,
+        "time": 216,
+        "fields": 13
+      },
+      "harder": true,
+      "accepted": false
+    },
+    {
+      "l": 149,
+      "p": [
+        [
+          "149:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 5,
+        "first": 5,
+        "fail": 0,
+        "time": 202,
+        "fields": 15
+      },
+      "after": {
+        "wins": 5,
+        "first": 5,
+        "fail": 0,
+        "time": 204,
+        "fields": 15
+      },
+      "harder": true,
+      "accepted": false
+    },
+    {
+      "l": 164,
+      "p": [
+        [
+          "164:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 4,
+        "first": 2,
+        "fail": 5,
+        "time": 281,
+        "fields": 12
+      },
+      "after": {
+        "wins": 3,
+        "first": 2,
+        "fail": 7,
+        "time": 244,
+        "fields": 9
+      },
+      "harder": true,
+      "accepted": false
+    },
+    {
+      "l": 167,
+      "p": [
+        [
+          "167:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 5,
+        "first": 3,
+        "fail": 3,
+        "time": 461,
+        "fields": 15
+      },
+      "after": {
+        "wins": 5,
+        "first": 3,
+        "fail": 3,
+        "time": 463,
+        "fields": 15
+      },
+      "harder": true,
+      "accepted": false
+    },
+    {
+      "l": 177,
+      "p": [
+        [
+          "177:1",
+          [
+            "addFixed"
+          ]
+        ]
+      ],
+      "base": {
+        "wins": 3,
+        "first": 2,
+        "fail": 7,
+        "time": 361,
+        "fields": 13
+      },
+      "after": {
+        "wins": 3,
+        "first": 2,
+        "fail": 7,
+        "time": 366,
+        "fields": 13
+      },
+      "harder": true,
+      "accepted": false
+    }
+  ]
+}
