@@ -1,5 +1,5 @@
 /* RELAY 4.0: extend the existing campaign, preserving levels 1–200. */
-function patch(html){
+function patch(html,reliefPlan={"600:5":1,"800:4":1,"800:5":1,"950:2":2,"950:3":2,"950:5":2,"950:6":3,"990:6":2}){
  function rep(a,b){if(!html.includes(a))throw Error('Missing '+a.slice(0,100));html=html.replace(a,b)}
  rep("versione 3.2.0 · Marble Progression","versione 4.0.0 · 1000 Levels");
  rep("const MARBLE_INTRO=", "const CAMPAIGN_MAX=1000;\nconst MARBLE_INTRO=");
@@ -23,7 +23,7 @@ function campaignTemplate(l,s,count){
  if(s===count&&t===200)t=190;
  return t;
 }
-function campaignTune(l){if(l<=200)return BALANCE_PLAN[l]||0;return l<=400?-1:l<=700?0:1}
+function campaignTune(l){if(l<=200)return BALANCE_PLAN[l]||0;return Object.prototype.hasOwnProperty.call(BALANCE_PLAN,l)?BALANCE_PLAN[l]:l<=400?-1:l<=700?0:1}
 function extendedField(f,l,s,count){
  if(l<=200)return f;
  const p=(l-201)/799,boss=s===count&&l%10===0;
@@ -49,6 +49,8 @@ function extendedField(f,l,s,count){
 function fieldForSector(l,s,count,type=0){const extra=s<count;const difficulty=campaignTemplate(l,s,count);`);
  rep("const tune=BALANCE_PLAN[l]||0;const f=generate(difficulty", "const tune=campaignTune(l);const f=generate(difficulty");
  rep("return marbleRelieve(f,MARBLE_RELIEF[l+':'+s]||0)}","return extendedField(marbleRelieve(f,MARBLE_RELIEF[l+':'+s]||0),l,s,count)}");
+ html=html.replace("const EXTENSION_RELIEF={};","const EXTENSION_RELIEF="+JSON.stringify(reliefPlan)+";");
+ rep("field=sectorMode()?fieldForSector(level,sector,sectorCount,entry.type):generate(difficulty,seed,mode==='puzzle')","field=sectorMode()?fieldForSector(level,sector,sectorCount,entry.type):mode==='zen'&&level>200?fieldForSector(level,1,sectorsFor(level),0):generate(difficulty,seed,mode==='puzzle')");
  // Keep the prior 3.2 save key and checkpoint schema: old levels are unchanged.
  rep("m==='puzzle'?20:200);round=1;","m==='puzzle'?20:CAMPAIGN_MAX);round=1;");
  rep("start('career',clamp(n,1,200),true)","start('career',clamp(n,1,CAMPAIGN_MAX),true)");
