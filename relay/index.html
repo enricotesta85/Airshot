@@ -6,7 +6,7 @@
 .sectorstrip{display:flex;align-items:center;gap:8px;font-size:10px;color:#8cecff;letter-spacing:.11em;margin:0 2px 6px}.sectorstrip[hidden]{display:none}.sectorstrip .segments{display:flex;flex:1;gap:4px}.sectorstrip i{height:4px;flex:1;background:#263a51;border-radius:4px}.sectorstrip i.done{background:#5ff5a9}.sectorstrip i.now{background:#6eefff;box-shadow:0 0 7px #65eaff}.challenge{min-height:0;margin:0 2px 6px;font-size:10px;color:#aac0d5}.powerrow{margin-bottom:5px}.powerrow button{padding:5px;font-size:10px}#powerBtn{display:none}.testbar{margin:4px 0;gap:3px}.testbar span{display:none}.testbar button{flex:1;padding:6px 3px;font-size:9px}.sectorflash{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;background:#0b2949a0;color:#a6faff;font-size:18px;font-weight:800;letter-spacing:.13em;text-shadow:0 0 20px #6ef5ff;transition:opacity .2s}.sectorflash.on{opacity:1}.tipline{color:#ffd78a;font-size:10px;margin:0 2px 5px;line-height:1.2}.tipline{height:25px;min-height:25px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.tipline[hidden]{display:-webkit-box;visibility:hidden}.tipline.other{display:none}.menu{gap:7px}.menu button{padding:11px 15px}
 @media(prefers-reduced-motion:reduce){.sectorflash{transition:none}}
 </style></head><body><main id="app">
-<section id="home" class="screen on"><div class="logo"><div class="orb"></div><b>RELAY</b><small>TILT · TRANSFER · SURVIVE</small></div><div class="menu"><button class="primary" data-mode="career">CARRIERA <small id="continueLabel">LIVELLO 01</small></button><button data-mode="endless">INFINITA <small>RESISTI</small></button><button data-mode="puzzle">PUZZLE <small>20 SFIDE</small></button><button data-mode="time">60 SECONDI <small>CRONOMETRO</small></button><button data-mode="daily">SFIDA GIORNALIERA <small>3 SFIDE</small></button><button id="extraBtn">ALTRE MODALITÀ <small>ARCADE + LAB</small></button></div><div class="foot"><button id="tutorialBtn">COME SI GIOCA</button><button id="statsBtn">STATISTICHE</button><button id="levelsBtn">LIVELLI</button></div><button id="testToggle" style="margin-top:7px;padding:8px;font-size:11px">MODALITÀ TEST · OFF</button><div class="notice">Inclina il telefono per giocare · versione 3.1.1 · Balance Beta</div></section>
+<section id="home" class="screen on"><div class="logo"><div class="orb"></div><b>RELAY</b><small>TILT · TRANSFER · SURVIVE</small></div><div class="menu"><button class="primary" data-mode="career">CARRIERA <small id="continueLabel">LIVELLO 01</small></button><button data-mode="endless">INFINITA <small>RESISTI</small></button><button data-mode="puzzle">PUZZLE <small>20 SFIDE</small></button><button data-mode="time">60 SECONDI <small>CRONOMETRO</small></button><button data-mode="daily">SFIDA GIORNALIERA <small>3 SFIDE</small></button><button id="extraBtn">ALTRE MODALITÀ <small>ARCADE + LAB</small></button></div><div class="foot"><button id="tutorialBtn">COME SI GIOCA</button><button id="statsBtn">STATISTICHE</button><button id="levelsBtn">LIVELLI</button></div><button id="testToggle" style="margin-top:7px;padding:8px;font-size:11px">MODALITÀ TEST · OFF</button><div class="notice">Inclina il telefono per giocare · versione 3.2.0 · Marble Progression</div></section>
 <section id="play" class="screen"><div class="top"><button id="back" aria-label="Menu">‹</button><h2 id="modeTitle">CARRIERA</h2><button id="pause">Ⅱ</button></div><div class="hud"><div><small id="levelLabel">LIVELLO</small><strong id="levelVal">01</strong></div><div><small>RELAY</small><strong id="relayVal">0/3</strong></div><div><small id="scoreLabel">TEMPO</small><strong id="scoreVal">0.0</strong></div></div><div class="sectorstrip" id="sectorstrip" hidden><span id="sectorText"></span><div class="segments" id="segments"></div></div><div class="challenge" id="challenge"></div><div class="tipline" id="tipline" hidden></div><div class="testbar" id="testbar" hidden style="display:none"><button id="prevTest">‹ LIV.</button><span>TEST · nessun record</span><button id="skipTest">SALTA LIVELLO ›</button><button id="jumpTest">SCEGLI</button><button id="skipSector">SETTORE ›</button></div><div class="board"><canvas id="canvas" aria-label="Campo di gioco RELAY"></canvas><div class="sectorflash" id="sectorflash"></div></div><div class="status"><span id="sensorState"><i class="dot"></i>Sensori in attesa</span><span id="typeState">● NORMALE</span></div><div class="powerrow"><button id="powerBtn">POTERE</button><button id="ruleBtn">REGOLE</button></div><div class="controls"><button id="enable">ATTIVA SENSORE</button><button id="calibrate">AZZERA</button><button id="touch">TOUCH</button><button id="retry">RIPROVA</button></div><div class="portrait">Consigliato: telefono in verticale</div></section>
 <section id="details" class="screen"><div class="top"><button id="detailBack">‹</button><h2 id="detailTitle"></h2></div><div class="info" id="detailBody"></div></section>
 <div class="overlay" id="overlay"><div class="card"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="dialogButtons"></div></div></div></main>
@@ -61,15 +61,75 @@ const POWERS=['REWIND','FREEZE','SHIELD','SLOW MOTION','RECALL','PHASE','BRAKE']
 const TEST_ENABLED=true;let testMode=false,customLevel=null,dailyTier=1,runSeed=0,ghostSource=null;
 
 const initial={unlocked:1,puzzle:1,games:0,wins:0,transfers:0,endless:0,time:0,daily:{},medals:{},records:{},skin:0,ghosts:{},legacyMedals:{},careerCheckpoint:null};
-let saved;try{const v3=localStorage.getItem('relay.save.v3');if(v3)saved={...initial,...JSON.parse(v3)};else{const old=JSON.parse(localStorage.getItem('relay.save.v1')||'{}');saved={...initial,...old,legacyMedals:old.medals||{},medals:{},ghosts:{},careerCheckpoint:null}}}catch(e){saved={...initial}}function save(){try{localStorage.setItem('relay.save.v3',JSON.stringify(saved))}catch(e){}}
+let saved;try{const v32=localStorage.getItem('relay.save.v3.2');if(v32)saved={...initial,...JSON.parse(v32)};else{const v3=localStorage.getItem('relay.save.v3'),old=JSON.parse(v3||localStorage.getItem('relay.save.v1')||'{}'),legacy={...(old.legacyMedals||{})};for(const [k,m] of Object.entries(old.medals||{}))if(!legacy[k]||(m.stars||0)>(legacy[k].stars||0))legacy[k]=m;saved={...initial,...old,legacyMedals:legacy,medals:Object.fromEntries(Object.entries(old.medals||{}).map(([k,m])=>[k,{stars:m.stars||0,plat:!!m.plat}])),ghosts:{},careerCheckpoint:null}}}catch(e){saved={...initial}}function save(){try{localStorage.setItem('relay.save.v3.2',JSON.stringify(saved))}catch(e){}}
 function rng(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* RELAY 3.2 — deterministic campaign marble curriculum. */
+const MARBLE_INTRO=[1,120,35,30,140,25,45,50,70,15,20,100,160,60,40,10,150,80,90,130,110,55];
+const MARBLE_CLASS=[0,3,2,2,4,1,2,2,3,1,1,3,4,2,2,1,4,3,3,3,3,2];
+const MARBLE_WEIGHT=[3,7,3,2,12,1,2,2,5,2,2,6,12,2,2,2,11,4,5,7,6,2];
+const MARBLE_DIFFICULTY=[1,8,4,4,9,3,5,5,6,2,3,7,10,5,5,2,9,6,6,8,7,5];
+const MARBLE_MIX=[[1,100,0,0,0,0],[10,90,10,0,0,0],[20,70,30,0,0,0],[30,55,35,10,0,0],[40,45,30,25,0,0],[50,35,30,35,0,0],[60,30,30,40,0,0],[70,25,25,40,10,0],[80,22,23,40,15,0],[90,18,22,35,25,0],[100,15,20,35,30,0],[110,13,19,33,35,0],[120,12,18,30,40,0],[130,10,17,28,45,0],[140,8,15,25,42,10],[150,7,13,25,40,15],[160,6,12,22,40,20],[170,5,10,20,40,25],[180,4,9,17,42,28],[190,3,8,16,41,32],[200,3,7,15,40,35]];
+function marbleMix(l){
+ let hi=MARBLE_MIX.findIndex(a=>a[0]>=l);if(hi<0)hi=MARBLE_MIX.length-1;let a=MARBLE_MIX[Math.max(0,hi-1)],b=MARBLE_MIX[hi],t=a[0]===b[0]?0:(l-a[0])/(b[0]-a[0]);
+ const p=a.slice(1).map((v,i)=>v+(b[i+1]-v)*t);
+ // Before a class unlocks, redistribute its interpolated share to the previous unlocked class.
+ for(let c=4;c>=1;c--)if(!MARBLE_CLASS.some((x,i)=>x===c&&MARBLE_INTRO[i]<=l)){p[c-1]+=p[c];p[c]=0}
+ return p;
+}
+function marbleLesson(l,s){if(s!==1)return null;let t=MARBLE_INTRO.findIndex((v,i)=>i!==0&&l>=v&&l-v<=4);return t<0?null:{type:t,age:l-MARBLE_INTRO[t]}}
+function marbleSlotCount(l,s,count,tune){
+ const extra=s<count,d=l===200&&extra?[38,58,108,148][s-1]:l,wi=Math.floor((d-1)/10),stage=(d-1)%10,boss=stage===9&&!extra;
+ const base=extra?Math.min(7,3+Math.floor(wi/5)+(s%2)):Math.min(12,2+Math.floor(wi/2)+(stage>=4?1:0)+(boss?1:0));
+ const n=!extra&&(d===170||d===200)?base:Math.max(2,Math.min(extra?9:12,base+(tune===2?2:tune===1?1:tune<=-3?-2:tune===-2?-1:0)));
+ return marbleLesson(l,s)?.age===0?Math.min(n,4):n;
+}
+function marbleHash(l,s,i,t){let x=(Math.imul(l,73856093)^Math.imul(s,19349663)^Math.imul(i+1,83492791)^Math.imul(t+1,2654435761))>>>0;x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;return (x>>>0)/4294967296}
+function buildMarbleRoster(){
+ const roster={},balance=Array(22).fill(0),classBalance=Array(5).fill(0);
+ for(let l=1;l<=200;l++){
+  const count=sectorsFor(l),mix=marbleMix(l),eligible=MARBLE_INTRO.map((v,i)=>v<=l?i:-1).filter(i=>i>=0);
+  for(let s=1;s<=count;s++){
+   const n=marbleSlotCount(l,s,count,BALANCE_PLAN[l]||0),lesson=marbleLesson(l,s),types=[];
+   for(let i=0;i<n;i++){
+    for(let c=0;c<5;c++)classBalance[c]+=mix[c]/100;
+    for(let c=0;c<5;c++){const pool=eligible.filter(t=>MARBLE_CLASS[t]===c),weights=pool.map(t=>MARBLE_WEIGHT[t]*Math.min(1,(l-MARBLE_INTRO[t]+1)/5)),den=weights.reduce((a,b)=>a+b,0);for(let j=0;j<pool.length;j++)balance[pool[j]]+=mix[c]/100*weights[j]/den}
+    let t;
+    if(lesson&&i===0)t=lesson.type;
+    else{
+     let pool=eligible.slice();
+     if(lesson?.age===0)pool=pool.filter(t=>MARBLE_CLASS[t]<=Math.min(2,MARBLE_CLASS[lesson.type])&&t!==lesson.type);
+     // No consecutive extremes before 161; no repeated extreme type in a row later.
+     if(l<161&&MARBLE_CLASS[types.at(-1)]===4)pool=pool.filter(t=>MARBLE_CLASS[t]!==4);
+     else if(MARBLE_CLASS[types.at(-1)]===4)pool=pool.filter(t=>t!==types.at(-1));
+     if(!pool.length)pool=[0];
+     let classes=[...new Set(pool.map(t=>MARBLE_CLASS[t]))];
+     let c=classes.sort((a,b)=>classBalance[b]-classBalance[a]+.04*(marbleHash(l,s,i,b)-marbleHash(l,s,i,a)))[0];
+     pool=pool.filter(t=>MARBLE_CLASS[t]===c);
+     t=pool.sort((a,b)=>balance[b]-balance[a]+.03*(marbleHash(l,s,i,b)-marbleHash(l,s,i,a)))[0];
+    }
+    classBalance[MARBLE_CLASS[t]]--;balance[t]--;types.push(t);
+   }
+   roster[l+':'+s]=types;
+  }
+ }
+ return roster
+}
+let marbleRoster=null;
+function campaignMarbles(l,s){if(!marbleRoster)marbleRoster=buildMarbleRoster();return marbleRoster[l+':'+s].slice()}
+function marbleRuleRoster(types,rule,l,lesson){
+ if(rule==='twin'&&l>=150){let i=types.indexOf(16);if(i>=0)[types[i],types[types.length-1]]=[types[types.length-1],types[i]];else types[types.length-1]=16}
+ if(rule==='recycle'&&l>=55){let i=types.indexOf(21);if(i>=0&&!lesson)[types[i],types[0]]=[types[0],types[i]]}
+ if(rule==='color')for(let i=1;i<types.length;i++)if(types[i]===types[i-1]){let j=types.findIndex((t,k)=>k>i&&t!==types[i]);if(j>=0)[types[i],types[j]]=[types[j],types[i]];else {const c=MARBLE_CLASS[types[i]],p=MARBLE_INTRO.map((v,t)=>v<=l&&MARBLE_CLASS[t]===c&&t!==types[i-1]?t:-1).filter(t=>t>=0);types[i]=p[0]??(types[i]===0?15:0)}}
+ return types;
+}
+
 function generate(l,seed,puzzle=false,config={}){
  l=clamp(Math.floor(l),1,200);const random=rng(seed),wi=Math.floor((l-1)/10),stage=(l-1)%10,world=WORLDS[wi],extra=!!config.extra,boss=stage===9&&!extra;
- const balls=[],hazards=[],portals=[],zones=[],walls=[],used=[],exit={x:180,y:35,r:20},start={x:180,y:525,type:config.entryType||0,state:'active',r:marbleRadius(config.entryType||0)/MARBLE_SCALE};
+ const balls=[],hazards=[],portals=[],zones=[],walls=[],used=[],exit={x:180,y:35,r:20},start={x:180,y:525,type:config.entryType||0,state:'active',r:marbleRadius(config.entryType||0)/(config.curriculum?1:MARBLE_SCALE)};
  used.push({...start,r:Math.max(22,start.r+10)},{...exit,r:28});
  const baseN=extra?Math.min(7,3+Math.floor(wi/5)+(config.index%2)):Math.min(12,2+Math.floor(wi/2)+(stage>=4?1:0)+(boss?1:0)+(puzzle?1:0));
- const tune=config.tune||0,hand=!extra&&(l===170||l===200);const n=hand?baseN:Math.max(2,Math.min(extra?9:12,baseN+(tune===2?2:tune===1?1:tune<=-3?-2:tune===-2?-1:0)));
+ const tune=config.tune||0,hand=!extra&&(l===170||l===200),curr=config.curriculum||null,lesson=curr?marbleLesson(curr.level,config.index):null;const n=curr?curr.types.length:hand?baseN:Math.max(2,Math.min(extra?9:12,baseN+(tune===2?2:tune===1?1:tune<=-3?-2:tune===-2?-1:0)));
  const special=world[2],previous=WORLDS.slice(0,wi).flatMap(w=>w[2]);
  let rule=stage<2?'none':world[3];if(wi>=16&&stage>=5)rule=[
  ['color','sequence','recycle','dual','sequence'],
@@ -81,6 +141,7 @@ function generate(l,seed,puzzle=false,config={}){
  if(wi===3&&stage>=2)rule='impact';if(wi===9&&stage>=2)rule='clock';
  if(wi===11)rule='twin';
  if(extra)rule=['clock','dark','gravity','hunter'].includes(world[3])&&config.index%2===0?world[3]:'none';
+ if(curr){if(rule==='twin'&&curr.level<150)rule='last';if(curr.level>=150&&!extra&&rule==='none'&&curr.types.includes(16)&&!lesson)rule='twin';if(lesson&&lesson.age<=2)rule='none';else if(lesson&&['twin','recycle','color'].includes(rule))rule='none';curr.types=marbleRuleRoster(curr.types,rule,curr.level,lesson)}
  const bossNames=['First Relay','The Guardian','The Mirror','The Velocity Gate','The Architect','The Poles','The Nexus','The Glacier','The Reactor','The Clock','The Shadow','The Twins','The Orbit','The Collapse','The Devourer','The Lock','The Paradox','The Chaos','The Master','The Singularity'];
  const phase=Math.floor(stage/3);
  function place(x,y,r,gap=12){const p={x,y,r};if(x<r+8||x>W-r-8||y<r+8||y>H-r-8||used.some(q=>dist(p,q)<r+q.r+gap))return null;used.push(p);return p}
@@ -95,8 +156,9 @@ function generate(l,seed,puzzle=false,config={}){
   if(extra&&i===n-1&&(l+config.index)%3===0){const pool=[...previous,...special].filter(t=>[1,2,3,4,5,7,9,11,14,15,18].includes(t));if(pool.length)type=pool[(l+config.index*7)%pool.length]}
   if(rule==='twin'&&i===n-1)type=16;if(rule==='recycle'&&i===0)type=21;
   if(rule==='color'&&i>0&&type===balls[i].type)type=type===0?2:0;
-  let r=marbleRadius(type)/MARBLE_SCALE;
-  let p=place(clamp(base+(random()-.5)*(stage<2?32:80),35,325),y,r,12)||randomPlace(r,12);
+  if(curr)type=curr.types[i];
+  let r=marbleRadius(type)/(curr?1:MARBLE_SCALE);
+  let p=place(clamp((lesson?.age===0?180+((i%2)?28:-28):base)+(random()-.5)*(lesson?.age===0?16:stage<2?32:80),35,325),y,r,12)||randomPlace(r,12);
   if(!p)throw Error('Impossibile collocare biglia '+l);
   balls.push({...p,type,state:'idle',order:i+1,id:i+1});
  }
@@ -104,10 +166,11 @@ function generate(l,seed,puzzle=false,config={}){
  for(const b of balls)if(b.type===16)used.push({x:W-b.x,y:H-b.y,r:b.r+10});
  let hc=wi===0?0:Math.min(8,1+Math.floor(wi/3)+(stage>=5?1:0)+(boss?1:0));
  if(stage<2&&wi>1)hc=Math.min(hc,Math.max(1,Math.floor(wi/4)));if(extra)hc=Math.min(hc,1+Math.floor(wi/6)+(config.index%2));if(wi>0)hc=Math.max(boss?1:0,Math.min(8,hc+(tune>0?tune:tune<=-3?-3:tune===-2?-2:tune===-1?-1:0)));
+ if(lesson&&lesson.age<=2)hc=Math.min(hc,lesson.age===0?0:lesson.age===1?2:3);
  for(let i=0;i<hc;i++){
   const kind=wi>=17&&i%3===2?'blink':wi>=13&&i%3===1?'rotating':wi>=4&&stage>=3&&i%2===0?'moving':'fixed';
-  let p=randomPlace(kind==='fixed'||kind==='blink'?13:30,13);if(!p)continue;
-  hazards.push({x:p.x,y:p.y,ox:p.x,oy:p.y,r:Math.min(17,11+Math.floor(wi/3)),kind,phase:random()*6.28,visible:true});
+  const k=lesson?.age===1?'fixed':lesson?.age===2&&i===0?'moving':kind;let p=randomPlace(k==='fixed'||k==='blink'?(curr?17:13):(curr?39:30),13);if(!p)continue;
+  hazards.push({x:p.x,y:p.y,ox:p.x,oy:p.y,r:Math.min(17,11+Math.floor(wi/3)),kind:k,phase:random()*6.28,visible:true});
  }
  function zone(kind,r=30){const p=randomPlace(r,8);if(p)zones.push({...p,kind})}
  if(wi===6||wi>6&&stage>=5&&wi%3===0){const a=randomPlace(16,10),b=randomPlace(16,10);if(a&&b)portals.push(a,b)}
@@ -117,7 +180,7 @@ function generate(l,seed,puzzle=false,config={}){
  }
  let switcher=null;if(rule==='switch'){switcher=randomPlace(13,10);if(!switcher)switcher={x:180,y:490,r:13}}
  let hunter=null;if(rule==='hunter'||boss&&wi>=14){const p=randomPlace(18,10);if(p)hunter={...p,r:13}}
- if(boss&&wi<14){const p=randomPlace(33,8);if(p)hazards.push({x:p.x,y:p.y,ox:p.x,oy:p.y,r:15,kind:wi===0?'moving':wi===2?'mirror':wi===10?'blink':'rotating',phase:0,visible:true,boss:true})}
+ if(boss&&wi<14&&!(lesson&&lesson.age<=2)){const p=randomPlace(curr?39:33,8);if(p)hazards.push({x:p.x,y:p.y,ox:p.x,oy:p.y,r:15,kind:wi===0?'moving':wi===2?'mirror':wi===10?'blink':'rotating',phase:0,visible:true,boss:true})}
  // Offset checkpoints add genuine navigation and a choice of safe approach. They are never placed on a marble, hazard or wall.
  const checkpoints=[];const count=extra?0:wi<6?0:wi<10?(stage>=3?1:0):wi<14?1+(stage>=7?1:0):2+(stage>=6?1:0);
  for(let i=0;i<count;i++){const after=Math.max(1,Math.floor(n*(i+1)/(count+1)));let p=null;const row=balls[after];for(let j=0;j<120&&!p;j++)p=place(50+random()*260,clamp(row.y+(random()-.5)*140,75,480),12,11);p=p||randomPlace(12,11);if(p)checkpoints.push({...p,r:12,after,done:false})}
@@ -127,7 +190,7 @@ function generate(l,seed,puzzle=false,config={}){
  if(!extra&&(l===170||l===200)){
   hunter=null;walls.length=0;portals.length=0;zones.length=0;checkpoints.length=0;hazards.length=0;
   const layout=l===170?[[85,463],[275,440],[275,390],[85,365],[85,315],[275,290],[275,240],[85,215],[85,165],[275,140],[275,90],[180,80]]:[[74,465],[286,448],[286,395],[74,378],[74,325],[286,308],[286,255],[74,238],[74,185],[286,168],[286,115],[180,92]];
-  for(let i=1;i<balls.length;i++){balls[i].x=layout[i-1][0];balls[i].y=layout[i-1][1];balls[i].type=i%3===0?(l===200?5:1):0;balls[i].r=R/MARBLE_SCALE}
+  for(let i=1;i<balls.length;i++){balls[i].x=layout[i-1][0];balls[i].y=layout[i-1][1];if(!curr){balls[i].type=i%3===0?(l===200?5:1):0;balls[i].r=R/MARBLE_SCALE}}
   const obstacleLayout=l===170?[[180,405,'fixed'],[180,260,'moving'],[180,130,'fixed']]:[[180,405,'moving'],[180,260,'rotating'],[180,130,'moving']];
   for(const [x,y,kind] of obstacleLayout)hazards.push({x,y,ox:x,oy:y,r:12,kind,phase:0,visible:true,boss:true});
   checkpoints.push({x:180,y:345,r:12,after:4,done:false},{x:180,y:205,r:12,after:8,done:false});
@@ -135,13 +198,15 @@ function generate(l,seed,puzzle=false,config={}){
  }
  // Keep the original seeded layouts; apply the enlarged physical radii after placement.
  for(const b of balls)b.r=marbleRadius(b.type);
+ if(curr&&hand){for(let i=hazards.length-1;i>=0;i--){const h=hazards[i];if(balls.some(b=>dist(b,h)<b.r+h.r+5||b.type===16&&Math.hypot(W-b.x-h.x,H-b.y-h.y)<b.r+h.r+5))hazards.splice(i,1)}}
  // Add existing fixed obstacle type near an ordered route, but only in verified open space.
- if(tune>0&&wi>=3){const rng2=rng(seed^0x5a17c9);for(let k=0;k<tune;k++){let choices=[];for(let j=0;j<90;j++){const i=1+Math.floor(rng2()*(balls.length-1)),a=balls[i-1],b=balls[i],t=.3+.4*rng2(),x=a.x+(b.x-a.x)*t+(rng2()-.5)*60,y=a.y+(b.y-a.y)*t+(rng2()-.5)*60,r=11+Math.min(4,Math.floor(wi/5));const p={x,y,r};if(x<50||x>310||y<75||y>480)continue;if(balls.some(q=>dist(p,q)<r+q.r+14||q.type===16&&Math.hypot(x-(W-q.x),y-(H-q.y))<r+q.r+18))continue;if(hazards.some(q=>dist(p,q)<r+q.r+30)||walls.some(w=>wallCollision({x,y,r:r+18},w))||checkpoints.some(q=>dist(p,q)<r+q.r+14)||portals.some(q=>dist(p,q)<r+q.r+14)||switcher&&dist(p,switcher)<r+switcher.r+15||hunter&&dist(p,hunter)<r+hunter.r+15)continue;choices.push(p)}if(choices.length){let p=choices[0];hazards.push({...p,ox:p.x,oy:p.y,kind:'fixed',phase:0,visible:true})}}}
+ if(tune>0&&wi>=3&&!(lesson&&lesson.age<=2)){const rng2=rng(seed^0x5a17c9);for(let k=0;k<tune;k++){let choices=[];for(let j=0;j<90;j++){const i=1+Math.floor(rng2()*(balls.length-1)),a=balls[i-1],b=balls[i],t=.3+.4*rng2(),x=a.x+(b.x-a.x)*t+(rng2()-.5)*60,y=a.y+(b.y-a.y)*t+(rng2()-.5)*60,r=11+Math.min(4,Math.floor(wi/5));const p={x,y,r};if(x<50||x>310||y<75||y>480)continue;if(balls.some(q=>dist(p,q)<r+q.r+14||q.type===16&&Math.hypot(x-(W-q.x),y-(H-q.y))<r+q.r+18))continue;if(hazards.some(q=>dist(p,q)<r+q.r+30)||walls.some(w=>wallCollision({x,y,r:r+18},w))||checkpoints.some(q=>dist(p,q)<r+q.r+14)||portals.some(q=>dist(p,q)<r+q.r+14)||switcher&&dist(p,switcher)<r+switcher.r+15||hunter&&dist(p,hunter)<r+hunter.r+15)continue;choices.push(p)}if(choices.length){let p=choices[0];hazards.push({...p,ox:p.x,oy:p.y,kind:'fixed',phase:0,visible:true})}}}
  if(tune<0&&hand){for(let i=0;i<Math.abs(tune);i++){let k=hazards.findIndex(h=>h.kind!=='fixed');if(k>=0)hazards.splice(k,1)}}
+ if(lesson&&lesson.age<=2){walls.length=0;portals.length=0;zones.length=0;checkpoints.length=0;hunter=null;switcher=null;if(lesson.age===0)hazards.length=0}
  const route=balls.reduce((sum,b,i)=>i?sum+dist(b,balls[i-1]):sum,0)+dist(balls[balls.length-1],exit)+checkpoints.length*130;
  const target=Math.round(6+route/(wi<3?100:wi<10?115:125)+n*.7+(boss?3:0));
  const impactMin=stage<5?130:145,impactMax=stage<5?140:125;
- return{level:l,wi,stage,world:world[0],topic:world[1],boss,bossName:bossNames[wi],rule,balls,hazards,portals,zones,walls,exit,exit2:rule==='dual'?{x:285,y:35,r:20}:null,switcher,hunter,checkpoints,target,impactMin,impactMax,energy:Math.max(950,route*1.9),timeLimit:Math.max(45,target*2.5),route,seed};
+ return{level:l,wi,stage,world:world[0],topic:world[1],lesson,boss,bossName:bossNames[wi],rule,balls,hazards,portals,zones,walls,exit,exit2:rule==='dual'?{x:285,y:35,r:20}:null,switcher,hunter,checkpoints,target,impactMin,impactMax,energy:Math.max(950,route*1.9),timeLimit:Math.max(45,target*2.5),route,seed};
 }
 let distanceTravel=0,wallHits=0,activeAge=0,still=0,charges=0,powerUsed=false,powerIndex=0,shield=0,freeze=0,slow=0,phasePower=0,snapshots=[],snapshotClock=0,path=[],pathClock=0,switched=false,revived=false,recycled=false,charge=0,heading=null,oneshot=null,initialBallCount=0,levelSeed=0;
 function testing(){return testMode||mode==='lab'}
@@ -171,10 +236,27 @@ function modifyField(f,kind){
  }
  return f;
 }
-function fieldForSector(l,s,count,type=0){const extra=s<count;const difficulty=l===200&&extra?[38,58,108,148][s-1]:l;const seed=extra?(l*9137+127+s*104729)>>>0:l*9137+127;const tune=BALANCE_PLAN[l]||0;const f=generate(difficulty,seed,false,{extra,index:s,entryType:type,tune});f.tune=tune;f.motionScale=tune<=-3?.6:tune===-2?.7:tune===-1?.85:tune===1?1.08:tune===2?1.18:1;f.chaseScale=tune<=-3?.35:tune===-2?.55:tune===-1?.8:tune===1?1.05:tune===2?1.12:1;if(tune<0){f.energy*=1+Math.abs(tune)*.15;f.timeLimit*=1+Math.abs(tune)*.2}else if(tune>0){f.energy*=1-.045*tune;f.timeLimit*=1-.08*tune;}if(f.rule==='dual'){f.rule='none';f.exit2=null}if(extra)for(const w of f.walls)if(w.kind==='gate')w.kind='solid';for(const kind of (FACTOR_PLAN[l+':'+s]||[]))modifyField(f,kind);return f}
-function packCheckpoint(){return {version:3,level,sector,count:sectorCount,entry:{type:entry.type,rotation:entry.rotation},score:entryScore,elapsed,levelTarget,levelRetries,levelWallHits,levelBonus,levelPowerUsed,completedPaths}}
+const MARBLE_RELIEF={"70:2":1,"127:1":1,"128:3":1,"129:2":1,"132:3":1,"140:3":3,"149:3":1,"153:3":2,"155:1":1,"156:3":2,"163:3":3,"165:3":2,"168:1":2,"169:3":1,"174:3":3,"179:3":3,"180:3":3,"186:4":1,"187:3":2,"188:4":3,"189:3":1,"190:4":1,"192:3":1,"194:4":3,"196:4":3,"197:3":1,"200:5":3,"114:3":3,"139:2":1,"150:3":2,"157:3":2,"166:3":2,"175:1":1,"184:4":3,"187:1":1,"195:3":1,"104:3":2,"155:3":1,"172:2":1,"182:3":1,"193:3":2,"175:3":1};
+function marbleRelieve(f,amount){
+ if(!amount||f.lesson&&f.lesson.age<=2)return f;
+ f.motionScale*=amount===1?.85:amount===2?.70:.55;
+ f.chaseScale*=amount===1?.85:amount===2?.65:.45;
+ f.energy*=1+amount*.18;f.timeLimit*=1+amount*.22;
+ // The marble roster and positions are immutable here. Relieve crowded travel lanes,
+ // including the mirrored lane of the Gemini marble, rather than remove special marbles.
+ const path=[...f.balls,f.exit],distance=(p,a,b)=>{let x=b.x-a.x,y=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*x+(p.y-a.y)*y)/(x*x+y*y||1)));return Math.hypot(p.x-a.x-t*x,p.y-a.y-t*y)};
+ const risk=h=>{let best=Infinity;for(let i=1;i<path.length;i++){let a=path[i-1],b=path[i],gap=distance(h,a,b)-a.r-h.r-(h.kind==='fixed'||h.kind==='blink'?0:22);best=Math.min(best,gap);if(a.type===16){const ma={x:360-a.x,y:560-a.y},mb={x:360-b.x,y:560-b.y};best=Math.min(best,distance(h,ma,mb)-a.r-h.r-22)}}return best};
+ if(amount>=2){for(const w of f.walls)if(w.kind==='laser')w.kind='solid';if(f.checkpoints.length)modifyField(f,'checkpoint')}
+ const remove=Math.min(Math.max(0,f.hazards.length-(f.boss?1:0)),amount===1?1:amount===2?2:4);
+ const ranked=f.hazards.slice().sort((a,b)=>risk(a)-risk(b));const gone=new Set(ranked.slice(0,remove));f.hazards=f.hazards.filter(h=>!gone.has(h));
+ if(amount>=3){if(f.hunter)f.chaseScale*=.7;if(f.checkpoints.length)modifyField(f,'checkpoint')}
+ return f;
+}
+
+function fieldForSector(l,s,count,type=0){const extra=s<count;const difficulty=l===200&&extra?[38,58,108,148][s-1]:l;const seed=extra?(l*9137+127+s*104729)>>>0:l*9137+127;const tune=BALANCE_PLAN[l]||0;const f=generate(difficulty,seed,false,{extra,index:s,entryType:type,tune,curriculum:{level:l,types:campaignMarbles(l,s)}});f.tune=tune;f.motionScale=tune<=-3?.6:tune===-2?.7:tune===-1?.85:tune===1?1.08:tune===2?1.18:1;f.chaseScale=tune<=-3?.35:tune===-2?.55:tune===-1?.8:tune===1?1.05:tune===2?1.12:1;if(tune<0){f.energy*=1+Math.abs(tune)*.15;f.timeLimit*=1+Math.abs(tune)*.2}else if(tune>0){f.energy*=1-.045*tune;f.timeLimit*=1-.08*tune;}if(f.rule==='dual'){f.rule='none';f.exit2=null}if(extra)for(const w of f.walls)if(w.kind==='gate')w.kind='solid';if(!(f.lesson&&f.lesson.age<=2))for(const kind of (FACTOR_PLAN[l+':'+s]||[]))modifyField(f,kind);return marbleRelieve(f,MARBLE_RELIEF[l+':'+s]||0)}
+function packCheckpoint(){return {version:32,level,sector,count:sectorCount,entry:{type:entry.type,rotation:entry.rotation},score:entryScore,elapsed,levelTarget,levelRetries,levelWallHits,levelBonus,levelPowerUsed,completedPaths}}
 function persistCheckpoint(){if(mode==='career'&&!testing()&&field&&sectorCount>1&&sector>1){saved.careerCheckpoint=packCheckpoint();save()}}
-function restoreCheckpoint(){const c=saved.careerCheckpoint;if(mode!=='career'||testing()||!c||c.version!==3||c.level!==level||c.count!==sectorCount||!Number.isInteger(c.sector)||c.sector<2||c.sector>sectorCount||!Number.isInteger(c.entry?.type)||c.entry.type<0||c.entry.type>=TYPES.length)return false;
+function restoreCheckpoint(){const c=saved.careerCheckpoint;if(mode!=='career'||testing()||!c||c.version!==32||c.level!==level||c.count!==sectorCount||!Number.isInteger(c.sector)||c.sector<2||c.sector>sectorCount||!Number.isInteger(c.entry?.type)||c.entry.type<0||c.entry.type>=TYPES.length)return false;
  sector=c.sector;entry={type:c.entry.type,rotation:Array.isArray(c.entry.rotation)&&c.entry.rotation.length===4&&c.entry.rotation.every(Number.isFinite)?c.entry.rotation:null};score=entryScore=Math.max(0,+c.score||0);elapsed=Math.max(0,+c.elapsed||0);levelTarget=+c.levelTarget||0;levelRetries=(+c.levelRetries||0)+1;levelWallHits=+c.levelWallHits||0;levelBonus=!!c.levelBonus;levelPowerUsed=!!c.levelPowerUsed;completedPaths=Array.isArray(c.completedPaths)?c.completedPaths:[];return true}
 function sectorBonus(){return field.stage%3===0?distanceTravel<=field.route*1.55:field.stage%3===1?wallHits===0:true}
 function ghostPath(){return path.filter((_,i)=>i%2===0).slice(0,600).map(p=>p.map(Math.round))}
@@ -210,7 +292,7 @@ function setup(){
  if(sectorMode()&&entry.rotation)field.balls[0].rotation=[...entry.rotation];
  if(mode==='lab'&&customLevel){field.balls=[{x:180,y:525,type:0,state:'active',r:R},...customLevel.map((b,i)=>({...b,r:marbleRadius(b.type),state:'idle',order:i+1,id:i+1}))];field.hazards=[];field.checkpoints=[];field.rule='none';field.target=45}
  if(mode==='chaos'){field.rule='chaos';if(!field.zones.length)field.zones.push({x:180,y:280,r:70,kind:'chaos'});}if(mode==='oneshot')field.rule='none';if(mode==='zen')field.rule=field.rule==='clock'?'none':field.rule;
- if(mode==='career'&&!seenRules.has(field.rule)){seenRules.add(field.rule);ruleTip=ruleText();ruleTipUntil=elapsed+5}if(mode==='career'&&sectorCount>1&&!seenRules.has('sectors')){seenRules.add('sectors');ruleTip='Portale verde = settore successivo. La biglia resta la stessa.';ruleTipUntil=elapsed+6}active=field.balls[0];total=initialBallCount=field.balls.length-1;collected=0;vx=vy=0;grace=null;portalCooldown=0;particles=[];trail=[];roundElapsed=0;distanceTravel=wallHits=activeAge=still=charges=0;powerUsed=sectorMode()?levelPowerUsed:false;powerIndex=(difficulty-1)%POWERS.length;shield=freeze=slow=phasePower=0;snapshots=[];snapshotClock=pathClock=0;path=[];switched=revived=recycled=false;charge=0;heading=oneshot=null;clearPointer();updateHUD();
+ if(mode==='career'&&field.lesson&&field.lesson.age===0){ruleTip='NUOVA BIGLIA · '+TYPES[field.lesson.type].name+' — '+TYPES[field.lesson.type].desc;ruleTipUntil=elapsed+7}else if(mode==='career'&&!seenRules.has(field.rule)){seenRules.add(field.rule);ruleTip=ruleText();ruleTipUntil=elapsed+5}if(mode==='career'&&sectorCount>1&&!seenRules.has('sectors')){seenRules.add('sectors');ruleTip='Portale verde = settore successivo. La biglia resta la stessa.';ruleTipUntil=elapsed+6}active=field.balls[0];total=initialBallCount=field.balls.length-1;collected=0;vx=vy=0;grace=null;portalCooldown=0;particles=[];trail=[];roundElapsed=0;distanceTravel=wallHits=activeAge=still=charges=0;powerUsed=sectorMode()?levelPowerUsed:false;powerIndex=(difficulty-1)%POWERS.length;shield=freeze=slow=phasePower=0;snapshots=[];snapshotClock=pathClock=0;path=[];switched=revived=recycled=false;charge=0;heading=oneshot=null;clearPointer();updateHUD();
 }
 function start(m,l,fresh=false){const prior=inputMode;mode=m;level=clamp(l|| (m==='career'?saved.unlocked:m==='puzzle'?saved.puzzle:1),1,m==='puzzle'?20:200);round=1;score=0;elapsed=0;runSeed=m==='random'?Math.floor(Math.random()*1e9):0;initSectors();if(!fresh)restoreCheckpoint();else if(mode==='career'&&!testing()&&saved.careerCheckpoint?.level===level){saved.careerCheckpoint=null;save()}state='ready';showScreen('play');$('modeTitle').textContent=LABELS[mode];setup();inputMode=prior==='sensor'&&zero&&performance.now()-lastSensor<1500?'sensor':'touch';begin();resize();draw();setStatus();}
 function jumpLevel(n){if(!TEST_ENABLED||!testMode)return;start('career',clamp(n,1,200),true)}
@@ -388,12 +470,12 @@ function details(title,body){$('detailTitle').textContent=title;$('detailBody').
 $('tutorialBtn').onclick=()=>details('TUTORIAL','<h3>RELAY EVOLUTION</h3><p>Inclina il telefono o trascina il dito. Attiva le biglie e raggiungi il portale verde. Nei livelli con più settori, NEXT porta direttamente al campo successivo con la stessa biglia. Se perdi, riparti dal settore corrente. Le biglie esaurite restano ostacoli o modificano il campo. Premi REGOLE per rileggere.</p><h3>BIGLIE · 22</h3><div class="types">'+TYPES.map(t=>'<div><i class="chip" style="--c:'+t.c+'"></i><b>'+t.name+'</b> '+t.desc+'</div>').join('')+'</div><h3>STELLE</h3><p>Una per completare tutti i settori, due entro il tempo totale, tre anche senza errori o ripartenze. Platinum per tempo eccezionale, bonus, nessun urto e nessun potere. Il test non salva risultati.</p><h3>POTERI</h3><p>Facoltativi: nella pausa trovi un aiuto utilizzabile una sola volta per livello. Rewind, Freeze, Shield, Slow Motion, Recall, Phase, Brake.</p><div class="sens">Sensibilità <input type="range" min="0.5" max="1.7" step="0.1" value="'+sensitivity+'" id="sensitivity"></div>');
 $('detailBody').addEventListener('input',e=>{if(e.target.id==='sensitivity')sensitivity=Number(e.target.value)});
 $('statsBtn').onclick=()=>{let medals=Object.values(saved.medals);details('STATISTICHE','<h3>Carriera</h3><p>Livello '+saved.unlocked+' / 200 · '+totalFields+' campi · '+medals.reduce((a,b)=>a+b.stars,0)+' / 600 stelle · '+medals.filter(m=>m.plat).length+' Platinum</p><p>Stelle della versione precedente conservate: '+Object.values(saved.legacyMedals).reduce((a,b)=>a+(b.stars||0),0)+'</p><h3>Partite</h3><p>'+saved.wins+' / '+saved.games+' campi completati<br>'+saved.transfers+' trasferimenti</p><h3>Record</h3><p>'+Object.entries(saved.records).map(([k,v])=>(k==='speedrunTime'?'Speedrun migliore (s)':LABELS[k]||k)+': '+(k==='speedrunTime'?v.toFixed(1):v)).join('<br>')+'</p>')};
-function levelsMenu(m='career'){details('LIVELLI · '+(testMode?'TEST':'CARRIERA'),WORLDS.map((w,wi)=>'<div class="worldhead">'+(wi+1)+' · '+w[0]+' — '+w[1]+'</div><div class="levels">'+Array.from({length:10},(_,i)=>{let l=wi*10+i+1,med=saved.medals[l];return '<button data-level="'+l+'" '+(!testMode&&l>saved.unlocked?'disabled':'')+' class="'+(med?'done':'')+'">'+l+(i===9?' ◆':'')+'<small>'+(med?'★'.repeat(med.stars)+(med.plat?' P':''):sectorsFor(l)+' C')+'</small></button>'}).join('')+'</div>').join(''));$('detailBody').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start(m,Number(b.dataset.level)))}
+function levelsMenu(m='career'){details('LIVELLI · '+(testMode?'TEST':'CARRIERA'),WORLDS.map((w,wi)=>'<div class="worldhead">'+(wi+1)+' · '+w[0]+' — '+(MARBLE_INTRO.map((v,t)=>Math.floor((v-1)/10)===wi?TYPES[t].name:null).filter(Boolean).join(' · ')||'Padronanza e combinazioni')+'</div><div class="levels">'+Array.from({length:10},(_,i)=>{let l=wi*10+i+1,med=saved.medals[l];return '<button data-level="'+l+'" '+(!testMode&&l>saved.unlocked?'disabled':'')+' class="'+(med?'done':'')+'">'+l+(i===9?' ◆':'')+'<small>'+(med?'★'.repeat(med.stars)+(med.plat?' P':''):sectorsFor(l)+' C')+'</small></button>'}).join('')+'</div>').join(''));$('detailBody').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start(m,Number(b.dataset.level)))}
 $('levelsBtn').onclick=()=>levelsMenu();
 $('testToggle').onclick=()=>{if(!TEST_ENABLED)return;testMode=!testMode;home();if(testMode)levelsMenu()};
 $('skipSector').onclick=jumpSector;$('prevTest').onclick=()=>jumpLevel(level-1);$('skipTest').onclick=()=>jumpLevel(level+1);$('jumpTest').onclick=()=>{state='paused';clearPointer();levelsMenu()};
 $('powerBtn').onclick=usePower;
-$('ruleBtn').onclick=()=>{if(state!=='running')return;state='paused';clearPointer();dialog(field.world.toUpperCase(),field.topic+' · '+ruleText()+' · Tempo obiettivo settore: '+field.target+' s. Tre stelle in carriera: tempo totale e nessuna ripartenza. '+TYPES[active.type].desc,[['RIPRENDI',begin],['RIGIOCA',restart],['MENU',home]])};
+$('ruleBtn').onclick=()=>{if(state!=='running')return;state='paused';clearPointer();dialog(field.world.toUpperCase(),(field.lesson?'Apprendimento: '+TYPES[field.lesson.type].name:field.topic)+' · '+ruleText()+' · Tempo obiettivo settore: '+field.target+' s. Tre stelle in carriera: tempo totale e nessuna ripartenza. '+TYPES[active.type].desc,[['RIPRENDI',begin],['RIGIOCA',restart],['MENU',home]])};
 $('extraBtn').onclick=()=>{details('ARCADE','<p>Altre sfide · le partite di test non aggiornano i record.</p><div class="menu">'+['survival','perfect','oneshot','speedrun','zen','chaos','ghost','random'].map(m=>'<button data-extra="'+m+'">'+LABELS[m]+'</button>').join('')+'<button id="labBtn">LAB CREATOR</button><button id="skinBtn">COLLEZIONE</button></div>');$('detailBody').querySelectorAll('[data-extra]').forEach(b=>b.onclick=()=>{let m=b.dataset.extra;if(m==='zen'||m==='ghost')levelsMenu(m);else start(m)});$('labBtn').onclick=editor;$('skinBtn').onclick=collection};
 function dailyMenu(){details('SFIDA GIORNALIERA','<div class="menu">'+['FACILE','MEDIA','DIFFICILE'].map((s,i)=>'<button data-tier="'+(i+1)+'">'+s+'<small>'+ (saved.daily[day()+'-'+(i+1)]?.toFixed(1)||'—')+'</small></button>').join('')+'</div>');$('detailBody').querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{dailyTier=Number(b.dataset.tier);start('daily')})}
 function editor(){let cells=customLevel?customLevel.map(b=>({...b})):[];details('LAB CREATOR','<p>Seleziona un tipo, tocca le celle per aggiungere o togliere biglie. START in basso, EXIT in alto. Da 1 a 12 biglie.</p><select id="labType">'+TYPES.map((t,i)=>'<option value="'+i+'">'+t.name+'</option>').join('')+'</select><div class="editorgrid">'+Array.from({length:48},(_,i)=>'<button data-cell="'+i+'">·</button>').join('')+'</div><button id="labPlay">GIOCA</button><button id="labExport">CODICE</button><button id="labImport">IMPORTA</button><textarea id="labCode" placeholder="Codice livello"></textarea><p id="labMessage"></p>');function pos(i){return{x:45+(i%6)*54,y:90+Math.floor(i/6)*54}}function render(){for(const b of $('detailBody').querySelectorAll('[data-cell]')){let p=pos(+b.dataset.cell),c=cells.find(x=>x.x===p.x&&x.y===p.y);b.textContent=c?'●':'·';b.style.color=c?TYPES[c.type].c:'#789'}}function valid(v){return Array.isArray(v)&&v.length>=1&&v.length<=12&&v.every(b=>Number.isInteger(b.type)&&b.type>=0&&b.type<22&&Number.isFinite(b.x)&&Number.isFinite(b.y)&&b.x>=35&&b.x<=325&&b.y>=75&&b.y<=480)&&v.every((b,i)=>v.every((q,j)=>i===j||dist(b,q)>=Math.max(44,marbleRadius(b.type)+marbleRadius(q.type))))}render();$('detailBody').querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{let p=pos(+b.dataset.cell),i=cells.findIndex(c=>c.x===p.x&&c.y===p.y);if(i>=0)cells.splice(i,1);else if(cells.length<12)cells.push({...p,type:+$('labType').value});render()});$('labPlay').onclick=()=>{if(!valid(cells)){$('labMessage').textContent='Inserisci 1–12 biglie distanziate.';return}customLevel=cells;start('lab')};$('labExport').onclick=()=>{$('labCode').value=JSON.stringify(cells)};$('labImport').onclick=()=>{try{let v=JSON.parse($('labCode').value);if(!valid(v))throw Error();cells=v;customLevel=v;render()}catch(e){$('labMessage').textContent='Codice non valido'}}}
