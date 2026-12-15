@@ -5,7 +5,7 @@ const profiles=['novice','casual','medium','expert','elite'];
 const weights={space:8,route:7,dynamic:7,types:7,balls:4,rules:4,sectors:3,failure:25,retries:15,time:10,spread:10};
 const typeDifficulty=[0,.55,.3,.45,.65,.3,.35,.45,.5,.15,.25,.7,.85,.25,.45,.25,.8,.6,.35,.65,.65,.45];
 const ruleDifficulty={none:0,impact:.55,last:.4,clock:.5,dark:.65,twin:.8,gravity:.8,collapse:.55,hunter:.85,switch:.4,sequence:.5,color:.5,chaos:.65,energy:.6,combo:.9,contagion:.5,recycle:.75,perfect:.75,dual:.4};
-function target(l){return l===200?100:Math.max(1,l/2)}
+function target(l,max=200){return max===200?Math.min(100,Math.max(1,l/2)):Math.min(100,l<=200?Math.max(1,l/4):50+50*(l-200)/(max-200))}
 function geometry(fields){
  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const segment=(p,a,b)=>{let dx=b.x-a.x,dy=b.y-a.y,t=clip(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy)};
@@ -17,18 +17,18 @@ function geometry(fields){
  });
  const g={};for(const k of Object.keys(per[0]))g[k]=.75*mean(per.map(p=>p[k]))+.25*Math.max(...per.map(p=>p[k]));g.sectors=clip((fields.length-1)/4);return g;
 }
-function index(l,g,rows){const trials=profiles.flatMap(p=>rows[p]||[]);if(!trials.length)throw Error('no trials');const first=mean(trials.map(r=>+r.perfect)),win=mean(trials.map(r=>+r.win));
+function index(l,g,rows,max=200){const trials=profiles.flatMap(p=>rows[p]||[]);if(!trials.length)throw Error('no trials');const first=mean(trials.map(r=>+r.perfect)),win=mean(trials.map(r=>+r.win));
  const retry=mean(trials.map(r=>clip((r.attempts.length-r.sectorsCompleted)/Math.max(1,r.sectorCount*2))));
  const duration=mean(trials.map(r=>clip((r.time-4)/116)));
  const success=profiles.map(p=>mean((rows[p]||[]).map(r=>+r.perfect)));
  const spread=clip(Math.max(...success)-Math.min(...success));
  const parts={...g,failure:1-first,retries:retry,time:duration,spread};
  const score=Object.keys(weights).reduce((s,k)=>s+weights[k]*parts[k],0);
- return{level:l,target:round(target(l)),index:round(score),error:round(score-target(l)),theory:round(Object.keys(g).reduce((s,k)=>s+weights[k]*g[k],0)),observed:round(score-Object.keys(g).reduce((s,k)=>s+weights[k]*g[k],0)),first:round(first),win:round(win),seconds:round(mean(trials.map(r=>r.time))),trials:trials.length,parts:Object.fromEntries(Object.entries(parts).map(([k,v])=>[k,round(v)]))};
+ return{level:l,target:round(target(l,max)),index:round(score),error:round(score-target(l,max)),theory:round(Object.keys(g).reduce((s,k)=>s+weights[k]*g[k],0)),observed:round(score-Object.keys(g).reduce((s,k)=>s+weights[k]*g[k],0)),first:round(first),win:round(win),seconds:round(mean(trials.map(r=>r.time))),trials:trials.length,parts:Object.fromEntries(Object.entries(parts).map(([k,v])=>[k,round(v)]))};
 }
 function analyze(html,api,data){
- const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];const fields=new Function(api.SHIM+js+'\nreturn Array.from({length:200},(_,i)=>{let l=i+1,n=sectorsFor(l);return Array.from({length:n},(_,j)=>fieldForSector(l,j+1,n,0))})')();
- return fields.map((f,i)=>index(i+1,geometry(f),Object.fromEntries(profiles.map(p=>[p,(data[p]||[]).filter(r=>r.l===i+1)]))));
+ const max=Number(html.match(/const CAMPAIGN_MAX=(\d+);/)?.[1]||200),js=html.match(/<script>([\s\S]*?)<\/script>/)[1];const fields=new Function(api.SHIM+js+'\nreturn Array.from({length:'+max+'},(_,i)=>{let l=i+1,n=sectorsFor(l);return Array.from({length:n},(_,j)=>fieldForSector(l,j+1,n,0))})')();
+ return fields.map((f,i)=>index(i+1,geometry(f),Object.fromEntries(profiles.map(p=>[p,(data[p]||[]).filter(r=>r.l===i+1)])),max));
 }
-function report(rows){return{mae:round(mean(rows.map(r=>Math.abs(r.error)))),mean:round(mean(rows.map(r=>r.index))),worlds:Array.from({length:20},(_,i)=>{let r=rows.slice(i*10,i*10+10);return{world:i+1,target:round(mean(r.map(x=>x.target))),index:round(mean(r.map(x=>x.index))),first:round(mean(r.map(x=>x.first))),win:round(mean(r.map(x=>x.win)))}}),outliers:rows.filter(r=>Math.abs(r.error)>15).map(r=>r.level)}}
+function report(rows){return{mae:round(mean(rows.map(r=>Math.abs(r.error)))),mean:round(mean(rows.map(r=>r.index))),worlds:Array.from({length:Math.ceil(rows.length/10)},(_,i)=>{let r=rows.slice(i*10,i*10+10);return{world:i+1,target:round(mean(r.map(x=>x.target))),index:round(mean(r.map(x=>x.index))),first:round(mean(r.map(x=>x.first))),win:round(mean(r.map(x=>x.win)))}}),outliers:rows.filter(r=>Math.abs(r.error)>15).map(r=>r.level)}}
 if(typeof module!=='undefined')module.exports={geometry,index,analyze,report,profiles,weights,target};
