@@ -34,5 +34,5 @@ function associations(rows){
  out.push({factor:k,spearmanFailures:round(spearman(x,rows.map(r=>r.failures))),spearmanTime:round(spearman(x,rows.map(r=>r.seconds))),adjustedFirstFail:round(corr(xx,yy)),adjustedRetries:round(corr(xx,tt)),present:pos.length,absent:neg.length,firstFailPresent:round(mean(pos.map(r=>r.firstFail))),firstFailAbsent:round(mean(neg.map(r=>r.firstFail)))})}
  return out.sort((a,b)=>Math.abs(b.adjustedRetries)-Math.abs(a.adjustedRetries))
 }
-function aggregate(rows){const levels=Array.from({length:200},(_,i)=>{const g=rows.filter(r=>r.level===i+1);return{level:i+1,failures:sum(g.map(r=>r.failures)),attempts:sum(g.map(r=>r.attempts)),seconds:round(sum(g.map(r=>r.seconds))/5),firstFail:round(mean(g.map(r=>r.firstFail)))}});return{levels,associations:associations(rows),rows:rows.length}}
+function aggregate(rows,max=Math.max(0,...rows.map(r=>r.level))){const levels=Array.from({length:max},(_,i)=>{const g=rows.filter(r=>r.level===i+1);return{level:i+1,failures:sum(g.map(r=>r.failures)),attempts:sum(g.map(r=>r.attempts)),seconds:round(sum(g.map(r=>r.seconds))/5),firstFail:round(mean(g.map(r=>r.firstFail)))}});return{levels,associations:associations(rows),rows:rows.length}}
 if(typeof module!=='undefined')module.exports={features,extract,associations,aggregate,mean,round};
