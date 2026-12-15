@@ -26,3 +26,26 @@ Profiles: novice, casual, medium, expert, elite. Their speed, steering update in
 The game preserves the existing unlocked level and cosmetics when migrating the v1 save on the same origin; old medals are archived, and the new sector campaign starts new medal/ghost records. The current sector checkpoint survives reloading via local storage. Arcade modes retain their one-field structure, except Ghost Race uses the sector campaign layout. Test navigation never saves campaign progress.
 
 Further human playtesting is required for phone sensor response, real rendering, readability, difficulty feel, and actual career duration.
+
+
+## FULL CAREER — RELAY 3.1.0
+
+Two independent purposes:
+- **Benchmark**: fixed skill, three attempts per sector, each level evaluated independently. Retains the original difficulty-index methodology.
+- **Full Career**: starts at level 1, never advances past a failed level, up to 100 attempts per sector. Completed sectors keep their real marble carry and retries start from the sector checkpoint. After exhausting the cap the run terminates, rather than fabricating a completion.
+
+```sh
+node relay/tools/full-career.cjs all 100 0
+node relay/tools/full-career.cjs novice 100 1 ./career-seed-1 10
+```
+
+The runner writes sequential checkpoints after each batch, checks engine/simulator SHA-256 and settings before resuming, and rejects nonconsecutive prefixes. An incomplete batch can be rerun deterministically without double counting. The command does not change the live game or campaign saves.
+
+Full Career varies target order, clearance and pace after failure, penalizes previously failed targets, tries reachable contact-circle approaches, brakes in the direction of travel, and after repeated stalls may defer eligible keys until later. Profile development is bounded by completed sectors (up to 14% speed preference increase, 18% shorter control interval, 30% less baseline angular noise and 25% less hesitation). Retry strategies may also temporarily reduce pace and noise. These are heuristic agents with access to map geometry, not empirical models of humans.
+
+### Results (engine 3.1.0, seed 0)
+All five profiles completed all 200 levels / 446 sectors sequentially, with 3,086 sector attempts and 856 failures in the final retained runs. The novice run was resumed from verified consecutive prefixes because of execution time limits. No level was skipped. The earlier failed 20-attempt run at level 118 was superseded by a deterministic replay with extended strategies, not added a second time to elapsed time. The maximum number of attempts on one sector was 35 (novice, level 195, sector 3).
+
+See full-career-3.1.0-summary.json and full-career-3.1.0-{novice,casual,medium,expert,elite}.json. Active time counts real simulated physics time including failures; an optional session estimate adds 3 seconds per failed attempt, 0.45 seconds per sector transition and 2 seconds per cleared level. Neither measures human planning, breaks, actual device latency or completion probability. One seed per profile is insufficient to estimate probabilities.
+
+The elite agent was slower than expert and medium on this seed, in part because level 133 caused 20 failed attempts. Profile ordering still needs validation. No level tuning or changes to graphics, controls or physics were made in this iteration.
