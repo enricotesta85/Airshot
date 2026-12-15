@@ -140,24 +140,30 @@ for(let l of (options.levels||Array.from({length:Math.max(0,(options.end||200)-n
 return rows;
 }
 
+function campaignLimits(html){
+ const max=Number(html.match(/const CAMPAIGN_MAX=(\d+);/)?.[1]||200),fn=html.match(/function sectorsFor\(l\)\{[^\n]+?\}/)?.[0];
+ if(!fn)return{max,fields:max};
+ const fields=new Function('const CAMPAIGN_MAX='+max+';'+fn+';return Array.from({length:CAMPAIGN_MAX},(_,i)=>sectorsFor(i+1)).reduce((a,b)=>a+b,0)')();
+ return{max,fields};
+}
 function simulate(html,opts={}){
  const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
  const name=opts.profile||'medium';if(!PROFILES[name])throw Error('unknown profile '+name);
- const options={...opts,profile:PROFILES[name],attempts:opts.attempts||(opts.fullCareer?100:3)};if(!Number.isInteger(options.attempts)||options.attempts<1||options.attempts>100)throw Error('attempts must be 1..100');
+ const limits=campaignLimits(html);const options={end:limits.max,...opts,profile:PROFILES[name],attempts:opts.attempts||(opts.fullCareer?100:3)};if(!Number.isInteger(options.attempts)||options.attempts<1||options.attempts>100)throw Error('attempts must be 1..100');
  const rows=new Function('options',SHIM+js+'\nreturn ('+agent.toString()+')(options);')(options);
- return rows;
+ Object.defineProperty(rows,'campaignLimits',{value:limits,enumerable:false});return rows;
 }
 function summarize(rows){
  let wins=0,first=0,attempts=0,seconds=0,wonSeconds=0,failures=[],worlds=[],fields=0,clearedFields=0,firstFields=0,attemptedFields=0;
  for(const r of rows){let a=r.attempts,last=a[a.length-1];attempts+=a.length;seconds+=r.time;fields+=r.sectorCount;clearedFields+=r.sectorsCompleted;attemptedFields+=new Set(a.map(x=>x.sector)).size;firstFields+=a.filter((x,i)=>x.win&&(i===0||a[i-1].sector!==x.sector)).length;if(r.win){wins++;wonSeconds+=r.time;if(r.perfect)first++}else failures.push({level:r.l,sector:last.sector,entryType:last.entryType,reason:last.why})}
- for(let i=0;i<20;i++){let rs=rows.filter(r=>Math.floor((r.l-1)/10)===i);if(!rs.length)continue;let w=rs.filter(r=>r.win);worlds.push({world:i+1,wins:w.length,first:rs.filter(r=>r.perfect).length,fields:rs.reduce((s,r)=>s+r.sectorCount,0),clearedFields:rs.reduce((s,r)=>s+r.sectorsCompleted,0),seconds:Math.round(rs.reduce((s,r)=>s+r.time,0)),mean:w.length?+(w.reduce((s,r)=>s+r.time,0)/w.length).toFixed(1):null})}
+ for(let i=0;i<Math.ceil(Math.max(0,...rows.map(r=>r.l))/10);i++){let rs=rows.filter(r=>Math.floor((r.l-1)/10)===i);if(!rs.length)continue;let w=rs.filter(r=>r.win);worlds.push({world:i+1,wins:w.length,first:rs.filter(r=>r.perfect).length,fields:rs.reduce((s,r)=>s+r.sectorCount,0),clearedFields:rs.reduce((s,r)=>s+r.sectorsCompleted,0),seconds:Math.round(rs.reduce((s,r)=>s+r.time,0)),mean:w.length?+(w.reduce((s,r)=>s+r.time,0)/w.length).toFixed(1):null})}
  return{levels:rows.length,wins,first,fields,clearedFields,attemptedFields,firstFields,attempts,seconds:+seconds.toFixed(1),wonSeconds:+wonSeconds.toFixed(1),failures,worlds}
 }
 
-function summarizeCareer(rows){
- const s=summarize(rows),last=rows.at(-1),complete=rows.length===200&&rows.every(r=>r.win);
+function summarizeCareer(rows,limits=rows.campaignLimits||{max:1000,fields:4266}){
+ const s=summarize(rows),last=rows.at(-1),complete=rows.length===limits.max&&rows.every(r=>r.win);
  const failures=rows.flatMap(r=>r.attempts.filter(a=>!a.win)),reasons={};for(const a of failures)reasons[a.why]=(reasons[a.why]||0)+1;
  const hardest=rows.map(r=>({level:r.l,win:r.win,attempts:r.attempts.length,failed:r.attempts.filter(a=>!a.win).length,seconds:r.time})).sort((a,b)=>b.failed-a.failed||b.seconds-a.seconds).slice(0,10);
- const totalSeconds=s.seconds;return {...s,complete,highestUnlocked:complete?200:last.win?Math.min(200,last.l+1):last.l,blocked:complete||last.win?null:{level:last.l,sector:last.attempts.at(-1).sector,reason:last.attempts.at(-1).why},failedAttempts:failures.length,reasons,hardest,activeSeconds:totalSeconds,estimatedSessionSeconds:Math.round(totalSeconds+failures.length*3+Math.max(0,s.clearedFields-s.wins)*.45+s.wins*2),allFields:446};
+ const totalSeconds=s.seconds;return {...s,complete,highestUnlocked:complete?limits.max:!last?1:last.win?Math.min(limits.max,last.l+1):last.l,blocked:complete||!last||last.win?null:{level:last.l,sector:last.attempts.at(-1).sector,reason:last.attempts.at(-1).why},failedAttempts:failures.length,reasons,hardest,activeSeconds:totalSeconds,estimatedSessionSeconds:Math.round(totalSeconds+failures.length*3+Math.max(0,s.clearedFields-s.wins)*.45+s.wins*2),allFields:limits.fields};
 }
-if(typeof module!=='undefined'){module.exports={simulate,summarize,summarizeCareer,PROFILES,SHIM};if(require.main===module){const fs=require('node:fs'),path=require('node:path'),html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),name=process.argv[2]||'all',attempts=Number(process.argv[3]||3),start=Number(process.argv[4]||1),end=Number(process.argv[5]||200);const out={};for(const p of name==='all'?Object.keys(PROFILES):[name])out[p]=summarize(simulate(html,{profile:p,attempts,start,end}));console.log(JSON.stringify(out,null,2))}}
+if(typeof module!=='undefined'){module.exports={simulate,summarize,summarizeCareer,campaignLimits,PROFILES,SHIM};if(require.main===module){const fs=require('node:fs'),path=require('node:path'),html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),name=process.argv[2]||'all',attempts=Number(process.argv[3]||3),start=Number(process.argv[4]||1),end=Number(process.argv[5]||campaignLimits(html).max);const out={};for(const p of name==='all'?Object.keys(PROFILES):[name])out[p]=summarize(simulate(html,{profile:p,attempts,start,end}));console.log(JSON.stringify(out,null,2))}}
