@@ -26,7 +26,7 @@ function strategy(base,a){
  interval:Math.max(7,Math.round(base.interval*(1-.18*growth))),
  noise:base.noise*(1-.30*growth)*(a?Math.max(.45,1-a*.035):1),
  hesitation:base.hesitation*(1-.25*growth),
- margin:Math.max(2,Math.min(15,base.margin+[0,2,-2,4,-4,1,-1,3][a%8])),
+ margin:Math.max(2,Math.min(15,base.margin+[0,2,-2,4,-4,1,-1,3][a%8]-(a>=20?Math.min(8,Math.floor(a/10)*2):0))),
  strategy:a,skill:growth};
 }
 function targetKey(t){return t?.order!=null?'b'+t.order:t===field.switcher?'switch':field.checkpoints?.includes(t)?'key'+field.checkpoints.indexOf(t):'exit'}
@@ -43,7 +43,7 @@ function plan(target,margin){
  const valid=(x,y)=>x>=r+inset&&x<=W-r-inset&&y>=r+inset&&y<=H-r-inset&&obs.every(o=>(x-o.x)**2+(y-o.y)**2>=o.r**2)&&walls.every(w=>(x-clamp(x,w.x,w.x+w.w))**2+(y-clamp(y,w.y,w.y+w.h))**2>(r+margin)**2);
  const from={x:active.x,y:active.y},to={x:clamp(target.x,r+inset,W-r-inset),y:clamp(target.y,r+inset,H-r-inset)};
  function clear(a,b){let d=dist(a,b),n=Math.ceil(d/8);for(let i=1;i<=n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(!valid(x,y))return false}return true}
- if(full&&target.state==='idle'&&currentStrategy?.strategy>0&&!clear(from,to)){
+ if(full&&currentStrategy?.strategy>0&&(target.state==='idle'||(currentStrategy.strategy>=20&&field.checkpoints?.includes(target)))&&!clear(from,to)){
  // The contact circle, not the marble centre, is the actual goal. Try a reachable approach.
  const reach=r+target.r-1.5,ang=Math.atan2(from.y-target.y,from.x-target.x);
  let approaches=[];for(let j=0;j<12;j++){let a=ang+j*Math.PI/6;let p={x:target.x+Math.cos(a)*reach,y:target.y+Math.sin(a)*reach};if(valid(p.x,p.y)&&clear(from,p))approaches.push(p)}
@@ -59,7 +59,7 @@ function plan(target,margin){
  while(prev[best]>0)best=prev[best];return nodes[best]
 }
 function choose(rand,attempt){let idle=field.balls.filter(b=>b.state==='idle');
- if(field.checkpoints&&field.checkpoints.some(c=>!c.done)){let c=field.checkpoints.find(c=>!c.done);if(c&&c.after<=collected)return c}
+ if(field.checkpoints&&field.checkpoints.some(c=>!c.done)){let c=field.checkpoints.find(c=>!c.done);if(c&&c.after<=collected&&(!full||!idle.length||currentStrategy.strategy<20||currentStrategy.strategy%4===0||!(learning?.bad[collected+'|'+targetKey(c)]>=1)))return c}
  if(field.switcher&&!switched&&(idle.length===0||dist(active,field.switcher)<85))return field.switcher;
  if(idle.length){if(['sequence','color','combo'].includes(field.rule))return idle.sort((a,b)=>a.order-b.order)[0];if(['last','twin'].includes(field.rule)&&idle.length>1)idle=idle.filter(b=>b.order!==initialBallCount);let ranked=idle.map(b=>({b,d:dist(active,b)+(attempt?((b.order*31+attempt*7)%29):0)}));
  if(full&&attempt){for(const x of ranked){let b=x.b,variant=attempt%7;x.d+=learnedRisk(b);if(variant===2)x.d+=b.order*12;if(variant===3)x.d-=b.order*8;if(variant===4)x.d+=Math.abs(b.x-active.x)*.45;if(variant===5)x.d+=(b.type===11||b.type===16?90:0);if(variant===6)x.d+=((b.order*71+attempt*43)%109)}}
@@ -108,7 +108,11 @@ function playSector(l,attempt,profile){
 }
 let rows=[];
 if(full&&((options.start||1)!==1||options.levels))throw Error('Full Career must start at 1 and cannot skip levels');
-for(let l of (options.levels||Array.from({length:(options.end||200)-(options.start||1)+1},(_,i)=>(options.start||1)+i))){
+const prefix=full?(options.completedPrefix||[]):[];
+if(prefix.some((r,i)=>r.l!==i+1||!r.win||r.sectorsCompleted!==r.sectorCount))throw Error('Resume requires consecutive completed levels');
+if(prefix.length){rows=prefix.slice();careerExperience=prefix.reduce((n,r)=>n+r.sectorsCompleted,0)}
+const nextLevel=full?prefix.length+1:(options.start||1);
+for(let l of (options.levels||Array.from({length:Math.max(0,(options.end||200)-nextLevel+1)},(_,i)=>nextLevel+i))){
  level=l;round=1;score=elapsed=0;initSectors();setup();state='running';
  let attempts=[],completed=0;
  for(let k=1;k<=sectorCount;k++){
