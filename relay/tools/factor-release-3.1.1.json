@@ -1,0 +1,272 @@
+{
+  "plan": {
+    "144:3": [
+      "hunter"
+    ],
+    "174:3": [
+      "checkpoint"
+    ],
+    "133:2": [
+      "checkpoint"
+    ],
+    "180:3": [
+      "hunter"
+    ],
+    "143:3": [
+      "hunter"
+    ],
+    "160:3": [
+      "hunter"
+    ],
+    "166:3": [
+      "checkpoint"
+    ],
+    "169:3": [
+      "moving"
+    ],
+    "129:2": [
+      "checkpoint"
+    ],
+    "125:1": [
+      "addFixed"
+    ],
+    "195:3": [
+      "checkpoint"
+    ]
+  },
+  "geometry": {
+    "cases": 1184,
+    "invalid": []
+  },
+  "selectionSeeds": [
+    37,
+    61
+  ],
+  "finalSeed": 83,
+  "all": {
+    "base": {
+      "n": 165,
+      "wins": 96,
+      "first": 54,
+      "fail": 276,
+      "seconds": 10028
+    },
+    "after": {
+      "n": 165,
+      "wins": 117,
+      "first": 68,
+      "fail": 213,
+      "seconds": 9609
+    }
+  },
+  "final": {
+    "base": {
+      "n": 55,
+      "wins": 33,
+      "first": 17,
+      "fail": 87,
+      "seconds": 3260
+    },
+    "after": {
+      "n": 55,
+      "wins": 39,
+      "first": 24,
+      "fail": 69,
+      "seconds": 3262
+    }
+  },
+  "levels": [
+    {
+      "l": 144,
+      "base": {
+        "n": 15,
+        "wins": 6,
+        "first": 3,
+        "fail": 33,
+        "seconds": 1013
+      },
+      "after": {
+        "n": 15,
+        "wins": 11,
+        "first": 7,
+        "fail": 18,
+        "seconds": 947
+      }
+    },
+    {
+      "l": 174,
+      "base": {
+        "n": 15,
+        "wins": 9,
+        "first": 5,
+        "fail": 24,
+        "seconds": 967
+      },
+      "after": {
+        "n": 15,
+        "wins": 12,
+        "first": 6,
+        "fail": 16,
+        "seconds": 961
+      }
+    },
+    {
+      "l": 133,
+      "base": {
+        "n": 15,
+        "wins": 15,
+        "first": 9,
+        "fail": 8,
+        "seconds": 567
+      },
+      "after": {
+        "n": 15,
+        "wins": 15,
+        "first": 10,
+        "fail": 7,
+        "seconds": 525
+      }
+    },
+    {
+      "l": 180,
+      "base": {
+        "n": 15,
+        "wins": 5,
+        "first": 3,
+        "fail": 33,
+        "seconds": 1006
+      },
+      "after": {
+        "n": 15,
+        "wins": 7,
+        "first": 5,
+        "fail": 27,
+        "seconds": 1017
+      }
+    },
+    {
+      "l": 143,
+      "base": {
+        "n": 15,
+        "wins": 5,
+        "first": 2,
+        "fail": 40,
+        "seconds": 887
+      },
+      "after": {
+        "n": 15,
+        "wins": 9,
+        "first": 4,
+        "fail": 29,
+        "seconds": 826
+      }
+    },
+    {
+      "l": 160,
+      "base": {
+        "n": 15,
+        "wins": 10,
+        "first": 8,
+        "fail": 19,
+        "seconds": 867
+      },
+      "after": {
+        "n": 15,
+        "wins": 11,
+        "first": 8,
+        "fail": 16,
+        "seconds": 839
+      }
+    },
+    {
+      "l": 166,
+      "base": {
+        "n": 15,
+        "wins": 7,
+        "first": 4,
+        "fail": 27,
+        "seconds": 1059
+      },
+      "after": {
+        "n": 15,
+        "wins": 8,
+        "first": 6,
+        "fail": 24,
+        "seconds": 997
+      }
+    },
+    {
+      "l": 169,
+      "base": {
+        "n": 15,
+        "wins": 7,
+        "first": 1,
+        "fail": 33,
+        "seconds": 1472
+      },
+      "after": {
+        "n": 15,
+        "wins": 10,
+        "first": 4,
+        "fail": 25,
+        "seconds": 1501
+      }
+    },
+    {
+      "l": 129,
+      "base": {
+        "n": 15,
+        "wins": 10,
+        "first": 5,
+        "fail": 24,
+        "seconds": 974
+      },
+      "after": {
+        "n": 15,
+        "wins": 12,
+        "first": 5,
+        "fail": 17,
+        "seconds": 808
+      }
+    },
+    {
+      "l": 125,
+      "base": {
+        "n": 15,
+        "wins": 14,
+        "first": 13,
+        "fail": 4,
+        "seconds": 386
+      },
+      "after": {
+        "n": 15,
+        "wins": 14,
+        "first": 11,
+        "fail": 6,
+        "seconds": 402
+      }
+    },
+    {
+      "l": 195,
+      "base": {
+        "n": 15,
+        "wins": 8,
+        "first": 1,
+        "fail": 31,
+        "seconds": 830
+      },
+      "after": {
+        "n": 15,
+        "wins": 8,
+        "first": 2,
+        "fail": 28,
+        "seconds": 785
+      }
+    }
+  ],
+  "rejectedFinal": [
+    "198:4"
+  ],
+  "notes": "Final seed informed rejection of 198:4, so final subset figures are descriptive, not a fully untouched held-out test. Geometry for original 12-candidate plan tested 1184 cases; reverting 198 restores baseline geometry. Existing game unchanged outside chosen fields.",
+  "engineCommit": "9b703ca2bad19d81e670ee9313f1468c2e9c83ba"
+}
