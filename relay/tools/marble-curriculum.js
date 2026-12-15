@@ -53,7 +53,7 @@ let marbleRoster=null;
 function campaignMarbles(l,s){if(!marbleRoster)marbleRoster=buildMarbleRoster();return marbleRoster[l+':'+s].slice()}
 function marbleRuleRoster(types,rule,l,lesson){
  if(rule==='twin'&&l>=150){let i=types.indexOf(16);if(i>=0)[types[i],types[types.length-1]]=[types[types.length-1],types[i]];else types[types.length-1]=16}
- if(rule==='recycle'&&l>=55){let i=types.indexOf(21);if(i>=0)[types[i],types[0]]=[types[0],types[i]];else if(!lesson)types[0]=21}
- if(rule==='color')for(let i=1;i<types.length;i++)if(types[i]===types[i-1]){let j=types.findIndex((t,k)=>k>i&&t!==types[i]);if(j>=0)[types[i],types[j]]=[types[j],types[i]];else types[i]=types[i]===0?15:0}
+ if(rule==='recycle'&&l>=55){let i=types.indexOf(21);if(i>=0&&!lesson)[types[i],types[0]]=[types[0],types[i]]}
+ if(rule==='color')for(let i=1;i<types.length;i++)if(types[i]===types[i-1]){let j=types.findIndex((t,k)=>k>i&&t!==types[i]);if(j>=0)[types[i],types[j]]=[types[j],types[i]];else {const c=MARBLE_CLASS[types[i]],p=MARBLE_INTRO.map((v,t)=>v<=l&&MARBLE_CLASS[t]===c&&t!==types[i-1]?t:-1).filter(t=>t>=0);types[i]=p[0]??(types[i]===0?15:0)}}
  return types;
 }
