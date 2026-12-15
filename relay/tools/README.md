@@ -61,3 +61,14 @@ Release `3.1.1` contains 11 sector-specific changes: slower hunters in 143:3, 14
 
 Selected-level paired benchmarks: 96/165 to 117/165 level wins; 276 to 213 failures (includes selection data). All 55 targeted Full Career replays on seed 0 succeeded. On changed levels, failures fell from 222 to 115; reusing unchanged-level traces gives a reconstructed campaign total of 749 vs 856 failures. This is not a fresh five-profile sequential campaign run and does not establish human completion probabilities. Some sharp peaks remain, particularly 196 and other late levels. See `factor-release-3.1.1.json` and `factor-career-replay-summary.json`.
 
+
+
+## RELAY 4.0.0 — 1000 Levels
+
+The campaign now contains 1,000 levels, 100 ten-level worlds (existing themes reused), 100 bosses and 4,266 sectors. The first 200 levels / 446 fields were compared against 3.2.0 and match exactly for the default-entry generated fields. The 3.2 save key and checkpoint schema are preserved. The new level menu uses pages of 100 and a direct level jump in test mode.
+
+The extension uses the existing 22 marble types, rules, dimensions and physics. The target share of difficult and extreme marbles rises from 75% at 200 to 95% at 1000. Sector count increases from 4–5 to 5–6; environment density, motion and chase speeds increase gradually within the extension. These are design targets, not a measured monotonic difficulty score for every individual level. Deterministic field seeds are unique. No new game mechanics added.
+
+Structural tests: `node relay/tools/test-expanded-campaign.cjs` (4,266 default fields, 13,927 entry-type configurations, state transitions, level selection, save/checkpoint checks); `node relay/tools/test-sectors.cjs` retains regression coverage of the original campaign. Benchmark and Full Career runner discover the campaign size from the HTML. Example: `node relay/tools/simulator.cjs all 3 201 1000` and `node relay/tools/full-career.cjs all 100 0`. Use a new output directory when the engine changes. Historical reports remain historical. The 1000-level Difficulty Index uses a proposed target of 50 at 200 and 100 at 1000, not a validated curve.
+
+The stratified 26-level extension sample used five profiles, three attempts per sector. Eight sector reliefs were selected after inspecting sample results; five levels retested with an independent seed. See expansion-audit-4.0.0.json and expansion-sample-summary.json. Level 1000 was completed by all five profiles on both tested seeds. This does not establish that every new level is solvable or that real players can complete the entire campaign. Exhaustive Full Career and actual mobile playtesting have not been performed.
