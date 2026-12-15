@@ -1,0 +1,128 @@
+{
+  "195:3": [
+    "laser"
+  ],
+  "196:4": [
+    "laser"
+  ],
+  "188:4": [
+    "laser"
+  ],
+  "118:3": [
+    "checkpoint"
+  ],
+  "144:3": [
+    "hunter"
+  ],
+  "187:3": [
+    "checkpoint"
+  ],
+  "156:3": [
+    "checkpoint"
+  ],
+  "198:4": [
+    "laser"
+  ],
+  "148:2": [
+    "hunter"
+  ],
+  "168:1": [
+    "moving"
+  ],
+  "174:3": [
+    "checkpoint"
+  ],
+  "133:2": [
+    "checkpoint"
+  ],
+  "180:3": [
+    "hunter"
+  ],
+  "143:3": [
+    "hunter"
+  ],
+  "175:3": [
+    "moving"
+  ],
+  "160:3": [
+    "hunter"
+  ],
+  "166:3": [
+    "checkpoint"
+  ],
+  "197:3": [
+    "checkpoint"
+  ],
+  "163:3": [
+    "checkpoint"
+  ],
+  "187:1": [
+    "moving"
+  ],
+  "199:3": [
+    "moving"
+  ],
+  "157:3": [
+    "checkpoint"
+  ],
+  "159:3": [
+    "checkpoint"
+  ],
+  "168:3": [
+    "checkpoint"
+  ],
+  "169:3": [
+    "moving"
+  ],
+  "171:1": [
+    "moving"
+  ],
+  "124:1": [
+    "moving"
+  ],
+  "179:3": [
+    "moving"
+  ],
+  "183:2": [
+    "moving"
+  ],
+  "129:2": [
+    "checkpoint"
+  ],
+  "125:1": [
+    "addFixed"
+  ],
+  "127:1": [
+    "addFixed"
+  ],
+  "134:1": [
+    "addFixed"
+  ],
+  "141:1": [
+    "addFixed"
+  ],
+  "145:1": [
+    "addFixed"
+  ],
+  "149:1": [
+    "addFixed"
+  ],
+  "159:1": [
+    "addFixed"
+  ],
+  "164:1": [
+    "addFixed"
+  ],
+  "167:1": [
+    "addFixed"
+  ],
+  "177:1": [
+    "addFixed"
+  ],
+  "179:1": [
+    "addFixed"
+  ],
+  "183:1": [
+    "addFixed"
+  ]
+}
