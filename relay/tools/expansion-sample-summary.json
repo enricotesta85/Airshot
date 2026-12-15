@@ -1,0 +1,299 @@
+{
+  "levels": [
+    201,
+    210,
+    250,
+    300,
+    301,
+    350,
+    400,
+    401,
+    450,
+    500,
+    501,
+    550,
+    600,
+    601,
+    650,
+    700,
+    701,
+    750,
+    800,
+    801,
+    850,
+    900,
+    901,
+    950,
+    990,
+    1000
+  ],
+  "profiles": {
+    "novice": {
+      "before": {
+        "wins": 15,
+        "first": 12,
+        "seconds": 2735,
+        "attempts": 156
+      },
+      "selected": {
+        "wins": 17,
+        "first": 12,
+        "seconds": 2838,
+        "attempts": 156
+      },
+      "independentFive": {
+        "wins": 2,
+        "first": 0,
+        "seconds": 769,
+        "attempts": 38
+      },
+      "final1000": [
+        {
+          "win": true,
+          "seconds": 132.37,
+          "attempts": 6
+        },
+        {
+          "win": true,
+          "seconds": 179.08,
+          "attempts": 8
+        }
+      ]
+    },
+    "casual": {
+      "before": {
+        "wins": 21,
+        "first": 11,
+        "seconds": 1992,
+        "attempts": 151
+      },
+      "selected": {
+        "wins": 23,
+        "first": 11,
+        "seconds": 2062,
+        "attempts": 152
+      },
+      "independentFive": {
+        "wins": 2,
+        "first": 2,
+        "seconds": 402,
+        "attempts": 33
+      },
+      "final1000": [
+        {
+          "win": true,
+          "seconds": 109.36,
+          "attempts": 7
+        },
+        {
+          "win": true,
+          "seconds": 90.89,
+          "attempts": 6
+        }
+      ]
+    },
+    "medium": {
+      "before": {
+        "wins": 21,
+        "first": 16,
+        "seconds": 1558,
+        "attempts": 140
+      },
+      "selected": {
+        "wins": 23,
+        "first": 18,
+        "seconds": 1562,
+        "attempts": 135
+      },
+      "independentFive": {
+        "wins": 4,
+        "first": 2,
+        "seconds": 396,
+        "attempts": 32
+      },
+      "final1000": [
+        {
+          "win": true,
+          "seconds": 75.28,
+          "attempts": 6
+        },
+        {
+          "win": true,
+          "seconds": 77.68,
+          "attempts": 6
+        }
+      ]
+    },
+    "expert": {
+      "before": {
+        "wins": 24,
+        "first": 14,
+        "seconds": 1452,
+        "attempts": 145
+      },
+      "selected": {
+        "wins": 23,
+        "first": 14,
+        "seconds": 1480,
+        "attempts": 150
+      },
+      "independentFive": {
+        "wins": 4,
+        "first": 1,
+        "seconds": 331,
+        "attempts": 29
+      },
+      "final1000": [
+        {
+          "win": true,
+          "seconds": 73.31,
+          "attempts": 6
+        },
+        {
+          "win": true,
+          "seconds": 74.03,
+          "attempts": 6
+        }
+      ]
+    },
+    "elite": {
+      "before": {
+        "wins": 24,
+        "first": 17,
+        "seconds": 1455,
+        "attempts": 143
+      },
+      "selected": {
+        "wins": 25,
+        "first": 16,
+        "seconds": 1514,
+        "attempts": 148
+      },
+      "independentFive": {
+        "wins": 4,
+        "first": 1,
+        "seconds": 436,
+        "attempts": 36
+      },
+      "final1000": [
+        {
+          "win": true,
+          "seconds": 101.23,
+          "attempts": 7
+        },
+        {
+          "win": true,
+          "seconds": 93.09,
+          "attempts": 7
+        }
+      ]
+    }
+  },
+  "sampleCoverage": [
+    {
+      "l": 201,
+      "wins": 5
+    },
+    {
+      "l": 210,
+      "wins": 5
+    },
+    {
+      "l": 250,
+      "wins": 4
+    },
+    {
+      "l": 300,
+      "wins": 5
+    },
+    {
+      "l": 301,
+      "wins": 5
+    },
+    {
+      "l": 350,
+      "wins": 4
+    },
+    {
+      "l": 400,
+      "wins": 5
+    },
+    {
+      "l": 401,
+      "wins": 5
+    },
+    {
+      "l": 450,
+      "wins": 4
+    },
+    {
+      "l": 500,
+      "wins": 3
+    },
+    {
+      "l": 501,
+      "wins": 4
+    },
+    {
+      "l": 550,
+      "wins": 4
+    },
+    {
+      "l": 600,
+      "wins": 1
+    },
+    {
+      "l": 601,
+      "wins": 3
+    },
+    {
+      "l": 650,
+      "wins": 5
+    },
+    {
+      "l": 700,
+      "wins": 5
+    },
+    {
+      "l": 701,
+      "wins": 5
+    },
+    {
+      "l": 750,
+      "wins": 4
+    },
+    {
+      "l": 800,
+      "wins": 5
+    },
+    {
+      "l": 801,
+      "wins": 5
+    },
+    {
+      "l": 850,
+      "wins": 5
+    },
+    {
+      "l": 900,
+      "wins": 4
+    },
+    {
+      "l": 901,
+      "wins": 5
+    },
+    {
+      "l": 950,
+      "wins": 1
+    },
+    {
+      "l": 990,
+      "wins": 5
+    },
+    {
+      "l": 1000,
+      "wins": 5
+    }
+  ],
+  "notes": "26 selected extension levels, five profiles, three attempts per sector, no powers, common seed 0. Eight local sector reliefs chosen after inspecting this sample; five levels replayed, plus seed 47 validation. Not an exhaustive campaign simulation."
+}
