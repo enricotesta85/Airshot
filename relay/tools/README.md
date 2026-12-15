@@ -49,3 +49,15 @@ All five profiles completed all 200 levels / 446 sectors sequentially, with 3,08
 See full-career-3.1.0-summary.json and full-career-3.1.0-{novice,casual,medium,expert,elite}.json. Active time counts real simulated physics time including failures; an optional session estimate adds 3 seconds per failed attempt, 0.45 seconds per sector transition and 2 seconds per cleared level. Neither measures human planning, breaks, actual device latency or completion probability. One seed per profile is insufficient to estimate probabilities.
 
 The elite agent was slower than expert and medium on this seed, in part because level 133 caused 20 failed attempts. Profile ordering still needs validation. No level tuning or changes to graphics, controls or physics were made in this iteration.
+
+
+## Factor diagnostics — RELAY 3.1.1
+
+`factor-analysis.cjs` extracts geometry and mechanics for each actual sector entry in the five archived Full Career traces (2,230 sector observations). It reports Spearman associations with failure count and elapsed time, and Pearson associations with first failure / log(1+retries) after centering within world and profile. Grid-based free space and route risk are proxies, not measured shortest-path bottlenecks. Observations from the same field are not independent; association is not a causal estimate.
+
+`factor-experiment.cjs` supports matched single-factor variants. The simulator accepts `sectorCases:[{level,sector,entryType}]` for isolated diagnostics, separate from Full Career. The six exploratory factor tests used three profiles and two common seeds per variant, 72 paired cases each for lasers/checkpoints/moving/clearance and 60 each for portals/builder. The whole-level candidate evaluation used all five profiles. Local adjustments were accepted only after comparisons on several seeds; the last seed also informed the final rejection of a laser conversion. All tested and rejected candidates remain in the factor-test, factor-candidate, factor-alternative, factor-heldout and factor-final-test reports.
+
+Release `3.1.1` contains 11 sector-specific changes: slower hunters in 143:3, 144:3, 160:3 and 180:3; repositioned mandatory checkpoints in 129:2, 133:2, 166:3, 174:3 and 195:3; slower moving hazards in 169:3; one fixed obstacle added in 125:1. Existing sector count, marble types, physics, UI and other field layouts remain unchanged. Laser removal, portal removal and builder replacement were not accepted as global simplifications.
+
+Selected-level paired benchmarks: 96/165 to 117/165 level wins; 276 to 213 failures (includes selection data). All 55 targeted Full Career replays on seed 0 succeeded. On changed levels, failures fell from 222 to 115; reusing unchanged-level traces gives a reconstructed campaign total of 749 vs 856 failures. This is not a fresh five-profile sequential campaign run and does not establish human completion probabilities. Some sharp peaks remain, particularly 196 and other late levels. See `factor-release-3.1.1.json` and `factor-career-replay-summary.json`.
+
