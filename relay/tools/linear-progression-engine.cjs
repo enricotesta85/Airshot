@@ -24,7 +24,7 @@ function patch(html,plan,relief={}){
  }
  const base=html.match(/function baseSectorsFor\(l\)\{[^\n]+?\}/)?.[0];
  const counts=new Function('const CAMPAIGN_MAX=1000;'+base+';return Array.from({length:1000},(_,i)=>baseSectorsFor(i+1))')();
- for(const [k,v] of Object.entries(plan)){const n=counts[Number(k)-1];if(!v.length||v.length>8||new Set(v).size!==v.length||v.some(s=>!Number.isInteger(s)||s<1||s%10<1||s%10>n||s>=40)||Number(k)%10===0&&v.at(-1)!==n)throw Error('invalid sequence '+k)}
+ for(const [k,v] of Object.entries(plan)){const n=counts[Number(k)-1];if(!v.length||v.length>8||new Set(v).size!==v.length||v.some(s=>!Number.isInteger(s)||s<1||s%10<1||s%10>n||s>=40)||Number(k)%10===0&&v.at(-1)%10!==n)throw Error('invalid sequence '+k)}
  html=html.replace(/const LINEAR_SECTORS=\{[^\n]*\};/,'const LINEAR_SECTORS='+JSON.stringify(plan)+';').replace(/const LINEAR_RELIEF=\{[^\n]*\};/,'const LINEAR_RELIEF='+JSON.stringify(relief)+';');
  const str=counts.map((n,i)=>plan[i+1]?.length||n).join('');
  html=html.replace(/function sectorsFor\(l\)\{return Number\("[^"]+"\.charAt\(l-1\)\)\|\|1\}/,'function sectorsFor(l){return Number("'+str+'".charAt(l-1))||1}');
