@@ -1,5 +1,5 @@
 /* Integrate the curriculum into the 3.1.1 game without touching non-career modes. */
-function patch(html,curriculum){
+function patch(html,curriculum,reliefPlan={}){
  function rep(a,b){if(!html.includes(a))throw Error('Missing '+a.slice(0,100));html=html.replace(a,b)}
  rep("versione 3.1.1 · Balance Beta","versione 3.2.0 · Marble Progression");
  rep("function generate(l,seed,puzzle=false,config={}){",curriculum+"\nfunction generate(l,seed,puzzle=false,config={}){");
@@ -19,13 +19,16 @@ function patch(html,curriculum){
  rep("return{level:l,wi,stage,world:world[0],topic:world[1],boss,","return{level:l,wi,stage,world:world[0],topic:world[1],lesson,boss,");
  rep("const f=generate(difficulty,seed,false,{extra,index:s,entryType:type,tune});","const f=generate(difficulty,seed,false,{extra,index:s,entryType:type,tune,curriculum:{level:l,types:campaignMarbles(l,s)}});");
  rep("for(const kind of (FACTOR_PLAN[l+':'+s]||[]))modifyField(f,kind);return f}","if(!(f.lesson&&f.lesson.age<=2))for(const kind of (FACTOR_PLAN[l+':'+s]||[]))modifyField(f,kind);return f}");
+ rep("function fieldForSector(l,s,count,type=0){","const MARBLE_RELIEF={};\nfunction marbleRelieve(f,amount){\n if(!amount||f.lesson&&f.lesson.age<=2)return f;\n f.motionScale*=amount===1?.85:amount===2?.70:.55;\n f.chaseScale*=amount===1?.85:amount===2?.65:.45;\n f.energy*=1+amount*.18;f.timeLimit*=1+amount*.22;\n // The marble roster and positions are immutable here. Relieve crowded travel lanes,\n // including the mirrored lane of the Gemini marble, rather than remove special marbles.\n const path=[...f.balls,f.exit],distance=(p,a,b)=>{let x=b.x-a.x,y=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*x+(p.y-a.y)*y)/(x*x+y*y||1)));return Math.hypot(p.x-a.x-t*x,p.y-a.y-t*y)};\n const risk=h=>{let best=Infinity;for(let i=1;i<path.length;i++){let a=path[i-1],b=path[i],gap=distance(h,a,b)-a.r-h.r-(h.kind==='fixed'||h.kind==='blink'?0:22);best=Math.min(best,gap);if(a.type===16){const ma={x:360-a.x,y:560-a.y},mb={x:360-b.x,y:560-b.y};best=Math.min(best,distance(h,ma,mb)-a.r-h.r-22)}}return best};\n if(amount>=2){for(const w of f.walls)if(w.kind==='laser')w.kind='solid';if(f.checkpoints.length)modifyField(f,'checkpoint')}\n const remove=Math.min(Math.max(0,f.hazards.length-(f.boss?1:0)),amount===1?1:amount===2?2:4);\n const ranked=f.hazards.slice().sort((a,b)=>risk(a)-risk(b));const gone=new Set(ranked.slice(0,remove));f.hazards=f.hazards.filter(h=>!gone.has(h));\n if(amount>=3){if(f.hunter)f.chaseScale*=.7;if(f.checkpoints.length)modifyField(f,'checkpoint')}\n return f;\n}\n"+"\nfunction fieldForSector(l,s,count,type=0){");
+ rep("modifyField(f,kind);return f}","modifyField(f,kind);return marbleRelieve(f,MARBLE_RELIEF[l+':'+s]||0)}");
+ html=html.replace("const MARBLE_RELIEF={};","const MARBLE_RELIEF="+JSON.stringify(reliefPlan)+";");
  rep("function packCheckpoint(){return {version:3,","function packCheckpoint(){return {version:32,");
  rep("c.version!==3||c.level!==level","c.version!==32||c.level!==level");
  rep("let saved;try{const v3=localStorage.getItem('relay.save.v3');if(v3)saved={...initial,...JSON.parse(v3)};else{const old=JSON.parse(localStorage.getItem('relay.save.v1')||'{}');saved={...initial,...old,legacyMedals:old.medals||{},medals:{},ghosts:{},careerCheckpoint:null}}}catch(e){saved={...initial}}function save(){try{localStorage.setItem('relay.save.v3',JSON.stringify(saved))}catch(e){}}","let saved;try{const v32=localStorage.getItem('relay.save.v3.2');if(v32)saved={...initial,...JSON.parse(v32)};else{const v3=localStorage.getItem('relay.save.v3'),old=JSON.parse(v3||localStorage.getItem('relay.save.v1')||'{}'),legacy={...(old.legacyMedals||{})};for(const [k,m] of Object.entries(old.medals||{}))if(!legacy[k]||(m.stars||0)>(legacy[k].stars||0))legacy[k]=m;saved={...initial,...old,legacyMedals:legacy,medals:Object.fromEntries(Object.entries(old.medals||{}).map(([k,m])=>[k,{stars:m.stars||0,plat:!!m.plat}])),ghosts:{},careerCheckpoint:null}}}catch(e){saved={...initial}}function save(){try{localStorage.setItem('relay.save.v3.2',JSON.stringify(saved))}catch(e){}}");
  rep("if(mode==='career'&&!seenRules.has(field.rule)){","if(mode==='career'&&field.lesson&&field.lesson.age===0){ruleTip='NUOVA BIGLIA · '+TYPES[field.lesson.type].name+' — '+TYPES[field.lesson.type].desc;ruleTipUntil=elapsed+7}else if(mode==='career'&&!seenRules.has(field.rule)){");
  // Explicitly show curriculum theme rather than imply early unlock of old themed marbles.
  rep("field.topic+' · '+ruleText()","(field.lesson?'Apprendimento: '+TYPES[field.lesson.type].name:field.topic)+' · '+ruleText()");
- rep("w[0]+' — '+w[1]","w[0]+' — '+MARBLE_INTRO.map((v,t)=>Math.floor((v-1)/10)===wi?TYPES[t].name:null).filter(Boolean).join(' · ')");
+ rep("w[0]+' — '+w[1]","w[0]+' — '+(MARBLE_INTRO.map((v,t)=>Math.floor((v-1)/10)===wi?TYPES[t].name:null).filter(Boolean).join(' · ')||'Padronanza e combinazioni')");
  return html
 }
 if(typeof module!=='undefined')module.exports={patch};
