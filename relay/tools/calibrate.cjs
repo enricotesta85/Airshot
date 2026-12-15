@@ -13,7 +13,7 @@ function run(html,levels,seedOffset){
  for(const profile of di.profiles){out[profile]=api.simulate(html,{profile,attempts:3,levels,seedOffset});console.error(profile,seedOffset,api.summarize(out[profile]).wins,'/',levels.length)}
  return out;
 }
-const all=Array.from({length:200},(_,i)=>i+1);
+const all=Array.from({length:api.campaignLimits(source).max},(_,i)=>i+1);
 const baseHtml=engine.patch(source,{});
 const baseline=run(baseHtml,all,0);save('baseline-raw.json',baseline);
 const base=di.analyze(baseHtml,api,baseline),plan=engine.candidatePlan(base);
