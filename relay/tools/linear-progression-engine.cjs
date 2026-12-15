@@ -7,11 +7,12 @@ function patch(html,plan,relief={}){
   const base=old.replace('function sectorsFor','function baseSectorsFor');
   replace(old,base+'\nconst LINEAR_SECTORS={};\nconst LINEAR_RELIEF={};\nfunction sectorsFor(l){return Number("BASE_COUNTS".charAt(l-1))||1}');
   replace('const count=sectorsFor(l),mix=marbleMix(l)','const count=baseSectorsFor(l),mix=marbleMix(l)');
-  replace('function fieldForSector(l,s,count,type=0){','function sourceFieldForSector(l,s,count,type=0){');
+  replace('function fieldForSector(l,s,count,type=0){','function sourceFieldForSector(l,s,count,type=0,variant=0){');
+  replace('const seed=extra?(l*9137+127+s*104729)>>>0:l*9137+127;','const seed=((extra?(l*9137+127+s*104729):l*9137+127)+variant*50000017)>>>0;');
   const marker='function packCheckpoint(){';
   replace(marker,`function fieldForSector(l,s,count,type=0){
-   const source=LINEAR_SECTORS[l]?.[s-1]||s;
-   const f=sourceFieldForSector(l,source,baseSectorsFor(l),type);
+   const slot=LINEAR_SECTORS[l]?.[s-1]||s,source=slot%10,variant=Math.floor(slot/10);
+   const f=sourceFieldForSector(l,source,baseSectorsFor(l),type,variant);
    const relief=LINEAR_RELIEF[l+':'+s]||0;
    return marbleRelieve(f,relief);
   }
@@ -23,7 +24,7 @@ function patch(html,plan,relief={}){
  }
  const base=html.match(/function baseSectorsFor\(l\)\{[^\n]+?\}/)?.[0];
  const counts=new Function('const CAMPAIGN_MAX=1000;'+base+';return Array.from({length:1000},(_,i)=>baseSectorsFor(i+1))')();
- for(const [k,v] of Object.entries(plan)){const n=counts[Number(k)-1];if(!v.length||v.some((s,i)=>!Number.isInteger(s)||s<1||s>n||i&&s<=v[i-1]))throw Error('invalid sequence '+k)}
+ for(const [k,v] of Object.entries(plan)){const n=counts[Number(k)-1];if(!v.length||v.length>8||new Set(v).size!==v.length||v.some(s=>!Number.isInteger(s)||s<1||s%10<1||s%10>n||s>=40)||Number(k)%10===0&&v.at(-1)!==n)throw Error('invalid sequence '+k)}
  html=html.replace(/const LINEAR_SECTORS=\{[^\n]*\};/,'const LINEAR_SECTORS='+JSON.stringify(plan)+';').replace(/const LINEAR_RELIEF=\{[^\n]*\};/,'const LINEAR_RELIEF='+JSON.stringify(relief)+';');
  const str=counts.map((n,i)=>plan[i+1]?.length||n).join('');
  html=html.replace(/function sectorsFor\(l\)\{return Number\("[^"]+"\.charAt\(l-1\)\)\|\|1\}/,'function sectorsFor(l){return Number("'+str+'".charAt(l-1))||1}');
