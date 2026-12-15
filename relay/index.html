@@ -6,7 +6,7 @@
 .sectorstrip{display:flex;align-items:center;gap:8px;font-size:10px;color:#8cecff;letter-spacing:.11em;margin:0 2px 6px}.sectorstrip[hidden]{display:none}.sectorstrip .segments{display:flex;flex:1;gap:4px}.sectorstrip i{height:4px;flex:1;background:#263a51;border-radius:4px}.sectorstrip i.done{background:#5ff5a9}.sectorstrip i.now{background:#6eefff;box-shadow:0 0 7px #65eaff}.challenge{min-height:0;margin:0 2px 6px;font-size:10px;color:#aac0d5}.powerrow{margin-bottom:5px}.powerrow button{padding:5px;font-size:10px}#powerBtn{display:none}.testbar{margin:4px 0;gap:3px}.testbar span{display:none}.testbar button{flex:1;padding:6px 3px;font-size:9px}.sectorflash{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;background:#0b2949a0;color:#a6faff;font-size:18px;font-weight:800;letter-spacing:.13em;text-shadow:0 0 20px #6ef5ff;transition:opacity .2s}.sectorflash.on{opacity:1}.tipline{color:#ffd78a;font-size:10px;margin:0 2px 5px;line-height:1.2}.tipline{height:25px;min-height:25px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.tipline[hidden]{display:-webkit-box;visibility:hidden}.tipline.other{display:none}.menu{gap:7px}.menu button{padding:11px 15px}
 @media(prefers-reduced-motion:reduce){.sectorflash{transition:none}}
 </style></head><body><main id="app">
-<section id="home" class="screen on"><div class="logo"><div class="orb"></div><b>RELAY</b><small>TILT · TRANSFER · SURVIVE</small></div><div class="menu"><button class="primary" data-mode="career">CARRIERA <small id="continueLabel">LIVELLO 01</small></button><button data-mode="endless">INFINITA <small>RESISTI</small></button><button data-mode="puzzle">PUZZLE <small>20 SFIDE</small></button><button data-mode="time">60 SECONDI <small>CRONOMETRO</small></button><button data-mode="daily">SFIDA GIORNALIERA <small>3 SFIDE</small></button><button id="extraBtn">ALTRE MODALITÀ <small>ARCADE + LAB</small></button></div><div class="foot"><button id="tutorialBtn">COME SI GIOCA</button><button id="statsBtn">STATISTICHE</button><button id="levelsBtn">LIVELLI</button></div><button id="testToggle" style="margin-top:7px;padding:8px;font-size:11px">MODALITÀ TEST · OFF</button><div class="notice">Inclina il telefono per giocare · versione 3.2.0 · Marble Progression</div></section>
+<section id="home" class="screen on"><div class="logo"><div class="orb"></div><b>RELAY</b><small>TILT · TRANSFER · SURVIVE</small></div><div class="menu"><button class="primary" data-mode="career">CARRIERA <small id="continueLabel">LIVELLO 01</small></button><button data-mode="endless">INFINITA <small>RESISTI</small></button><button data-mode="puzzle">PUZZLE <small>20 SFIDE</small></button><button data-mode="time">60 SECONDI <small>CRONOMETRO</small></button><button data-mode="daily">SFIDA GIORNALIERA <small>3 SFIDE</small></button><button id="extraBtn">ALTRE MODALITÀ <small>ARCADE + LAB</small></button></div><div class="foot"><button id="tutorialBtn">COME SI GIOCA</button><button id="statsBtn">STATISTICHE</button><button id="levelsBtn">LIVELLI</button></div><button id="testToggle" style="margin-top:7px;padding:8px;font-size:11px">MODALITÀ TEST · OFF</button><div class="notice">Inclina il telefono per giocare · versione 4.0.0 · 1000 Levels</div></section>
 <section id="play" class="screen"><div class="top"><button id="back" aria-label="Menu">‹</button><h2 id="modeTitle">CARRIERA</h2><button id="pause">Ⅱ</button></div><div class="hud"><div><small id="levelLabel">LIVELLO</small><strong id="levelVal">01</strong></div><div><small>RELAY</small><strong id="relayVal">0/3</strong></div><div><small id="scoreLabel">TEMPO</small><strong id="scoreVal">0.0</strong></div></div><div class="sectorstrip" id="sectorstrip" hidden><span id="sectorText"></span><div class="segments" id="segments"></div></div><div class="challenge" id="challenge"></div><div class="tipline" id="tipline" hidden></div><div class="testbar" id="testbar" hidden style="display:none"><button id="prevTest">‹ LIV.</button><span>TEST · nessun record</span><button id="skipTest">SALTA LIVELLO ›</button><button id="jumpTest">SCEGLI</button><button id="skipSector">SETTORE ›</button></div><div class="board"><canvas id="canvas" aria-label="Campo di gioco RELAY"></canvas><div class="sectorflash" id="sectorflash"></div></div><div class="status"><span id="sensorState"><i class="dot"></i>Sensori in attesa</span><span id="typeState">● NORMALE</span></div><div class="powerrow"><button id="powerBtn">POTERE</button><button id="ruleBtn">REGOLE</button></div><div class="controls"><button id="enable">ATTIVA SENSORE</button><button id="calibrate">AZZERA</button><button id="touch">TOUCH</button><button id="retry">RIPROVA</button></div><div class="portrait">Consigliato: telefono in verticale</div></section>
 <section id="details" class="screen"><div class="top"><button id="detailBack">‹</button><h2 id="detailTitle"></h2></div><div class="info" id="detailBody"></div></section>
 <div class="overlay" id="overlay"><div class="card"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="dialogButtons"></div></div></div></main>
@@ -65,11 +65,12 @@ let saved;try{const v32=localStorage.getItem('relay.save.v3.2');if(v32)saved={..
 function rng(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* RELAY 3.2 — deterministic campaign marble curriculum. */
+const CAMPAIGN_MAX=1000;
 const MARBLE_INTRO=[1,120,35,30,140,25,45,50,70,15,20,100,160,60,40,10,150,80,90,130,110,55];
 const MARBLE_CLASS=[0,3,2,2,4,1,2,2,3,1,1,3,4,2,2,1,4,3,3,3,3,2];
 const MARBLE_WEIGHT=[3,7,3,2,12,1,2,2,5,2,2,6,12,2,2,2,11,4,5,7,6,2];
 const MARBLE_DIFFICULTY=[1,8,4,4,9,3,5,5,6,2,3,7,10,5,5,2,9,6,6,8,7,5];
-const MARBLE_MIX=[[1,100,0,0,0,0],[10,90,10,0,0,0],[20,70,30,0,0,0],[30,55,35,10,0,0],[40,45,30,25,0,0],[50,35,30,35,0,0],[60,30,30,40,0,0],[70,25,25,40,10,0],[80,22,23,40,15,0],[90,18,22,35,25,0],[100,15,20,35,30,0],[110,13,19,33,35,0],[120,12,18,30,40,0],[130,10,17,28,45,0],[140,8,15,25,42,10],[150,7,13,25,40,15],[160,6,12,22,40,20],[170,5,10,20,40,25],[180,4,9,17,42,28],[190,3,8,16,41,32],[200,3,7,15,40,35]];
+const MARBLE_MIX=[[1,100,0,0,0,0],[10,90,10,0,0,0],[20,70,30,0,0,0],[30,55,35,10,0,0],[40,45,30,25,0,0],[50,35,30,35,0,0],[60,30,30,40,0,0],[70,25,25,40,10,0],[80,22,23,40,15,0],[90,18,22,35,25,0],[100,15,20,35,30,0],[110,13,19,33,35,0],[120,12,18,30,40,0],[130,10,17,28,45,0],[140,8,15,25,42,10],[150,7,13,25,40,15],[160,6,12,22,40,20],[170,5,10,20,40,25],[180,4,9,17,42,28],[190,3,8,16,41,32],[200,3,7,15,40,35],[300,2,6,12,39,41],[400,2,5,10,37,46],[500,1,4,9,36,50],[600,1,3,8,35,53],[700,1,2,7,34,56],[800,0,2,6,34,58],[900,0,1,5,33,61],[1000,0,0,5,30,65]];
 function marbleMix(l){
  let hi=MARBLE_MIX.findIndex(a=>a[0]>=l);if(hi<0)hi=MARBLE_MIX.length-1;let a=MARBLE_MIX[Math.max(0,hi-1)],b=MARBLE_MIX[hi],t=a[0]===b[0]?0:(l-a[0])/(b[0]-a[0]);
  const p=a.slice(1).map((v,i)=>v+(b[i+1]-v)*t);
@@ -79,7 +80,7 @@ function marbleMix(l){
 }
 function marbleLesson(l,s){if(s!==1)return null;let t=MARBLE_INTRO.findIndex((v,i)=>i!==0&&l>=v&&l-v<=4);return t<0?null:{type:t,age:l-MARBLE_INTRO[t]}}
 function marbleSlotCount(l,s,count,tune){
- const extra=s<count,d=l===200&&extra?[38,58,108,148][s-1]:l,wi=Math.floor((d-1)/10),stage=(d-1)%10,boss=stage===9&&!extra;
+ const extra=s<count,d=campaignTemplate(l,s,count),wi=Math.floor((d-1)/10),stage=(d-1)%10,boss=stage===9&&!extra;
  const base=extra?Math.min(7,3+Math.floor(wi/5)+(s%2)):Math.min(12,2+Math.floor(wi/2)+(stage>=4?1:0)+(boss?1:0));
  const n=!extra&&(d===170||d===200)?base:Math.max(2,Math.min(extra?9:12,base+(tune===2?2:tune===1?1:tune<=-3?-2:tune===-2?-1:0)));
  return marbleLesson(l,s)?.age===0?Math.min(n,4):n;
@@ -87,10 +88,10 @@ function marbleSlotCount(l,s,count,tune){
 function marbleHash(l,s,i,t){let x=(Math.imul(l,73856093)^Math.imul(s,19349663)^Math.imul(i+1,83492791)^Math.imul(t+1,2654435761))>>>0;x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;return (x>>>0)/4294967296}
 function buildMarbleRoster(){
  const roster={},balance=Array(22).fill(0),classBalance=Array(5).fill(0);
- for(let l=1;l<=200;l++){
+ for(let l=1;l<=CAMPAIGN_MAX;l++){
   const count=sectorsFor(l),mix=marbleMix(l),eligible=MARBLE_INTRO.map((v,i)=>v<=l?i:-1).filter(i=>i>=0);
   for(let s=1;s<=count;s++){
-   const n=marbleSlotCount(l,s,count,BALANCE_PLAN[l]||0),lesson=marbleLesson(l,s),types=[];
+   const n=marbleSlotCount(l,s,count,campaignTune(l)),lesson=marbleLesson(l,s),types=[];
    for(let i=0;i<n;i++){
     for(let c=0;c<5;c++)classBalance[c]+=mix[c]/100;
     for(let c=0;c<5;c++){const pool=eligible.filter(t=>MARBLE_CLASS[t]===c),weights=pool.map(t=>MARBLE_WEIGHT[t]*Math.min(1,(l-MARBLE_INTRO[t]+1)/5)),den=weights.reduce((a,b)=>a+b,0);for(let j=0;j<pool.length;j++)balance[pool[j]]+=mix[c]/100*weights[j]/den}
@@ -210,8 +211,8 @@ function generate(l,seed,puzzle=false,config={}){
 }
 let distanceTravel=0,wallHits=0,activeAge=0,still=0,charges=0,powerUsed=false,powerIndex=0,shield=0,freeze=0,slow=0,phasePower=0,snapshots=[],snapshotClock=0,path=[],pathClock=0,switched=false,revived=false,recycled=false,charge=0,heading=null,oneshot=null,initialBallCount=0,levelSeed=0;
 function testing(){return testMode||mode==='lab'}
-function sectorsFor(l){if(l<=30)return 1;if(l<=60)return l%2===0?2:1;if(l<=100)return 2;if(l<=140)return l%2===0?3:2;if(l<=180)return 3;if(l<200)return l%2===0?4:3;return 5}
-const totalFields=Array.from({length:200},(_,i)=>sectorsFor(i+1)).reduce((a,b)=>a+b,0);
+function sectorsFor(l){if(l<=30)return 1;if(l<=60)return l%2===0?2:1;if(l<=100)return 2;if(l<=140)return l%2===0?3:2;if(l<=180)return 3;if(l<200)return l%2===0?4:3;if(l===200)return 5;if(l<=400)return l%10===0?5:4;if(l<=600)return l%2===0?5:4;if(l<=800)return 5;if(l<CAMPAIGN_MAX)return l%2===0?6:5;return 6}
+const totalFields=Array.from({length:CAMPAIGN_MAX},(_,i)=>sectorsFor(i+1)).reduce((a,b)=>a+b,0);
 let sector=1,sectorCount=1,entry={type:0,rotation:null},entryScore=0,levelTarget=0,levelRetries=0,levelWallHits=0,levelBonus=true,completedPaths=[],transitionLeft=0,seenTypes=new Set(),seenRules=new Set(),tipType=-1,tipUntil=0,ruleTip='',ruleTipUntil=0,levelPowerUsed=false;
 function sectorMode(){return mode==='career'||mode==='ghost'}
 function initSectors(){sector=1;sectorCount=sectorMode()?sectorsFor(level):1;entry={type:0,rotation:null};entryScore=0;levelTarget=levelRetries=levelWallHits=0;levelBonus=true;completedPaths=[];transitionLeft=0;tipType=-1;tipUntil=0;ruleTip='';ruleTipUntil=0;levelPowerUsed=false}
@@ -253,7 +254,42 @@ function marbleRelieve(f,amount){
  return f;
 }
 
-function fieldForSector(l,s,count,type=0){const extra=s<count;const difficulty=l===200&&extra?[38,58,108,148][s-1]:l;const seed=extra?(l*9137+127+s*104729)>>>0:l*9137+127;const tune=BALANCE_PLAN[l]||0;const f=generate(difficulty,seed,false,{extra,index:s,entryType:type,tune,curriculum:{level:l,types:campaignMarbles(l,s)}});f.tune=tune;f.motionScale=tune<=-3?.6:tune===-2?.7:tune===-1?.85:tune===1?1.08:tune===2?1.18:1;f.chaseScale=tune<=-3?.35:tune===-2?.55:tune===-1?.8:tune===1?1.05:tune===2?1.12:1;if(tune<0){f.energy*=1+Math.abs(tune)*.15;f.timeLimit*=1+Math.abs(tune)*.2}else if(tune>0){f.energy*=1-.045*tune;f.timeLimit*=1-.08*tune;}if(f.rule==='dual'){f.rule='none';f.exit2=null}if(extra)for(const w of f.walls)if(w.kind==='gate')w.kind='solid';if(!(f.lesson&&f.lesson.age<=2))for(const kind of (FACTOR_PLAN[l+':'+s]||[]))modifyField(f,kind);return marbleRelieve(f,MARBLE_RELIEF[l+':'+s]||0)}
+const EXTENSION_RELIEF={"600:5":1,"800:4":1,"800:5":1,"950:2":2,"950:3":2,"950:5":2,"950:6":3,"990:6":2};
+function campaignTemplate(l,s,count){
+ if(l<=200)return l===200&&s<count?[38,58,108,148][s-1]:l;
+ if(l===CAMPAIGN_MAX&&s===count)return 200;
+ const band=Math.floor((l-201)/100),world=Math.floor((l-201)/10)%10,stage=(l-1)%10;
+ // Cycle existing advanced mechanics, not duplicate layouts; the level seed stays unique.
+ const theme=(world+band*3+(s<count?s-1:0))%10;
+ let t=(10+theme)*10+stage+1;
+ if(s===count&&t===170)t=160;
+ if(s===count&&t===200)t=190;
+ return t;
+}
+function campaignTune(l){if(l<=200)return BALANCE_PLAN[l]||0;return Object.prototype.hasOwnProperty.call(BALANCE_PLAN,l)?BALANCE_PLAN[l]:l<=400?-1:l<=700?0:1}
+function extendedField(f,l,s,count){
+ if(l<=200)return f;
+ const p=(l-201)/799,boss=s===count&&l%10===0;
+ f.level=l;f.boss=boss;f.world=boss&&l===CAMPAIGN_MAX?'Singularity':f.world;
+ f.bossName=l===CAMPAIGN_MAX&&boss?'The Ultimate Relay':f.bossName;
+ // The challenge comes mainly from difficult marbles. Keep safe travel corridors,
+ // especially on the mirrored trajectory; do not stack every mechanic at once.
+ const path=[...f.balls,f.exit],distance=(q,a,b)=>{let x=b.x-a.x,y=b.y-a.y,t=Math.max(0,Math.min(1,((q.x-a.x)*x+(q.y-a.y)*y)/(x*x+y*y||1)));return Math.hypot(q.x-a.x-t*x,q.y-a.y-t*y)};
+ const clearance=h=>{let best=Infinity;for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],move=h.kind==='fixed'||h.kind==='blink'?0:22;best=Math.min(best,distance(h,a,b)-a.r-h.r-move);if(a.type===16)best=Math.min(best,distance(h,{x:W-a.x,y:H-a.y},{x:W-b.x,y:H-b.y})-a.r-h.r-move)}return best};
+ const keep=Math.min(f.hazards.length,Math.floor(2+p*3)+(boss?1:0));
+ f.hazards=f.hazards.slice().sort((a,b)=>clearance(b)-clearance(a)).slice(0,keep);
+ f.motionScale*=.65+p*.25;f.chaseScale*=.60+p*.25;
+ if(f.hunter&&f.rule!=='hunter'&&!boss)f.hunter=null;
+ // Limit simultaneous navigation obligations. Preserve existing rules, including clocks,
+ // order, portals and mirrored marbles; avoid an energy budget that cannot accommodate detours.
+ f.checkpoints=f.checkpoints.slice(0,s<count?0:Math.min(2,1+Math.floor(p*2)));
+ if(f.checkpoints.length)modifyField(f,'checkpoint');
+ if(p<.65)for(const w of f.walls)if(w.kind==='laser')w.kind='solid';
+ f.energy=Math.max(f.energy,f.route*(2.5-p*.35));f.timeLimit=Math.max(f.timeLimit,f.target*(3.3-p*.45));
+ if(l===CAMPAIGN_MAX&&s===count){f.rule='combo';f.hunter=null;f.energy=Math.max(f.energy,f.route*2.7)}
+ return marbleRelieve(f,EXTENSION_RELIEF[l+':'+s]||0)
+}
+function fieldForSector(l,s,count,type=0){const extra=s<count;const difficulty=campaignTemplate(l,s,count);const seed=extra?(l*9137+127+s*104729)>>>0:l*9137+127;const tune=campaignTune(l);const f=generate(difficulty,seed,false,{extra,index:s,entryType:type,tune,curriculum:{level:l,types:campaignMarbles(l,s)}});f.tune=tune;f.motionScale=tune<=-3?.6:tune===-2?.7:tune===-1?.85:tune===1?1.08:tune===2?1.18:1;f.chaseScale=tune<=-3?.35:tune===-2?.55:tune===-1?.8:tune===1?1.05:tune===2?1.12:1;if(tune<0){f.energy*=1+Math.abs(tune)*.15;f.timeLimit*=1+Math.abs(tune)*.2}else if(tune>0){f.energy*=1-.045*tune;f.timeLimit*=1-.08*tune;}if(f.rule==='dual'){f.rule='none';f.exit2=null}if(extra)for(const w of f.walls)if(w.kind==='gate')w.kind='solid';if(!(f.lesson&&f.lesson.age<=2))for(const kind of (FACTOR_PLAN[l+':'+s]||[]))modifyField(f,kind);return extendedField(marbleRelieve(f,MARBLE_RELIEF[l+':'+s]||0),l,s,count)}
 function packCheckpoint(){return {version:32,level,sector,count:sectorCount,entry:{type:entry.type,rotation:entry.rotation},score:entryScore,elapsed,levelTarget,levelRetries,levelWallHits,levelBonus,levelPowerUsed,completedPaths}}
 function persistCheckpoint(){if(mode==='career'&&!testing()&&field&&sectorCount>1&&sector>1){saved.careerCheckpoint=packCheckpoint();save()}}
 function restoreCheckpoint(){const c=saved.careerCheckpoint;if(mode!=='career'||testing()||!c||c.version!==32||c.level!==level||c.count!==sectorCount||!Number.isInteger(c.sector)||c.sector<2||c.sector>sectorCount||!Number.isInteger(c.entry?.type)||c.entry.type<0||c.entry.type>=TYPES.length)return false;
@@ -288,14 +324,14 @@ function setup(){
  let difficulty=mode==='puzzle'?Math.min(200,5+level*5):mode==='daily'?[25,85,155][dailyTier-1]:['career','zen','ghost'].includes(mode)?level:mode==='lab'?1:Math.min(200,1+(round-1)*(mode==='chaos'?12:4));
  if(mode==='random')difficulty=1+(hash(String(runSeed+round))%200);
  let seed=mode==='daily'?hash(day()+dailyTier):['career','zen','ghost'].includes(mode)?difficulty*9137+127:mode==='puzzle'?level*19433+8:mode==='random'?runSeed+round:round*3929+(mode==='time'?57:14);
- field=sectorMode()?fieldForSector(level,sector,sectorCount,entry.type):generate(difficulty,seed,mode==='puzzle');levelSeed=field.seed;
+ field=sectorMode()?fieldForSector(level,sector,sectorCount,entry.type):mode==='zen'&&level>200?fieldForSector(level,1,sectorsFor(level),0):generate(difficulty,seed,mode==='puzzle');levelSeed=field.seed;
  if(sectorMode()&&entry.rotation)field.balls[0].rotation=[...entry.rotation];
  if(mode==='lab'&&customLevel){field.balls=[{x:180,y:525,type:0,state:'active',r:R},...customLevel.map((b,i)=>({...b,r:marbleRadius(b.type),state:'idle',order:i+1,id:i+1}))];field.hazards=[];field.checkpoints=[];field.rule='none';field.target=45}
  if(mode==='chaos'){field.rule='chaos';if(!field.zones.length)field.zones.push({x:180,y:280,r:70,kind:'chaos'});}if(mode==='oneshot')field.rule='none';if(mode==='zen')field.rule=field.rule==='clock'?'none':field.rule;
  if(mode==='career'&&field.lesson&&field.lesson.age===0){ruleTip='NUOVA BIGLIA · '+TYPES[field.lesson.type].name+' — '+TYPES[field.lesson.type].desc;ruleTipUntil=elapsed+7}else if(mode==='career'&&!seenRules.has(field.rule)){seenRules.add(field.rule);ruleTip=ruleText();ruleTipUntil=elapsed+5}if(mode==='career'&&sectorCount>1&&!seenRules.has('sectors')){seenRules.add('sectors');ruleTip='Portale verde = settore successivo. La biglia resta la stessa.';ruleTipUntil=elapsed+6}active=field.balls[0];total=initialBallCount=field.balls.length-1;collected=0;vx=vy=0;grace=null;portalCooldown=0;particles=[];trail=[];roundElapsed=0;distanceTravel=wallHits=activeAge=still=charges=0;powerUsed=sectorMode()?levelPowerUsed:false;powerIndex=(difficulty-1)%POWERS.length;shield=freeze=slow=phasePower=0;snapshots=[];snapshotClock=pathClock=0;path=[];switched=revived=recycled=false;charge=0;heading=oneshot=null;clearPointer();updateHUD();
 }
-function start(m,l,fresh=false){const prior=inputMode;mode=m;level=clamp(l|| (m==='career'?saved.unlocked:m==='puzzle'?saved.puzzle:1),1,m==='puzzle'?20:200);round=1;score=0;elapsed=0;runSeed=m==='random'?Math.floor(Math.random()*1e9):0;initSectors();if(!fresh)restoreCheckpoint();else if(mode==='career'&&!testing()&&saved.careerCheckpoint?.level===level){saved.careerCheckpoint=null;save()}state='ready';showScreen('play');$('modeTitle').textContent=LABELS[mode];setup();inputMode=prior==='sensor'&&zero&&performance.now()-lastSensor<1500?'sensor':'touch';begin();resize();draw();setStatus();}
-function jumpLevel(n){if(!TEST_ENABLED||!testMode)return;start('career',clamp(n,1,200),true)}
+function start(m,l,fresh=false){const prior=inputMode;mode=m;level=clamp(l|| (m==='career'?saved.unlocked:m==='puzzle'?saved.puzzle:1),1,m==='puzzle'?20:CAMPAIGN_MAX);round=1;score=0;elapsed=0;runSeed=m==='random'?Math.floor(Math.random()*1e9):0;initSectors();if(!fresh)restoreCheckpoint();else if(mode==='career'&&!testing()&&saved.careerCheckpoint?.level===level){saved.careerCheckpoint=null;save()}state='ready';showScreen('play');$('modeTitle').textContent=LABELS[mode];setup();inputMode=prior==='sensor'&&zero&&performance.now()-lastSensor<1500?'sensor':'touch';begin();resize();draw();setStatus();}
+function jumpLevel(n){if(!TEST_ENABLED||!testMode)return;start('career',clamp(n,1,CAMPAIGN_MAX),true)}
 function jumpSector(){if(!testMode||mode!=='career'||sector>=sectorCount)return;levelTarget+=field.target;entry={type:active.type,rotation:active.rotation||null};entryScore=score;sector++;setup();begin();transitionLeft=.45;updateHUD()}
 
 function begin(){if(!field)return;permissionPending=false;closeDialog();state='running';last=0;acc=0;updateHUD()}
@@ -334,12 +370,12 @@ function finish(won,reason){
  if(won){stars=1+(time<=targetTime?1:0)+(time<=targetTime&&(multi?levelRetries===0:bonus&&!powerUsed)?1:0);plat=stars===3&&time<=targetTime*.65&&clean&&bonus}
  if(!won&&multi){levelRetries++;levelPowerUsed=levelPowerUsed||powerUsed;persistCheckpoint()}
  if(!testing()){saved.games++;if(won)saved.wins++;if(['endless','survival','perfect','time','speedrun','random','chaos','oneshot'].includes(mode))saved.records[mode]=Math.max(saved.records[mode]||0,score);if(mode==='endless')saved.endless=Math.max(saved.endless,score);if(mode==='time')saved.time=Math.max(saved.time,score);
- if(won&&mode==='speedrun'&&round===10)saved.records.speedrunTime=Math.min(saved.records.speedrunTime??Infinity,elapsed);if(won&&mode==='career'){saved.unlocked=Math.min(200,Math.max(saved.unlocked,level+1));const old=saved.medals[level]||{};saved.medals[level]={stars:Math.max(old.stars||0,stars),plat:!!(old.plat||plat),time:Math.min(old.time??Infinity,elapsed)};if(!powerUsed&&!levelPowerUsed&&!levelRetries&&(!old.ghostTime||elapsed<=old.ghostTime)){completedPaths[sector-1]=ghostPath();saved.ghosts[level]={sectors:completedPaths};saved.medals[level].ghostTime=elapsed}else if(old.ghostTime)saved.medals[level].ghostTime=old.ghostTime;if(saved.careerCheckpoint?.level===level)saved.careerCheckpoint=null}
+ if(won&&mode==='speedrun'&&round===10)saved.records.speedrunTime=Math.min(saved.records.speedrunTime??Infinity,elapsed);if(won&&mode==='career'){saved.unlocked=Math.min(CAMPAIGN_MAX,Math.max(saved.unlocked,level+1));const old=saved.medals[level]||{};saved.medals[level]={stars:Math.max(old.stars||0,stars),plat:!!(old.plat||plat),time:Math.min(old.time??Infinity,elapsed)};if(!powerUsed&&!levelPowerUsed&&!levelRetries&&(!old.ghostTime||elapsed<=old.ghostTime)){completedPaths[sector-1]=ghostPath();saved.ghosts[level]={sectors:completedPaths};saved.medals[level].ghostTime=elapsed}else if(old.ghostTime)saved.medals[level].ghostTime=old.ghostTime;if(saved.careerCheckpoint?.level===level)saved.careerCheckpoint=null}
  if(won&&mode==='puzzle')saved.puzzle=Math.min(20,Math.max(saved.puzzle,level+1));if(won&&mode==='daily'){let k=day()+'-'+dailyTier;saved.daily[k]=Math.min(saved.daily[k]??Infinity,elapsed)}save()}
  const continuous=['endless','time','perfect','speedrun','random','chaos','oneshot'].includes(mode);
  if(won&&continuous&&!(mode==='speedrun'&&round>=10)){round++;setup();state='running';return}
- let btn=[];if(testMode&&mode==='career')btn.push(['SCEGLI LIVELLO',()=>{closeDialog();levelsMenu()}]);if(mode==='career'&&(won||testMode)&&level<200)btn.push([testMode?'TEST · LIVELLO SUCCESSIVO':'PROSSIMO LIVELLO',()=>start(mode,level+1)]);if(won&&mode==='puzzle'&&level<20)btn.push(['PROSSIMO PUZZLE',()=>start(mode,level+1)]);if(won)btn.push(['RIGIOCA',()=>start(mode,level,true)]);else{btn.push([sectorMode()?'RIPROVA SETTORE':'RIGIOCA',restart]);if(sectorMode())btn.push(['DALL’INIZIO',()=>start(mode,level,true)])}btn.push(['MENU',home]);
- dialog(won?'RELAY COMPLETATO':reason==='Tempo scaduto'?'TEMPO SCADUTO':'SEGNALE PERSO',reason+' · '+score+' relay · '+elapsed.toFixed(1)+' s'+(won?' · '+'★'.repeat(stars)+(plat?' PLATINUM':''):'')+(testing()?' · TEST: nessun record':''),btn)
+ let btn=[];if(testMode&&mode==='career')btn.push(['SCEGLI LIVELLO',()=>{closeDialog();levelsMenu()}]);if(mode==='career'&&(won||testMode)&&level<CAMPAIGN_MAX)btn.push([testMode?'TEST · LIVELLO SUCCESSIVO':'PROSSIMO LIVELLO',()=>start(mode,level+1)]);if(won&&mode==='puzzle'&&level<20)btn.push(['PROSSIMO PUZZLE',()=>start(mode,level+1)]);if(won)btn.push(['RIGIOCA',()=>start(mode,level,true)]);else{btn.push([sectorMode()?'RIPROVA SETTORE':'RIGIOCA',restart]);if(sectorMode())btn.push(['DALL’INIZIO',()=>start(mode,level,true)])}btn.push(['MENU',home]);
+ dialog(won&&mode==='career'&&level===CAMPAIGN_MAX?'CARRIERA COMPLETATA':won?'RELAY COMPLETATO':reason==='Tempo scaduto'?'TEMPO SCADUTO':'SEGNALE PERSO',reason+' · '+score+' relay · '+elapsed.toFixed(1)+' s'+(won?' · '+'★'.repeat(stars)+(plat?' PLATINUM':''):'')+(testing()?' · TEST: nessun record':''),btn)
 }
 
 function restart(){clearPointer();keys={};transitionLeft=0;if(sectorMode()){if(state!=='over')levelRetries++;levelPowerUsed=levelPowerUsed||powerUsed;score=entryScore}else{round=1;score=0;elapsed=0;initSectors()}setup();if(sectorMode())persistCheckpoint();if(inputMode==='sensor'&&(!zero||performance.now()-lastSensor>1500)){state='ready';enableSensor()}else begin()}
@@ -399,7 +435,7 @@ function step(dt){
 
 function updateHUD(){if(!field)return;
  const multi=sectorMode()&&sectorCount>1;
- $('testbar').style.display=TEST_ENABLED&&testMode&&mode==='career'?'flex':'none';$('prevTest').disabled=level<=1;$('skipTest').disabled=level>=200;$('skipSector').disabled=sector>=sectorCount;
+ $('testbar').style.display=TEST_ENABLED&&testMode&&mode==='career'?'flex':'none';$('prevTest').disabled=level<=1;$('skipTest').disabled=level>=CAMPAIGN_MAX;$('skipSector').disabled=sector>=sectorCount;
  $('sectorstrip').hidden=!multi;if(multi){$('sectorText').textContent='SETTORE '+sector+'/'+sectorCount;const seg=Array.from({length:sectorCount},(_,i)=>'<i class="'+(i<sector-1?'done':i===sector-1?'now':'')+'"></i>').join('');if($('segments').innerHTML!==seg)$('segments').innerHTML=seg}
  $('sectorflash').classList.toggle('on',transitionLeft>0);$('sectorflash').textContent='SETTORE '+sector+'/'+sectorCount;
  $('powerBtn').textContent=powerUsed?'POTERE USATO':POWERS[powerIndex];$('powerBtn').disabled=powerUsed||!['career','zen','lab'].includes(mode);
@@ -469,8 +505,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function details(title,body){$('detailTitle').textContent=title;$('detailBody').innerHTML=body;showScreen('details')}
 $('tutorialBtn').onclick=()=>details('TUTORIAL','<h3>RELAY EVOLUTION</h3><p>Inclina il telefono o trascina il dito. Attiva le biglie e raggiungi il portale verde. Nei livelli con più settori, NEXT porta direttamente al campo successivo con la stessa biglia. Se perdi, riparti dal settore corrente. Le biglie esaurite restano ostacoli o modificano il campo. Premi REGOLE per rileggere.</p><h3>BIGLIE · 22</h3><div class="types">'+TYPES.map(t=>'<div><i class="chip" style="--c:'+t.c+'"></i><b>'+t.name+'</b> '+t.desc+'</div>').join('')+'</div><h3>STELLE</h3><p>Una per completare tutti i settori, due entro il tempo totale, tre anche senza errori o ripartenze. Platinum per tempo eccezionale, bonus, nessun urto e nessun potere. Il test non salva risultati.</p><h3>POTERI</h3><p>Facoltativi: nella pausa trovi un aiuto utilizzabile una sola volta per livello. Rewind, Freeze, Shield, Slow Motion, Recall, Phase, Brake.</p><div class="sens">Sensibilità <input type="range" min="0.5" max="1.7" step="0.1" value="'+sensitivity+'" id="sensitivity"></div>');
 $('detailBody').addEventListener('input',e=>{if(e.target.id==='sensitivity')sensitivity=Number(e.target.value)});
-$('statsBtn').onclick=()=>{let medals=Object.values(saved.medals);details('STATISTICHE','<h3>Carriera</h3><p>Livello '+saved.unlocked+' / 200 · '+totalFields+' campi · '+medals.reduce((a,b)=>a+b.stars,0)+' / 600 stelle · '+medals.filter(m=>m.plat).length+' Platinum</p><p>Stelle della versione precedente conservate: '+Object.values(saved.legacyMedals).reduce((a,b)=>a+(b.stars||0),0)+'</p><h3>Partite</h3><p>'+saved.wins+' / '+saved.games+' campi completati<br>'+saved.transfers+' trasferimenti</p><h3>Record</h3><p>'+Object.entries(saved.records).map(([k,v])=>(k==='speedrunTime'?'Speedrun migliore (s)':LABELS[k]||k)+': '+(k==='speedrunTime'?v.toFixed(1):v)).join('<br>')+'</p>')};
-function levelsMenu(m='career'){details('LIVELLI · '+(testMode?'TEST':'CARRIERA'),WORLDS.map((w,wi)=>'<div class="worldhead">'+(wi+1)+' · '+w[0]+' — '+(MARBLE_INTRO.map((v,t)=>Math.floor((v-1)/10)===wi?TYPES[t].name:null).filter(Boolean).join(' · ')||'Padronanza e combinazioni')+'</div><div class="levels">'+Array.from({length:10},(_,i)=>{let l=wi*10+i+1,med=saved.medals[l];return '<button data-level="'+l+'" '+(!testMode&&l>saved.unlocked?'disabled':'')+' class="'+(med?'done':'')+'">'+l+(i===9?' ◆':'')+'<small>'+(med?'★'.repeat(med.stars)+(med.plat?' P':''):sectorsFor(l)+' C')+'</small></button>'}).join('')+'</div>').join(''));$('detailBody').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start(m,Number(b.dataset.level)))}
+$('statsBtn').onclick=()=>{let medals=Object.values(saved.medals);details('STATISTICHE','<h3>Carriera</h3><p>Livello '+saved.unlocked+' / '+CAMPAIGN_MAX+' · '+totalFields+' campi · '+medals.reduce((a,b)=>a+b.stars,0)+' / '+(CAMPAIGN_MAX*3)+' stelle · '+medals.filter(m=>m.plat).length+' Platinum</p><p>Stelle della versione precedente conservate: '+Object.values(saved.legacyMedals).reduce((a,b)=>a+(b.stars||0),0)+'</p><h3>Partite</h3><p>'+saved.wins+' / '+saved.games+' campi completati<br>'+saved.transfers+' trasferimenti</p><h3>Record</h3><p>'+Object.entries(saved.records).map(([k,v])=>(k==='speedrunTime'?'Speedrun migliore (s)':LABELS[k]||k)+': '+(k==='speedrunTime'?v.toFixed(1):v)).join('<br>')+'</p>')};
+function levelsMenu(m='career',page=Math.floor(((state==='paused'&&testMode?level:saved.unlocked)-1)/100)){
+ page=clamp(page,0,9);
+ let start=page*100+1,end=Math.min(CAMPAIGN_MAX,start+99);
+ const nav='<div class="foot" style="margin-bottom:10px"><button data-page="'+(page-1)+'" '+(page===0?'disabled':'')+'>‹ 100</button><button disabled>'+start+'–'+end+'</button><button data-page="'+(page+1)+'" '+(page===9?'disabled':'')+'>100 ›</button></div><div style="display:flex;gap:8px;margin-bottom:12px"><select id="levelPage" style="flex:1">'+Array.from({length:10},(_,i)=>'<option value="'+i+'" '+(i===page?'selected':'')+'>'+(i*100+1)+'–'+((i+1)*100)+'</option>').join('')+'</select>'+(testMode?'<input id="directLevel" type="number" min="1" max="1000" value="'+level+'" style="width:76px"><button id="directGo">VAI</button>':'')+'</div>';
+ const body=Array.from({length:10},(_,i)=>{let wi=page*10+i,first=wi*10+1,theme=wi<20?WORLDS[wi][0]:WORLDS[Math.floor((campaignTemplate(first,1,1)-1)/10)][0],intro=MARBLE_INTRO.map((v,t)=>Math.floor((v-1)/10)===wi?TYPES[t].name:null).filter(Boolean).join(' · ');
+ return '<div class="worldhead">'+(wi+1)+' · '+theme+' — '+(intro||(wi>=20?'Maestria '+(wi+1):'Padronanza e combinazioni'))+'</div><div class="levels">'+Array.from({length:10},(_,j)=>{let l=first+j,med=saved.medals[l];return '<button data-level="'+l+'" '+(!testMode&&l>saved.unlocked?'disabled':'')+' class="'+(med?'done':'')+'">'+l+(j===9?' ◆':'')+'<small>'+(med?'★'.repeat(med.stars)+(med.plat?' P':''):sectorsFor(l)+' C')+'</small></button>'}).join('')+'</div>'}).join('');
+ details('LIVELLI · '+(testMode?'TEST':'CARRIERA'),nav+body);const el=$('detailBody');el.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>start(m,Number(b.dataset.level)));el.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>levelsMenu(m,+b.dataset.page));$('levelPage').onchange=e=>levelsMenu(m,+e.target.value);if(testMode)$('directGo').onclick=()=>jumpLevel(+($('directLevel').value)||1)
+}
 $('levelsBtn').onclick=()=>levelsMenu();
 $('testToggle').onclick=()=>{if(!TEST_ENABLED)return;testMode=!testMode;home();if(testMode)levelsMenu()};
 $('skipSector').onclick=jumpSector;$('prevTest').onclick=()=>jumpLevel(level-1);$('skipTest').onclick=()=>jumpLevel(level+1);$('jumpTest').onclick=()=>{state='paused';clearPointer();levelsMenu()};
