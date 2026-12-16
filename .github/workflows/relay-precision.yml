@@ -1,0 +1,104 @@
+name: RELAY 4.2 precision benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [relay-4.2-precision]
+    paths: ['.github/workflows/relay-precision.yml']
+permissions:
+  contents: read
+concurrency:
+  group: relay-precision-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Calibrate 25 levels with 5 seeds and 2 holdouts
+        run: |
+          shard=${{ matrix.shard }}
+          node relay/tools/precision-balance.cjs "$((shard*25+1))" "$((shard*25+25))" "calibration-${shard}.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calibration-${{ matrix.shard }}
+          path: calibration-${{ matrix.shard }}.json
+          if-no-files-found: error
+  candidate:
+    needs: calibrate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: calibration-*
+          path: reports
+          merge-multiple: true
+      - name: Merge complete reports and check geometry and career regressions
+        run: |
+          node relay/tools/precision-balance.cjs --merge candidate.html reports/calibration-*.json
+          cp candidate.html relay/index.html
+          node relay/tools/test-linear-campaign.cjs > geometry.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-audited
+          path: |
+            candidate.html
+            geometry.json
+  validate:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-audited
+      - name: Compare original and candidate on unseen seeds
+        run: |
+          shard=${{ matrix.shard }}
+          node relay/tools/precision-validate.cjs "$((shard*50+1))" "$((shard*50+50))" candidate.html "validation-${shard}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-${{ matrix.shard }}
+          path: validation-${{ matrix.shard }}.json
+  final-report:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: validation-*
+          path: reports
+          merge-multiple: true
+      - run: node relay/tools/precision-validate.cjs --summary release-validation.json reports/validation-*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-validation
+          path: release-validation.json
+          if-no-files-found: error
