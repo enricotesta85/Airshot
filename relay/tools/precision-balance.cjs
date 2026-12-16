@@ -60,7 +60,13 @@ function merge(html,patch,reports){
  const {plan,relief}=readPlans(html),seen=new Set();
  for(const report of reports)for(const row of report.rows){const l=row.level;if(seen.has(l)||l<1||l>1000)throw Error('duplicate/invalid level '+l);seen.add(l);if(row.accepted){if(!row.change)throw Error('missing change');plan[l]=row.change.slots;relief[l+':'+row.change.sector]=row.change.amount}}
  if(seen.size!==1000)throw Error('Incomplete calibration: '+seen.size+'/1000');
- return patch(html,plan,relief).replace('versione 4.1.0 · Linear Balance','versione 4.2.0 · Precision Balance');
+ const updated=patch(html,plan,relief);
+ const oldSave="const v41=localStorage.getItem('relay.save.v4.1'),v32=localStorage.getItem('relay.save.v3.2');if(v41)saved={...initial,...JSON.parse(v41)};";
+ if(!updated.includes(oldSave))throw Error('Missing 4.1 save migration anchor');
+ return updated.replace('versione 4.1.0 · Linear Balance','versione 4.2.0 · Precision Balance')
+ .replace(oldSave,"const v42=localStorage.getItem('relay.save.v4.2'),v41=localStorage.getItem('relay.save.v4.1'),v32=localStorage.getItem('relay.save.v3.2');if(v42)saved={...initial,...JSON.parse(v42)};else if(v41)saved={...initial,...JSON.parse(v41),ghosts:{},careerCheckpoint:null};")
+ .replace("localStorage.setItem('relay.save.v4.1',","localStorage.setItem('relay.save.v4.2',")
+ .replace('version:41,level','version:42,level').replace('c.version!==41','c.version!==42');
 }
 module.exports={calibrate,merge,readPlans,summarize,score,TRAIN,HOLDOUT};
 if(require.main===module){
