@@ -29,7 +29,7 @@ function buildEvolution(html,engine){
  replace('if(typ>=22){const q=challengeParams(typ,activeAge,active)','if(t>=22){const q=challengeParams(t,activeAge,active)');
  replace(" if(rule==='gravity'){let a=Math.floor(roundElapsed/9)%4*Math.PI/2;"," ({x,y}=evInput(x,y,dt));if(field.evGlobal==='mud')cap*=.75;if(field.evGlobal==='ice'){response*=.7;brake*=.35;}\n if(rule==='gravity'){let a=Math.floor(roundElapsed/9)%4*Math.PI/2;");
  replace("for(const z of field.zones){if(dist(z,active)>z.r)continue;let k=z.kind||'gravity';","for(const z of field.zones){if(!evZoneActive(z)||dist(z,active)>z.r)continue;let k=z.kind||'gravity';if(['lava','seed','echo'].includes(k)&&z.owner!==typ&&phasePower<=0){if(fail('Scia pericolosa'))return;}if(typ===82){ev.zone=k;ev.zoneUntil=roundElapsed+3;}");
- replace(' const force=evolutionForce(active);',' if(typ===82&&ev.zoneUntil>roundElapsed){if(ev.zone===\'ice\')brake*=.5;if(ev.zone===\'mud\')cap*=.8;if(ev.zone===\'boost\')cap*=1.15;if(ev.zone===\'gravity\')[x,y]=[y,-x]}\n const force=evolutionForce(active);');
+ replace(' const force=evolutionForce(active);',' if(typ===94&&field.zones.some(z=>evZoneActive(z)&&dist(z,active)<z.r)){let k=Math.min(.40,activeAge*.04);response*=1-k;cap*=1+k*.5;brake*=1-k*.7;}\n if(typ===82&&ev.zoneUntil>roundElapsed){if(ev.zone===\'ice\')brake*=.5;if(ev.zone===\'mud\')cap*=.8;if(ev.zone===\'boost\')cap*=1.15;if(ev.zone===\'gravity\')[x,y]=[y,-x]}\n const force=evolutionForce(active);');
  replace(' let inset=rule===',' evBoundary(px,py);\n let inset=rule===');
  replace("for(const w of field.walls){if(w.removed||w.kind==='gate'","for(const w of field.walls){if(w.removed||w.evDimensionOff||w.evOffUntil>roundElapsed||w.kind==='laser'&&field.evLaserUntil>roundElapsed||w.kind==='gate'");
  replace("if(!wallCollision(active,w))continue;if(w.kind==='break'","if(!wallCollision(active,w))continue;if(evWallContact(w,speed))continue;if(w.kind==='break'");
@@ -67,6 +67,8 @@ function buildEvolution(html,engine){
  $('detailBody').querySelectorAll('[data-combo]').forEach(e=>e.onchange=()=>trainingCombo[+e.dataset.combo]=+e.value);$('evSearch').oninput=render;render();
 }
 `+html.slice(end);
+ replace("if(active.type===20)$('scoreVal').textContent=Math.max(0,19-activeAge).toFixed(1);","if(active.type===20)$('scoreVal').textContent=Math.max(0,19-activeAge).toFixed(1);else if(Number.isFinite(field.evDeadline)||field.rule==='clock'){ $('scoreLabel').textContent='RESTANO';$('scoreVal').textContent=Math.max(0,Math.min(field.evDeadline??Infinity,field.timeLimit??Infinity)-roundElapsed-charges).toFixed(1);}");
+ replace("TYPES[active.type].desc+context+(ev?.points.length?","TYPES[active.type].desc+context+(active.type===45&&ev.previous>=0?' · Copia '+TYPES[ev.previous].name:'')+(active.type===84?' · '+(activeAge<4?'Ruotata tra '+(4-activeAge).toFixed(1)+'s':'Ruotata attiva'):'')+(active.type===35?' · prossimo scatto '+(3-activeAge%3).toFixed(1)+'s':'')+(active.type===97?' · fase '+(1+Math.floor(activeAge/3)%2):'')+(active.type===98?' · prossimo: '+(['wind','mud','ice','none'][(['wind','mud','ice','none'].indexOf(field.evGlobal)+1)%4]):'')+(ev?.points.length?");
  // Powers can restore older field state; reset the per-active ability runtime after rewind/recall.
  replace('grace=null;trail=[];snapshots=[]}else if(p===','grace=null;trail=[];snapshots=[];evReset(active)}else if(p===');
  replace('activeAge=0;vx=vy=0;grace=old;trail=[]}}updateHUD()','activeAge=0;vx=vy=0;grace=old;trail=[];evReset(active,old.type)}}updateHUD()');
