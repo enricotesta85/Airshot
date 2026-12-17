@@ -66,7 +66,7 @@ function choose(rand,attempt){let idle=field.balls.filter(b=>b.state==='idle');i
  return ranked.sort((a,b)=>a.d-b.d)[0].b}
  if(field.rule==='recycle'&&!recycled)return field.balls.find(b=>b.order===1)||currentExit();return currentExit()
 }
-function command(p,target,profile,rand){let dx=p.x-active.x,dy=p.y-active.y,d=Math.hypot(dx,dy),typ=active.type,t=evMoveType(typ,activeAge,active);if(t===12)t=[0,1,2,4,11][Math.floor(activeAge/5)%5];let cap=typ===2?460:typ===14?260:typ===15?370:typ===11?375:340;
+function command(p,target,profile,rand){let dx=p.x-active.x,dy=p.y-active.y,d=Math.hypot(dx,dy),typ=active.type,t=evMoveType(typ,activeAge,active);if(t===12)t=[0,1,2,4,11][Math.floor(activeAge/5)%5];let cap=t===2?460:t===14?260:t===15?370:t===11?375:340;
  if(t>=22)cap=challengeParams(t,activeAge,active).cap;
  let desired=Math.min(profile.speed, Math.max(42,d*(typ===11?2.3:typ===3?3:5)));
  if(field.rule==='impact'&&target.order===2){let strong=field.stage%2;desired=strong?Math.max((field.impactMin||145)+65,desired):Math.min(78,desired)}
@@ -111,9 +111,9 @@ if(options.sectorCases){
  if(full)throw Error('Sector diagnostics are not Full Career');
  const out=[];
  for(const c of options.sectorCases){
-  level=c.level;round=1;score=elapsed=0;initSectors();sector=c.sector;entry={type:c.entryType||0,rotation:null};setup();state='running';
+  level=c.level;round=1;score=elapsed=0;initSectors();sector=c.sector;entry={type:c.entryType||0,rotation:null};evDiagnosticTune=Number.isFinite(c.tune)?c.tune:null;setup();state='running';const rank=field.evRank,target=field.evTargetEffort,difficulty=field.evDifficulty;
   let attempts=[];for(let a=0;a<options.attempts;a++){let x=playSector(level,a,options.profile);attempts.push(x);if(x.win)break;if(a+1<options.attempts){state='over';restart();transitionLeft=0}}
-  out.push({...c,win:attempts.at(-1).win,first:attempts[0].win,attempts,time:Math.round(elapsed*100)/100});
+  out.push({...c,rank,target,difficulty,win:attempts.at(-1).win,first:attempts[0].win,attempts,time:Math.round(elapsed*100)/100});evDiagnosticTune=null;
  }
  return out;
 }
