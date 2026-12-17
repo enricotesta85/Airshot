@@ -1,3 +1,4 @@
+const {applyEvolutionVisuals}=require('./evolution-visuals.cjs');
 function buildEvolution(html,engine){
  const replace=(a,b)=>{if(!html.includes(a))throw Error('Missing '+a.slice(0,100));html=html.replace(a,b)};
  replace('RELAY — Challenge + Training','RELAY — Evolution 100');
@@ -72,7 +73,7 @@ function buildEvolution(html,engine){
  // Powers can restore older field state; reset the per-active ability runtime after rewind/recall.
  replace('grace=null;trail=[];snapshots=[]}else if(p===','grace=null;trail=[];snapshots=[];evReset(active)}else if(p===');
  replace('activeAge=0;vx=vy=0;grace=old;trail=[]}}updateHUD()','activeAge=0;vx=vy=0;grace=old;trail=[];evReset(active,old.type)}}updateHUD()');
- return html;
+ return applyEvolutionVisuals(html);
 }
 
 module.exports={buildEvolution};
