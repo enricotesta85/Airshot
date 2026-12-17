@@ -30,7 +30,7 @@ function calibrate(html,start,end){
  const cs=cases(html,start,end),base=evaluate(html,cs.map(c=>({...c,tune:0})),DEV),extra=[];
  for(const c of cs){
   if(c.rank<=10)continue;const b=stat(c,0,base.get(c.rank+':0')),d=b.effort-goal(c.rank);
-  let opts=b.wins===0||d>4?[-3,-6,-9]:d<-4?[3,6,9]:[-3,3,d>0?-6:6];
+  let opts=b.wins===0||d>4?[-3,-6,-9,3]:d<-4?[3,6,9,-3]:[-6,-3,3,6];
   for(const t of opts)extra.push({...c,tune:t});
  }
  const tested=evaluate(html,extra,DEV);
@@ -56,7 +56,7 @@ function select(rows){
    let best=Infinity,at=-1;
    if(!prev){best=0;}else for(let j=0;j<prev.length;j++){
     const a=rows[i-1].candidates[j],inversion=Math.max(0,a.effort-c.effort+.001),jump=Math.abs((c.effort-a.effort)-38/(MAX-1));
-    const cost=prev[j]+5*inversion+.35*jump+(inversion>0?2:0);
+    const cost=prev[j]+12*inversion+.40*jump+(inversion>0?35:0);
     if(cost<best){best=cost;at=j}
    }
    scores.push(best+localCost(r,c));links.push(at)
