@@ -117,7 +117,8 @@ function evFixtures(f,t){
  if(t===74&&!f.walls.some(w=>w.kind==='gate'))evWall(f,70,260,'gate');
  if(t===57)for(const w of f.walls)w.evRotatable=true;
  if(t===62&&!f.portals.length)evPortalPair(f,{x:60,y:200},{x:300,y:400});
- if([82,91].includes(t)&&!f.zones.length){const p=evSpot(f,90,300,30);if(p)f.zones.push({...p,r:30,kind:'ice'})}
+ if([43,82,91,94].includes(t)&&!f.zones.length){const p=evSpot(f,90,300,30);if(p)f.zones.push({...p,r:30,kind:t===43?'mud':'ice',...(t===43?{ev:true,from:0,until:Infinity,owner:38}:{})})}
+ if(t===87&&!f.hazards.some(h=>h.kind==='blink'))evHazard(f,90,175,'blink');
  if([89,92].includes(t)&&!f.hunter){const p=evSpot(f,290,90,14);if(p)f.hunter={...p,r:13}}
  if(t===80&&!f.checkpoints.length){const p=evSpot(f,220,280,12);if(p)f.checkpoints.push({...p,r:12,after:0,done:false})}
  if(t===88)f.rule='dark';
@@ -203,6 +204,7 @@ function evReset(b,previous=-1){
  if([76,78].includes(b.type)&&!(mode==='training'&&trainingVariant==='free')){
   const sign=b.x<W/2?1:-1;for(let i=0;i<(b.type===78?2:1);i++){const p=evSpot(field,b.x+sign*(55+i*40),clamp(b.y-45-i*35,70,490),10,b);if(p)ev.points.push({...p,r:15})}
  }
+ if(b.type===45&&mode==='training'&&trainingVariant==='ability'&&previous<0)ev.previous=1;
  if(b.type===72)ev.guide=evNext();
 }
 function evNext(){const list=field.balls.filter(b=>b.state==='idle');if(['sequence','color','combo'].includes(field.rule))return list.sort((a,b)=>a.order-b.order)[0]||null;const safe=['last','twin'].includes(field.rule)&&list.length>1?list.filter(b=>b.order!==initialBallCount):list;return safe.sort((a,b)=>dist(active,a)-dist(active,b))[0]||null}
@@ -326,6 +328,7 @@ function evTrainingField(type,variant,combo){
  // Optional special targets are selected to suit the ability, not random clutter.
  if(type<30){if(type===13){f.rule='clock';f.timeLimit=35;}if([7,8,10,16,19,21].includes(type))evHazard(f,260,410,'fixed');if(type===10)evWall(f,100,230,'break');if(type===9||type===21){const p=evSpot(f,180,370,R);if(p)f.balls.push({...p,type:0,r:R,state:'spent',order:0})}}
  else evFixtures(f,type);
+ if([9,21,49,50].includes(type)&&!f.balls.some(b=>b.state==='spent')){const p=evSpot(f,175,410,R);if(p)f.balls.push({...p,type:0,r:R,state:'spent',order:0})}
  if([65,66].includes(type))f.evDeadline=35;
  for(const t of combo||[])if(variant==='combo')evFixtures(f,t);
  return f;
