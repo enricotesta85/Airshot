@@ -1,0 +1,185 @@
+name: RELAY 4.2 refinement and release gate
+on:
+  workflow_dispatch:
+  push:
+    branches: [relay-4.2-precision]
+    paths: ['.github/workflows/relay-precision-refine.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: relay-precision-refinement-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-audited
+          run-id: 49748486883
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: validation-${{ matrix.shard }}
+          run-id: 49748486883
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: previous
+      - name: Refine failures, outliers, and the 451-550 inversion
+        run: |
+          shard=${{ matrix.shard }}
+          node relay/tools/precision-refine.cjs previous/candidate.html "previous/validation-${shard}.json" "$((shard*50+1))" "$((shard*50+50))" "refinement-${shard}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refinement-${{ matrix.shard }}
+          path: refinement-${{ matrix.shard }}.json
+          if-no-files-found: error
+  candidate:
+    needs: refine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-audited
+          run-id: 49748486883
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: refinement-*
+          path: reports
+          merge-multiple: true
+      - name: Merge and audit the complete candidate
+        run: |
+          node relay/tools/precision-refine.cjs --merge previous/candidate.html candidate.html reports/refinement-*.json
+          cp candidate.html relay/index.html
+          node relay/tools/test-linear-campaign.cjs > geometry.json
+          cat geometry.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refined-audited
+          path: |
+            candidate.html
+            geometry.json
+  validate:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      RELAY_VALIDATION_SEEDS: '1009,1103,1201'
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: refined-audited
+      - name: Compare original 4.1 and refined candidate on three unseen seeds
+        run: |
+          shard=${{ matrix.shard }}
+          node relay/tools/precision-validate.cjs "$((shard*50+1))" "$((shard*50+50))" candidate.html "validation2-${shard}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation2-${{ matrix.shard }}
+          path: validation2-${{ matrix.shard }}.json
+  final-report:
+    needs: validate
+    runs-on: ubuntu-latest
+    env:
+      RELAY_VALIDATION_SEEDS: '1009,1103,1201'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: validation2-*
+          path: reports
+          merge-multiple: true
+      - run: node relay/tools/precision-validate.cjs --summary release-validation.json reports/validation2-*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-validation2
+          path: release-validation.json
+          if-no-files-found: error
+  career:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      RELAY_FIXED_PROFILE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: refined-audited
+      - name: Continuous career, fixed medium profile, no level skipping
+        run: |
+          cp candidate.html relay/index.html
+          node relay/tools/full-career.cjs medium 100 1301 career 25 > career-summary.json
+          cat career-summary.json
+          node -e "const r=require('./career-summary.json').medium;if(!r.complete||r.wins!==1000)process.exit(2)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-career-medium
+          path: |
+            career-summary.json
+            career/medium-seed-1301.json
+          if-no-files-found: error
+  stage:
+    needs: [candidate, final-report, career]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: refined-audited
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-validation2
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-career-medium
+      - name: Stage verified candidate on isolated release branch
+        run: |
+          node -e "const v=require('./release-validation.json'),c=require('./career-summary.json').medium;if(!v.accepted||v.after.bandInversions!==0||!c.complete||c.wins!==1000)process.exit(2)"
+          git switch -c relay-4.2-verified
+          cp candidate.html relay/index.html
+          cp geometry.json relay/tools/precision-geometry-4.2.0.json
+          cp release-validation.json relay/tools/precision-release-validation.json
+          cp career-summary.json relay/tools/precision-full-career-summary.json
+          git add relay/index.html relay/tools/precision-geometry-4.2.0.json relay/tools/precision-release-validation.json relay/tools/precision-full-career-summary.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Stage verified RELAY 4.2.0 precision release"
+          git push origin HEAD:refs/heads/relay-4.2-verified
