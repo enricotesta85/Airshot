@@ -2,7 +2,8 @@
    node precision-validate.cjs start end candidate.html output.json
    node precision-validate.cjs --summary output.json shard1.json ...
    No adaptive skill, three attempts per sector, no level skipping inside a run. */
-const SEEDS=[601,701];
+const SEEDS=process.env.RELAY_VALIDATION_SEEDS?process.env.RELAY_VALIDATION_SEEDS.split(',').map(Number):[601,701];
+if(SEEDS.length<2||new Set(SEEDS).size!==SEEDS.length||SEEDS.some(x=>!Number.isSafeInteger(x)||x<0))throw Error('Invalid validation seeds');
 const {simulate}=require('./simulator.cjs');
 const {effort,target}=require('./linear-balance.cjs');
 const fs=require('node:fs'),path=require('node:path');
@@ -22,10 +23,10 @@ function summary(rows){
  const metrics=key=>{
   const bands=Array.from({length:20},(_,i)=>{const a=rows.slice(i*50,i*50+50);return {start:a[0].level,end:a.at(-1).level,target:mean(a.map(r=>target(r.level))),effort:mean(a.flatMap(r=>r[key].map(x=>x.effort))),wins:a.flatMap(r=>r[key]).filter(x=>x.win).length}});
   const levels=rows.map(r=>mean(r[key].map(x=>x.effort)));
-  return {runs:rows.length*SEEDS.length,wins:rows.flatMap(r=>r[key]).filter(x=>x.win).length,first:rows.flatMap(r=>r[key]).filter(x=>x.first).length,levelMAE:mean(rows.map(r=>Math.abs(mean(r[key].map(x=>x.effort))-target(r.level)))),bandMAE:mean(bands.map(b=>Math.abs(b.effort-b.target))),meanAdjacentDifference:mean(levels.slice(1).map((v,i)=>Math.abs(v-levels[i]))),bandInversions:bands.slice(1).filter((b,i)=>b.effort<bands[i].effort).length,allSeedFailures:rows.filter(r=>r[key].every(x=>!x.win)).map(r=>r.level),bands};
+  return {runs:rows.length*SEEDS.length,wins:rows.flatMap(r=>r[key]).filter(x=>x.win).length,first:rows.flatMap(r=>r[key]).filter(x=>x.first).length,levelMAE:mean(rows.map(r=>Math.abs(mean(r[key].map(x=>x.effort))-target(r.level)))),bandMAE:mean(bands.map(b=>Math.abs(b.effort-b.target))),meanAdjacentDifference:mean(levels.slice(1).map((v,i)=>Math.abs(v-levels[i]))),bandInversions:bands.slice(1).filter((b,i)=>b.effort<bands[i].effort).length,adjacentInversions:levels.slice(1).filter((v,i)=>v<levels[i]).length,maximumAdjacentJump:Math.max(...levels.slice(1).map((v,i)=>Math.abs(v-levels[i]))),allSeedFailures:rows.filter(r=>r[key].every(x=>!x.win)).map(r=>r.level),bands};
  };
  const before=metrics('before'),after=metrics('after');
- const acceptance={winsNotWorse:after.wins>=before.wins,levelMAENotWorse:after.levelMAE<=before.levelMAE,bandMAENotWorse:after.bandMAE<=before.bandMAE,adjacentVariationNotWorse:after.meanAdjacentDifference<=before.meanAdjacentDifference,bandInversionsNotWorse:after.bandInversions<=before.bandInversions,allSeedFailuresNotWorse:after.allSeedFailures.length<=before.allSeedFailures.length};
+ const acceptance={winsNotWorse:after.wins>=before.wins,levelMAENotWorse:after.levelMAE<=before.levelMAE,bandMAENotWorse:after.bandMAE<=before.bandMAE,adjacentVariationNotWorse:after.meanAdjacentDifference<=before.meanAdjacentDifference,bandInversionsNotWorse:after.bandInversions<=before.bandInversions,bandMonotonic:after.bandInversions===0,allSeedFailuresNotWorse:after.allSeedFailures.length<=before.allSeedFailures.length};
  return {profile:'medium',seeds:SEEDS,attemptsPerSector:3,before,after,acceptance,accepted:Object.values(acceptance).every(Boolean)};
 }
 if(require.main===module){
