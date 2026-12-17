@@ -82,6 +82,8 @@ evOrdered.forEach((id,i)=>{let l=i<30?11+Math.round(i*89/29):101+Math.round((i-3
 for(let i=30;i<100;i++){MARBLE_INTRO[i]=EV_UNLOCK[i];MARBLE_CLASS[i]=TYPES[i].rank;MARBLE_WEIGHT[i]=3;MARBLE_DIFFICULTY[i]=1+2*TYPES[i].rank;}
 const EV_OFFSETS=[0];for(let l=1;l<=CAMPAIGN_MAX;l++)EV_OFFSETS[l]=EV_OFFSETS[l-1]+sectorsFor(l);
 const EV_TOTAL=EV_OFFSETS.at(-1),EV_TUNING=/*SECTOR_TUNING*/{};
+let evDiagnosticTune=null;
+function evEffortTarget(rank){return 4.5+38*(rank-1)/(EV_TOTAL-1)}
 function evRank(l,s){return EV_OFFSETS[l-1]+s}
 function evPressure(l,s){return (evRank(l,s)-1)/(EV_TOTAL-1)}
 function evDifficulty(l,s){return 1+99*evPressure(l,s)}
@@ -107,19 +109,24 @@ function evPortalPair(f,a,b){if(f.portals.length)return false;const p=evSpot(f,a
 function evFixtures(f,t){
  if([40,51,55,56,57,60,74,90,97].includes(t)&&!f.walls.length)evWall(f,100,270,t===40?'break':[56,90].includes(t)?'laser':t===74?'gate':'solid');
  if([51,52,53,54,55,69,87,94,95,97].includes(t)&&!f.hazards.length)evHazard(f,260,280,[51,55,97].includes(t)?'fixed':'moving');
- if(t===55&&!f.hazards.some(h=>h.kind==='fixed'))evHazard(f,75,300,'fixed');
+ if([51,55,86,97].includes(t)&&!f.hazards.some(h=>h.kind==='fixed'))evHazard(f,75,300,'fixed');
  if([52,53,54,69,87,94].includes(t)&&!f.hazards.some(h=>h.kind==='moving'||h.kind==='rotating'))evHazard(f,260,340,'moving');
+ if(t===40&&!f.walls.some(w=>w.kind==='break'))evWall(f,90,210,'break');
+ if([56,90].includes(t)&&!f.walls.some(w=>w.kind==='laser'))evWall(f,270,240,'laser');
+ if(t===74&&!f.walls.some(w=>w.kind==='gate'))evWall(f,70,260,'gate');
  if(t===57)for(const w of f.walls)w.evRotatable=true;
  if(t===62&&!f.portals.length)evPortalPair(f,{x:60,y:200},{x:300,y:400});
  if([82,91].includes(t)&&!f.zones.length){const p=evSpot(f,90,300,30);if(p)f.zones.push({...p,r:30,kind:'ice'})}
  if([89,92].includes(t)&&!f.hunter){const p=evSpot(f,290,90,14);if(p)f.hunter={...p,r:13}}
  if(t===80&&!f.checkpoints.length){const p=evSpot(f,220,280,12);if(p)f.checkpoints.push({...p,r:12,after:0,done:false})}
  if(t===88)f.rule='dark';
- if(t===65||t===66){f.rule='clock';f.timeLimit=Math.max(50,f.timeLimit||0)}
+ if(t===65||t===66){f.rule='clock';f.timeLimit=Number.isFinite(f.timeLimit)?Math.max(35,f.timeLimit):35}
  if(t===73&&f.rule==='none')f.rule='sequence';
+ if(t===46&&['twin','last','recycle'].includes(f.rule))f.rule='sequence';
 }
 function evCompatible(f,t){
- if([40,56,57,60,74,90].includes(t))return f.walls.length>0;
+ if(t===40)return f.walls.some(w=>w.kind==='break');if([56,90].includes(t))return f.walls.some(w=>w.kind==='laser');if(t===74)return f.walls.some(w=>w.kind==='gate');if([57,60].includes(t))return f.walls.length>0;
+ if(t===46)return !['twin','last','recycle'].includes(f.rule);
  if([51,55].includes(t))return f.hazards.some(h=>h.kind==='fixed');
  if([52,53,54,69,87,94].includes(t))return f.hazards.some(h=>h.kind!=='fixed');
  if(t===62)return f.portals.length===2;
@@ -133,17 +140,18 @@ function evCompatible(f,t){
  return true;
 }
 function evolutionField(f,l,s,count){
- const rank=evRank(l,s),p=evPressure(l,s),adjust=EV_TUNING[rank]||0;
- f.evRank=rank;f.evDifficulty=evDifficulty(l,s);
+ const rank=evRank(l,s),p=evPressure(l,s),adjust=evDiagnosticTune??(EV_TUNING[rank]||0);
+ f.evRank=rank;f.evDifficulty=evDifficulty(l,s);f.evTargetEffort=evEffortTarget(rank);
  f.evDeadline=Infinity;f.evGlobal='none';f.evLaserUntil=0;
  // The only continuous progression variable is global sector ordinal, not level or boss.
  f.motionScale=(.85+1.15*p)*Math.exp(adjust*.07);
  f.chaseScale=(.70+.85*p)*Math.exp(adjust*.07);
  if(rank>15&&!(f.lesson&&f.lesson.age===0)){
-  const desired=Math.min(8,Math.floor(1+6*p+Math.min(1,rank/120)));
+  const desired=clamp(Math.floor(1+6*p+Math.min(1,rank/120)+Math.max(0,adjust)*.65),0,9);
   while(f.hazards.length<desired){const n=f.hazards.length;modifyField(f,'addFixed');if(f.hazards.length===n)break}
  }
  const newIntro=s===1?evOrdered.find(t=>EV_UNLOCK[t]===l):undefined;
+ if(adjust<0&&newIntro===undefined){const keep=Math.max(0,f.hazards.length+Math.ceil(adjust*.65));f.hazards=f.hazards.slice(0,keep);if(adjust<=-5&&f.rule!=='twin')f.checkpoints=f.checkpoints.slice(0,1);}
  const available=evOrdered.filter(t=>EV_UNLOCK[t]<=l&&evCompatible(f,t));
  const ratio=Math.min(.83,.12+1.15*p+Math.min(.22,l/450));
  const rnd=rng(f.seed^0x6e370f91);
@@ -161,8 +169,8 @@ function evolutionField(f,l,s,count){
  // Route-relative deadline applies to every later sector, not to Training.
  // Relative slack decreases continuously; raw seconds differ with route length.
  const n=f.balls.length-1,baseSeconds=3+f.route/145+n*.40+f.checkpoints.length*1.1;
- f.evSlack=(3.0-1.42*p)*Math.exp(-adjust*.055);
- if(rank>=40)f.evDeadline=Math.max(9,baseSeconds*f.evSlack);
+ f.evSlack=(2.72-1.22*p)*Math.exp(-adjust*.095);
+ if(rank>=15)f.evDeadline=Math.max(7,baseSeconds*f.evSlack);
  if(f.rule==='clock')f.timeLimit=Math.max(f.timeLimit*.75,f.evDeadline===Infinity?45:f.evDeadline);
  f.target=Math.max(5,Math.round(baseSeconds*(1.85-.40*p)));
  if(f.rule==='color')f.rule='sequence';
@@ -177,16 +185,17 @@ function evReset(b,previous=-1){
  }
  if(b.type===72)ev.guide=evNext();
 }
-function evNext(){const list=field.balls.filter(b=>b.state==='idle');if(['sequence','color','combo'].includes(field.rule))return list.sort((a,b)=>a.order-b.order)[0]||null;return list.sort((a,b)=>dist(active,a)-dist(active,b))[0]||null}
+function evNext(){const list=field.balls.filter(b=>b.state==='idle');if(['sequence','color','combo'].includes(field.rule))return list.sort((a,b)=>a.order-b.order)[0]||null;const safe=['last','twin'].includes(field.rule)&&list.length>1?list.filter(b=>b.order!==initialBallCount):list;return safe.sort((a,b)=>dist(active,a)-dist(active,b))[0]||null}
 function evMoveType(t,a,b){
  if(!ev)return t;
- if(t===45)return ev.previous>=0&&ev.previous!==45&&ev.previous<37?ev.previous:0;
+ if(t===45)return ev.previous>=0&&ev.previous!==45&&([64,80,83,99].includes(ev.previous)||ev.previous<37)?ev.previous:0;
  if(t===79)return [0,1,2,4,11,22,25][ev.mut%7];
  if(t===84)return a<4?0:4;
  return t;
 }
 function evParams(t,a,b,q){
  if(t===30){q.cap=100+Math.min(340,(ev?.pulse||0)*105);q.response=4}
+ if(t===31&&ev?.cd>1.72){q.cap=530;q.response=12}
  if(t===32){q.brake=24;q.response=8}
  if(t===34){q.angle=.55*Math.sin(a*4.2)}
  if(t===36){q.response=Math.floor(a/2.5)%2?2.5:9;q.brake=Math.floor(a/2.5)%2?1.6:10;q.cap=Math.floor(a/2.5)%2?280:420}
@@ -219,7 +228,7 @@ function evTick(dt){
  }
  if(ev.points[ev.point]&&dist(active,ev.points[ev.point])<active.r+ev.points[ev.point].r){ev.point++;evNotice('Punto guida '+ev.point+'/'+ev.points.length)}
  if(t===77&&ev.distance>Math.max(240,(field.route||500)/Math.max(1,total)*2.5)&&!(mode==='training'&&trainingVariant==='free')){if(fail('Distanza biglia esaurita'))return}
- if(t===97){const phase=Math.floor(activeAge/3)%2;for(let i=0;i<field.hazards.length;i++)field.hazards[i].evDimensionOff=i%2!==phase;for(let i=0;i<field.walls.length;i++)field.walls[i].evDimensionOff=i%2!==phase;}
+ if(t===97){const phase=Math.floor(activeAge/3)%2;for(let i=0;i<field.hazards.length;i++){const h=field.hazards[i];h.evDimensionOff=i%2!==phase||h.evDimensionOff&&dist(active,h)<active.r+h.r+5}for(let i=0;i<field.walls.length;i++){const w=field.walls[i];w.evDimensionOff=i%2!==phase||w.evDimensionOff&&wallCollision({...active,r:active.r+3},w)}}
  else{for(const h of field.hazards)h.evDimensionOff=false;for(const w of field.walls)w.evDimensionOff=false}
 }
 function evInput(x,y,dt){
@@ -273,11 +282,11 @@ function evAllowTransfer(b,speed){
 }
 function evBeforeTransfer(old,b){
  if(!ev)return;const t=old.type;
- if(t===46&&!ev.used&&field.balls.length<18&&mode!=='training'||t===46&&trainingVariant!=='free'&&field.balls.length<18){ev.used=true;for(let i=0;i<2;i++){const p=evSpot(field,old.x+(i?65:-65),old.y-45,7);if(p){field.balls.push({...p,r:7,type:15,state:'idle',order:++initialBallCount,id:initialBallCount});total++}}}
- if(t===47){const a=field.balls.filter(q=>q.state==='idle'&&q!==b).sort((a,b)=>dist(a,old)-dist(b,old));if(a.length>=2&&Math.abs(a[0].r-a[1].r)<.01){[a[0].x,a[1].x]=[a[1].x,a[0].x];[a[0].y,a[1].y]=[a[1].y,a[0].y]}}
+ if(t===46&&!ev.used&&field.balls.length<18&&(mode!=='training'||trainingVariant!=='free')&&!['twin','last','recycle'].includes(field.rule)){ev.used=true;for(let i=0;i<2;i++){const p=evSpot(field,old.x+(i?65:-65),old.y-45,marbleRadius(15));if(p){field.balls.push({...p,r:marbleRadius(15),type:15,state:'idle',order:++initialBallCount,id:initialBallCount});total++}}}
+ if(t===47){const a=field.balls.filter(q=>q.state==='idle'&&q!==b&&q.type!==16&&q.type!==93).sort((a,b)=>dist(a,old)-dist(b,old));if(a.length>=2&&Math.abs(a[0].r-a[1].r)<.01){[a[0].x,a[1].x]=[a[1].x,a[0].x];[a[0].y,a[1].y]=[a[1].y,a[0].y]}}
  if(t===49||t===50)for(const q of field.balls){if(q===old||q.state!=='spent'||dist(q,old)>130)continue;let r=marbleRadius(q.type)*(t===49?.70:1.28);if(r<=q.r||evFree(field,q,r,q)){q.r=r;q.evResizeUntil=roundElapsed+8}}
  if(t===61&&!field.portals.length&&evPortalPair(field,ev.origin,b))field.evPortalUntil=roundElapsed+12;
- if(t===66){charges=Math.max(0,charges-4);if(Number.isFinite(field.evDeadline))field.evDeadline+=4;field.timeLimit+=4}
+ if(t===66){if(Number.isFinite(field.evDeadline))field.evDeadline+=4;field.timeLimit+=4}
  if(t===90)field.evLaserUntil=roundElapsed+6;
  if(t===92)evZone(field,old,'sentinel',48,10);
  if(t===95){for(const h of field.hazards){if(h.kind==='fixed')continue;const d=dist(h,old);if(d<140&&d>0){const p={x:h.ox+(h.x-old.x)/d*30,y:h.oy+(h.y-old.y)/d*30};if(evFree(field,p,h.r+24,h)){h.ox=p.x;h.oy=p.y}}}evZone(field,old,'boost',40,8)}
@@ -295,8 +304,9 @@ function evTrainingField(type,variant,combo){
  const types=variant==='combo'?combo:[0,0,0];
  types.forEach((t,i)=>{const spots=[[105,380],[255,280],[105,160],[255,100]];const p=spots[i];f.balls.push({x:p[0],y:p[1],type:t,r:marbleRadius(t),state:'idle',order:i+1,id:i+1})});
  // Optional special targets are selected to suit the ability, not random clutter.
- if(type<30){if([7,8,10,16,19,21].includes(type))evHazard(f,260,410,'fixed');if(type===10)evWall(f,100,230,'break');if(type===9||type===21){const p=evSpot(f,180,370,R);if(p)f.balls.push({...p,type:0,r:R,state:'spent',order:0})}}
+ if(type<30){if(type===13){f.rule='clock';f.timeLimit=35;}if([7,8,10,16,19,21].includes(type))evHazard(f,260,410,'fixed');if(type===10)evWall(f,100,230,'break');if(type===9||type===21){const p=evSpot(f,180,370,R);if(p)f.balls.push({...p,type:0,r:R,state:'spent',order:0})}}
  else evFixtures(f,type);
+ if([65,66].includes(type))f.evDeadline=35;
  for(const t of combo||[])if(variant==='combo')evFixtures(f,t);
  return f;
 }
