@@ -1,0 +1,1005 @@
+{
+  "medium": {
+    "levels": 1000,
+    "wins": 1000,
+    "first": 806,
+    "fields": 3603,
+    "clearedFields": 3603,
+    "attemptedFields": 3603,
+    "firstFields": 3396,
+    "attempts": 3900,
+    "seconds": 48053,
+    "wonSeconds": 48053,
+    "failures": [],
+    "worlds": [
+      {
+        "world": 1,
+        "wins": 10,
+        "first": 10,
+        "fields": 10,
+        "clearedFields": 10,
+        "seconds": 47,
+        "mean": 4.7
+      },
+      {
+        "world": 2,
+        "wins": 10,
+        "first": 9,
+        "fields": 10,
+        "clearedFields": 10,
+        "seconds": 50,
+        "mean": 5
+      },
+      {
+        "world": 3,
+        "wins": 10,
+        "first": 10,
+        "fields": 10,
+        "clearedFields": 10,
+        "seconds": 61,
+        "mean": 6.1
+      },
+      {
+        "world": 4,
+        "wins": 10,
+        "first": 10,
+        "fields": 14,
+        "clearedFields": 14,
+        "seconds": 80,
+        "mean": 8
+      },
+      {
+        "world": 5,
+        "wins": 10,
+        "first": 10,
+        "fields": 11,
+        "clearedFields": 11,
+        "seconds": 81,
+        "mean": 8.1
+      },
+      {
+        "world": 6,
+        "wins": 10,
+        "first": 10,
+        "fields": 11,
+        "clearedFields": 11,
+        "seconds": 81,
+        "mean": 8.1
+      },
+      {
+        "world": 7,
+        "wins": 10,
+        "first": 10,
+        "fields": 11,
+        "clearedFields": 11,
+        "seconds": 100,
+        "mean": 10
+      },
+      {
+        "world": 8,
+        "wins": 10,
+        "first": 10,
+        "fields": 14,
+        "clearedFields": 14,
+        "seconds": 114,
+        "mean": 11.4
+      },
+      {
+        "world": 9,
+        "wins": 10,
+        "first": 10,
+        "fields": 14,
+        "clearedFields": 14,
+        "seconds": 135,
+        "mean": 13.5
+      },
+      {
+        "world": 10,
+        "wins": 10,
+        "first": 10,
+        "fields": 15,
+        "clearedFields": 15,
+        "seconds": 138,
+        "mean": 13.8
+      },
+      {
+        "world": 11,
+        "wins": 10,
+        "first": 10,
+        "fields": 12,
+        "clearedFields": 12,
+        "seconds": 140,
+        "mean": 14
+      },
+      {
+        "world": 12,
+        "wins": 10,
+        "first": 8,
+        "fields": 13,
+        "clearedFields": 13,
+        "seconds": 162,
+        "mean": 16.2
+      },
+      {
+        "world": 13,
+        "wins": 10,
+        "first": 9,
+        "fields": 13,
+        "clearedFields": 13,
+        "seconds": 155,
+        "mean": 15.5
+      },
+      {
+        "world": 14,
+        "wins": 10,
+        "first": 10,
+        "fields": 12,
+        "clearedFields": 12,
+        "seconds": 154,
+        "mean": 15.4
+      },
+      {
+        "world": 15,
+        "wins": 10,
+        "first": 10,
+        "fields": 14,
+        "clearedFields": 14,
+        "seconds": 158,
+        "mean": 15.8
+      },
+      {
+        "world": 16,
+        "wins": 10,
+        "first": 9,
+        "fields": 13,
+        "clearedFields": 13,
+        "seconds": 195,
+        "mean": 19.5
+      },
+      {
+        "world": 17,
+        "wins": 10,
+        "first": 10,
+        "fields": 13,
+        "clearedFields": 13,
+        "seconds": 177,
+        "mean": 17.7
+      },
+      {
+        "world": 18,
+        "wins": 10,
+        "first": 7,
+        "fields": 16,
+        "clearedFields": 16,
+        "seconds": 235,
+        "mean": 23.5
+      },
+      {
+        "world": 19,
+        "wins": 10,
+        "first": 8,
+        "fields": 15,
+        "clearedFields": 15,
+        "seconds": 209,
+        "mean": 20.9
+      },
+      {
+        "world": 20,
+        "wins": 10,
+        "first": 10,
+        "fields": 17,
+        "clearedFields": 17,
+        "seconds": 198,
+        "mean": 19.8
+      },
+      {
+        "world": 21,
+        "wins": 10,
+        "first": 9,
+        "fields": 20,
+        "clearedFields": 20,
+        "seconds": 236,
+        "mean": 23.6
+      },
+      {
+        "world": 22,
+        "wins": 10,
+        "first": 10,
+        "fields": 24,
+        "clearedFields": 24,
+        "seconds": 247,
+        "mean": 24.7
+      },
+      {
+        "world": 23,
+        "wins": 10,
+        "first": 9,
+        "fields": 19,
+        "clearedFields": 19,
+        "seconds": 254,
+        "mean": 25.4
+      },
+      {
+        "world": 24,
+        "wins": 10,
+        "first": 10,
+        "fields": 20,
+        "clearedFields": 20,
+        "seconds": 248,
+        "mean": 24.8
+      },
+      {
+        "world": 25,
+        "wins": 10,
+        "first": 10,
+        "fields": 20,
+        "clearedFields": 20,
+        "seconds": 252,
+        "mean": 25.2
+      },
+      {
+        "world": 26,
+        "wins": 10,
+        "first": 9,
+        "fields": 19,
+        "clearedFields": 19,
+        "seconds": 256,
+        "mean": 25.6
+      },
+      {
+        "world": 27,
+        "wins": 10,
+        "first": 9,
+        "fields": 21,
+        "clearedFields": 21,
+        "seconds": 337,
+        "mean": 33.7
+      },
+      {
+        "world": 28,
+        "wins": 10,
+        "first": 8,
+        "fields": 20,
+        "clearedFields": 20,
+        "seconds": 289,
+        "mean": 28.9
+      },
+      {
+        "world": 29,
+        "wins": 10,
+        "first": 7,
+        "fields": 25,
+        "clearedFields": 25,
+        "seconds": 319,
+        "mean": 31.9
+      },
+      {
+        "world": 30,
+        "wins": 10,
+        "first": 8,
+        "fields": 24,
+        "clearedFields": 24,
+        "seconds": 292,
+        "mean": 29.2
+      },
+      {
+        "world": 31,
+        "wins": 10,
+        "first": 9,
+        "fields": 29,
+        "clearedFields": 29,
+        "seconds": 333,
+        "mean": 33.3
+      },
+      {
+        "world": 32,
+        "wins": 10,
+        "first": 10,
+        "fields": 26,
+        "clearedFields": 26,
+        "seconds": 303,
+        "mean": 30.3
+      },
+      {
+        "world": 33,
+        "wins": 10,
+        "first": 9,
+        "fields": 26,
+        "clearedFields": 26,
+        "seconds": 331,
+        "mean": 33.1
+      },
+      {
+        "world": 34,
+        "wins": 10,
+        "first": 9,
+        "fields": 25,
+        "clearedFields": 25,
+        "seconds": 329,
+        "mean": 32.9
+      },
+      {
+        "world": 35,
+        "wins": 10,
+        "first": 8,
+        "fields": 27,
+        "clearedFields": 27,
+        "seconds": 367,
+        "mean": 36.7
+      },
+      {
+        "world": 36,
+        "wins": 10,
+        "first": 9,
+        "fields": 24,
+        "clearedFields": 24,
+        "seconds": 331,
+        "mean": 33.1
+      },
+      {
+        "world": 37,
+        "wins": 10,
+        "first": 10,
+        "fields": 30,
+        "clearedFields": 30,
+        "seconds": 336,
+        "mean": 33.6
+      },
+      {
+        "world": 38,
+        "wins": 10,
+        "first": 8,
+        "fields": 33,
+        "clearedFields": 33,
+        "seconds": 363,
+        "mean": 36.3
+      },
+      {
+        "world": 39,
+        "wins": 10,
+        "first": 10,
+        "fields": 37,
+        "clearedFields": 37,
+        "seconds": 397,
+        "mean": 39.7
+      },
+      {
+        "world": 40,
+        "wins": 10,
+        "first": 8,
+        "fields": 37,
+        "clearedFields": 37,
+        "seconds": 403,
+        "mean": 40.3
+      },
+      {
+        "world": 41,
+        "wins": 10,
+        "first": 8,
+        "fields": 30,
+        "clearedFields": 30,
+        "seconds": 473,
+        "mean": 47.3
+      },
+      {
+        "world": 42,
+        "wins": 10,
+        "first": 7,
+        "fields": 34,
+        "clearedFields": 34,
+        "seconds": 440,
+        "mean": 44
+      },
+      {
+        "world": 43,
+        "wins": 10,
+        "first": 10,
+        "fields": 31,
+        "clearedFields": 31,
+        "seconds": 369,
+        "mean": 36.9
+      },
+      {
+        "world": 44,
+        "wins": 10,
+        "first": 7,
+        "fields": 32,
+        "clearedFields": 32,
+        "seconds": 407,
+        "mean": 40.7
+      },
+      {
+        "world": 45,
+        "wins": 10,
+        "first": 9,
+        "fields": 41,
+        "clearedFields": 41,
+        "seconds": 431,
+        "mean": 43.1
+      },
+      {
+        "world": 46,
+        "wins": 10,
+        "first": 8,
+        "fields": 44,
+        "clearedFields": 44,
+        "seconds": 436,
+        "mean": 43.6
+      },
+      {
+        "world": 47,
+        "wins": 10,
+        "first": 10,
+        "fields": 41,
+        "clearedFields": 41,
+        "seconds": 439,
+        "mean": 43.9
+      },
+      {
+        "world": 48,
+        "wins": 10,
+        "first": 9,
+        "fields": 39,
+        "clearedFields": 39,
+        "seconds": 455,
+        "mean": 45.5
+      },
+      {
+        "world": 49,
+        "wins": 10,
+        "first": 8,
+        "fields": 39,
+        "clearedFields": 39,
+        "seconds": 562,
+        "mean": 56.2
+      },
+      {
+        "world": 50,
+        "wins": 10,
+        "first": 9,
+        "fields": 39,
+        "clearedFields": 39,
+        "seconds": 493,
+        "mean": 49.3
+      },
+      {
+        "world": 51,
+        "wins": 10,
+        "first": 8,
+        "fields": 33,
+        "clearedFields": 33,
+        "seconds": 556,
+        "mean": 55.6
+      },
+      {
+        "world": 52,
+        "wins": 10,
+        "first": 8,
+        "fields": 45,
+        "clearedFields": 45,
+        "seconds": 482,
+        "mean": 48.2
+      },
+      {
+        "world": 53,
+        "wins": 10,
+        "first": 8,
+        "fields": 40,
+        "clearedFields": 40,
+        "seconds": 455,
+        "mean": 45.5
+      },
+      {
+        "world": 54,
+        "wins": 10,
+        "first": 8,
+        "fields": 43,
+        "clearedFields": 43,
+        "seconds": 526,
+        "mean": 52.6
+      },
+      {
+        "world": 55,
+        "wins": 10,
+        "first": 10,
+        "fields": 37,
+        "clearedFields": 37,
+        "seconds": 442,
+        "mean": 44.2
+      },
+      {
+        "world": 56,
+        "wins": 10,
+        "first": 8,
+        "fields": 44,
+        "clearedFields": 44,
+        "seconds": 528,
+        "mean": 52.8
+      },
+      {
+        "world": 57,
+        "wins": 10,
+        "first": 10,
+        "fields": 43,
+        "clearedFields": 43,
+        "seconds": 528,
+        "mean": 52.8
+      },
+      {
+        "world": 58,
+        "wins": 10,
+        "first": 9,
+        "fields": 35,
+        "clearedFields": 35,
+        "seconds": 519,
+        "mean": 51.9
+      },
+      {
+        "world": 59,
+        "wins": 10,
+        "first": 6,
+        "fields": 42,
+        "clearedFields": 42,
+        "seconds": 550,
+        "mean": 55
+      },
+      {
+        "world": 60,
+        "wins": 10,
+        "first": 4,
+        "fields": 37,
+        "clearedFields": 37,
+        "seconds": 551,
+        "mean": 55.1
+      },
+      {
+        "world": 61,
+        "wins": 10,
+        "first": 8,
+        "fields": 52,
+        "clearedFields": 52,
+        "seconds": 584,
+        "mean": 58.4
+      },
+      {
+        "world": 62,
+        "wins": 10,
+        "first": 6,
+        "fields": 49,
+        "clearedFields": 49,
+        "seconds": 586,
+        "mean": 58.6
+      },
+      {
+        "world": 63,
+        "wins": 10,
+        "first": 6,
+        "fields": 42,
+        "clearedFields": 42,
+        "seconds": 600,
+        "mean": 60
+      },
+      {
+        "world": 64,
+        "wins": 10,
+        "first": 9,
+        "fields": 44,
+        "clearedFields": 44,
+        "seconds": 573,
+        "mean": 57.3
+      },
+      {
+        "world": 65,
+        "wins": 10,
+        "first": 9,
+        "fields": 38,
+        "clearedFields": 38,
+        "seconds": 568,
+        "mean": 56.8
+      },
+      {
+        "world": 66,
+        "wins": 10,
+        "first": 7,
+        "fields": 45,
+        "clearedFields": 45,
+        "seconds": 627,
+        "mean": 62.7
+      },
+      {
+        "world": 67,
+        "wins": 10,
+        "first": 6,
+        "fields": 42,
+        "clearedFields": 42,
+        "seconds": 573,
+        "mean": 57.3
+      },
+      {
+        "world": 68,
+        "wins": 10,
+        "first": 8,
+        "fields": 46,
+        "clearedFields": 46,
+        "seconds": 693,
+        "mean": 69.3
+      },
+      {
+        "world": 69,
+        "wins": 10,
+        "first": 10,
+        "fields": 62,
+        "clearedFields": 62,
+        "seconds": 630,
+        "mean": 63
+      },
+      {
+        "world": 70,
+        "wins": 10,
+        "first": 7,
+        "fields": 58,
+        "clearedFields": 58,
+        "seconds": 654,
+        "mean": 65.4
+      },
+      {
+        "world": 71,
+        "wins": 10,
+        "first": 9,
+        "fields": 47,
+        "clearedFields": 47,
+        "seconds": 630,
+        "mean": 63
+      },
+      {
+        "world": 72,
+        "wins": 10,
+        "first": 9,
+        "fields": 42,
+        "clearedFields": 42,
+        "seconds": 600,
+        "mean": 60
+      },
+      {
+        "world": 73,
+        "wins": 10,
+        "first": 7,
+        "fields": 43,
+        "clearedFields": 43,
+        "seconds": 793,
+        "mean": 79.3
+      },
+      {
+        "world": 74,
+        "wins": 10,
+        "first": 7,
+        "fields": 46,
+        "clearedFields": 46,
+        "seconds": 617,
+        "mean": 61.7
+      },
+      {
+        "world": 75,
+        "wins": 10,
+        "first": 7,
+        "fields": 46,
+        "clearedFields": 46,
+        "seconds": 1030,
+        "mean": 103
+      },
+      {
+        "world": 76,
+        "wins": 10,
+        "first": 7,
+        "fields": 59,
+        "clearedFields": 59,
+        "seconds": 740,
+        "mean": 74
+      },
+      {
+        "world": 77,
+        "wins": 10,
+        "first": 9,
+        "fields": 57,
+        "clearedFields": 57,
+        "seconds": 691,
+        "mean": 69.1
+      },
+      {
+        "world": 78,
+        "wins": 10,
+        "first": 7,
+        "fields": 56,
+        "clearedFields": 56,
+        "seconds": 760,
+        "mean": 76
+      },
+      {
+        "world": 79,
+        "wins": 10,
+        "first": 9,
+        "fields": 52,
+        "clearedFields": 52,
+        "seconds": 644,
+        "mean": 64.4
+      },
+      {
+        "world": 80,
+        "wins": 10,
+        "first": 7,
+        "fields": 50,
+        "clearedFields": 50,
+        "seconds": 723,
+        "mean": 72.3
+      },
+      {
+        "world": 81,
+        "wins": 10,
+        "first": 6,
+        "fields": 52,
+        "clearedFields": 52,
+        "seconds": 762,
+        "mean": 76.2
+      },
+      {
+        "world": 82,
+        "wins": 10,
+        "first": 6,
+        "fields": 43,
+        "clearedFields": 43,
+        "seconds": 697,
+        "mean": 69.7
+      },
+      {
+        "world": 83,
+        "wins": 10,
+        "first": 8,
+        "fields": 58,
+        "clearedFields": 58,
+        "seconds": 769,
+        "mean": 76.9
+      },
+      {
+        "world": 84,
+        "wins": 10,
+        "first": 9,
+        "fields": 57,
+        "clearedFields": 57,
+        "seconds": 681,
+        "mean": 68.1
+      },
+      {
+        "world": 85,
+        "wins": 10,
+        "first": 10,
+        "fields": 52,
+        "clearedFields": 52,
+        "seconds": 670,
+        "mean": 67
+      },
+      {
+        "world": 86,
+        "wins": 10,
+        "first": 5,
+        "fields": 60,
+        "clearedFields": 60,
+        "seconds": 824,
+        "mean": 82.4
+      },
+      {
+        "world": 87,
+        "wins": 10,
+        "first": 6,
+        "fields": 54,
+        "clearedFields": 54,
+        "seconds": 802,
+        "mean": 80.2
+      },
+      {
+        "world": 88,
+        "wins": 10,
+        "first": 6,
+        "fields": 53,
+        "clearedFields": 53,
+        "seconds": 776,
+        "mean": 77.6
+      },
+      {
+        "world": 89,
+        "wins": 10,
+        "first": 7,
+        "fields": 49,
+        "clearedFields": 49,
+        "seconds": 735,
+        "mean": 73.5
+      },
+      {
+        "world": 90,
+        "wins": 10,
+        "first": 4,
+        "fields": 49,
+        "clearedFields": 49,
+        "seconds": 934,
+        "mean": 93.4
+      },
+      {
+        "world": 91,
+        "wins": 10,
+        "first": 5,
+        "fields": 62,
+        "clearedFields": 62,
+        "seconds": 800,
+        "mean": 80
+      },
+      {
+        "world": 92,
+        "wins": 10,
+        "first": 7,
+        "fields": 56,
+        "clearedFields": 56,
+        "seconds": 816,
+        "mean": 81.6
+      },
+      {
+        "world": 93,
+        "wins": 10,
+        "first": 6,
+        "fields": 55,
+        "clearedFields": 55,
+        "seconds": 839,
+        "mean": 83.9
+      },
+      {
+        "world": 94,
+        "wins": 10,
+        "first": 4,
+        "fields": 57,
+        "clearedFields": 57,
+        "seconds": 964,
+        "mean": 96.4
+      },
+      {
+        "world": 95,
+        "wins": 10,
+        "first": 5,
+        "fields": 51,
+        "clearedFields": 51,
+        "seconds": 795,
+        "mean": 79.5
+      },
+      {
+        "world": 96,
+        "wins": 10,
+        "first": 6,
+        "fields": 51,
+        "clearedFields": 51,
+        "seconds": 812,
+        "mean": 81.2
+      },
+      {
+        "world": 97,
+        "wins": 10,
+        "first": 4,
+        "fields": 61,
+        "clearedFields": 61,
+        "seconds": 914,
+        "mean": 91.4
+      },
+      {
+        "world": 98,
+        "wins": 10,
+        "first": 3,
+        "fields": 54,
+        "clearedFields": 54,
+        "seconds": 906,
+        "mean": 90.6
+      },
+      {
+        "world": 99,
+        "wins": 10,
+        "first": 7,
+        "fields": 56,
+        "clearedFields": 56,
+        "seconds": 831,
+        "mean": 83.1
+      },
+      {
+        "world": 100,
+        "wins": 10,
+        "first": 5,
+        "fields": 64,
+        "clearedFields": 64,
+        "seconds": 877,
+        "mean": 87.7
+      }
+    ],
+    "complete": true,
+    "highestUnlocked": 1000,
+    "blocked": null,
+    "failedAttempts": 297,
+    "reasons": {
+      "Biglia già utilizzata": 117,
+      "Ostacolo colpito": 112,
+      "Inseguitore": 28,
+      "stalled": 30,
+      "Laser colpito": 4,
+      "Tempo della biglia esaurito": 2,
+      "Sequenza errata": 4
+    },
+    "hardest": [
+      {
+        "level": 744,
+        "win": true,
+        "attempts": 18,
+        "failed": 17,
+        "seconds": 369.4
+      },
+      {
+        "level": 730,
+        "win": true,
+        "attempts": 17,
+        "failed": 13,
+        "seconds": 240.19
+      },
+      {
+        "level": 895,
+        "win": true,
+        "attempts": 12,
+        "failed": 6,
+        "seconds": 154
+      },
+      {
+        "level": 510,
+        "win": true,
+        "attempts": 8,
+        "failed": 6,
+        "seconds": 97.64
+      },
+      {
+        "level": 680,
+        "win": true,
+        "attempts": 10,
+        "failed": 5,
+        "seconds": 205.34
+      },
+      {
+        "level": 722,
+        "win": true,
+        "attempts": 8,
+        "failed": 5,
+        "seconds": 88.24
+      },
+      {
+        "level": 581,
+        "win": true,
+        "attempts": 8,
+        "failed": 5,
+        "seconds": 79.2
+      },
+      {
+        "level": 937,
+        "win": true,
+        "attempts": 7,
+        "failed": 4,
+        "seconds": 173.8
+      },
+      {
+        "level": 893,
+        "win": true,
+        "attempts": 10,
+        "failed": 4,
+        "seconds": 172.65
+      },
+      {
+        "level": 929,
+        "win": true,
+        "attempts": 9,
+        "failed": 3,
+        "seconds": 147.03
+      }
+    ],
+    "activeSeconds": 48053,
+    "estimatedSessionSeconds": 52115,
+    "allFields": 3603
+  }
+}
