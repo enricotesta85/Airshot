@@ -103,6 +103,7 @@ function evZone(f,b,kind,r=27,duration=8,delay=0){
  f.zones.push({x:b.x,y:b.y,r,kind,ev:true,from:roundElapsed+delay,until:roundElapsed+delay+duration,owner:b.type});
 }
 function evHazard(f,x,y,kind='fixed',r=12){const p=evSpot(f,x,y,r+((kind==='moving'||kind==='rotating')?23:0));if(!p)return null;
+ if(f.balls.some(b=>b.type===16&&Math.hypot(W-b.x-p.x,H-b.y-p.y)<b.r+r+24))return null;
  const h={...p,ox:p.x,oy:p.y,r,kind,phase:0,visible:true};f.hazards.push(h);return h;}
 function evWall(f,x,y,kind='solid'){const p=evSpot(f,x,y,35);if(!p)return null;const w={x:p.x-30,y:p.y-5,w:60,h:10,kind,evRotatable:true};f.walls.push(w);return w;}
 function evPortalPair(f,a,b){if(f.portals.length)return false;const p=evSpot(f,a.x,a.y,12),q=p&&evSpot(f,b.x,b.y,12);if(!p||!q||dist(p,q)<70)return false;f.portals=[{...p,r:12},{...q,r:12}];return true}
@@ -139,10 +140,28 @@ function evCompatible(f,t){
  if(t===97)return f.hazards.length+f.walls.length>=2;
  return true;
 }
+function evTuneRoute(f,l,adjust){
+ const protectedType=b=>b.type===16||MARBLE_INTRO[b.type]===l||f.lesson&&b.type===f.lesson.type||f.rule==='recycle'&&b.order===1;
+ if(adjust<=-3){
+  for(let k=0;k<Math.min(3,Math.floor(-adjust/3))&&f.balls.length>3;k++){
+   let candidates=f.balls.slice(1).map((b,j)=>({b,i:j+1})).filter(({b,i})=>!protectedType(b)&&i<f.balls.length-1);
+   candidates.sort((a,b)=>{const detour=i=>dist(f.balls[i-1],f.balls[i])+dist(f.balls[i],f.balls[i+1])-dist(f.balls[i-1],f.balls[i+1]);return detour(b.i)-detour(a.i)});
+   if(!candidates.length)break;f.balls.splice(candidates[0].i,1);
+  }
+ }else if(adjust>=3){
+  const n=Math.min(3,Math.floor(adjust/3));for(let k=0;k<n&&f.balls.length<13;k++){
+   let p=evSpot(f,k%2?70:290,420-k*125,R);
+   if(!p)break;f.balls.splice(f.balls.length-1,0,{...p,type:0,r:R,state:'idle',order:0,id:0});
+  }
+ }
+ for(let i=1;i<f.balls.length;i++){f.balls[i].order=i;f.balls[i].id=i}
+ for(const c of f.checkpoints)c.after=clamp(c.after,0,Math.max(1,f.balls.length-2));
+ f.route=f.balls.reduce((n,b,i)=>n+(i?dist(b,f.balls[i-1]):0),0)+dist(f.balls.at(-1),f.exit)+130*f.checkpoints.length;
+}
 function evolutionField(f,l,s,count){
  const rank=evRank(l,s),p=evPressure(l,s),adjust=evDiagnosticTune??(EV_TUNING[rank]||0);
  f.evRank=rank;f.evDifficulty=evDifficulty(l,s);f.evTargetEffort=evEffortTarget(rank);
- f.evDeadline=Infinity;f.evGlobal='none';f.evLaserUntil=0;
+ f.evDeadline=Infinity;f.evGlobal='none';f.evLaserUntil=0;f.evAdjustment=adjust;
  // The only continuous progression variable is global sector ordinal, not level or boss.
  f.motionScale=(.85+1.15*p)*Math.exp(adjust*.07);
  f.chaseScale=(.70+.85*p)*Math.exp(adjust*.07);
@@ -166,6 +185,7 @@ function evolutionField(f,l,s,count){
   if(!f.balls.some(q=>q.type===t)){b.type=t;b.r=marbleRadius(t);}
  }
  if(newIntro!==undefined){const b=f.balls.slice(1).find(b=>b.type!==16&&!(f.rule==='recycle'&&b.order===1))||f.balls[1];if(b){b.type=newIntro;b.r=R;f.lesson={type:newIntro,age:0};evFixtures(f,newIntro)}}
+ evTuneRoute(f,l,adjust);
  // Route-relative deadline applies to every later sector, not to Training.
  // Relative slack decreases continuously; raw seconds differ with route length.
  const n=f.balls.length-1,baseSeconds=3+f.route/145+n*.40+f.checkpoints.length*1.1;
@@ -223,7 +243,7 @@ function evTick(dt){
   if(t===56)for(const w of field.walls)if(w.kind==='laser'&&Math.hypot(w.x+w.w/2-active.x,w.y+w.h/2-active.y)<95)w.evOffUntil=roundElapsed+2;
   if(t===57)for(const w of field.walls){if(w.removed||w.evRotated||!w.evRotatable||Math.hypot(w.x+w.w/2-active.x,w.y+w.h/2-active.y)>70)continue;const q={...w,x:w.x+(w.w-w.h)/2,y:w.y+(w.h-w.w)/2,w:w.h,h:w.w};if(field.balls.every(b=>!wallCollision({...b,r:b.r+10},q))&&field.hazards.every(h=>!wallCollision({...h,r:h.r+24},q))&&field.checkpoints.every(c=>!wallCollision(c,q))&&field.portals.every(c=>!wallCollision(c,q))&&(!field.exit||!wallCollision(field.exit,q))){Object.assign(w,q,{evRotated:true});}}
   if(t===74)for(const w of field.walls)if(w.kind==='gate'&&Math.hypot(w.x+w.w/2-active.x,w.y+w.h/2-active.y)<95){switched=true;w.removed=true}
-  if(t===89&&!field.evDecoy){field.evDecoy={...ev.origin,until:roundElapsed+6};}
+  if(t===89&&!ev.used){ev.used=true;field.evDecoy={...ev.origin,until:roundElapsed+6};}
   if(t===91)field.zones=field.zones.filter(z=>dist(z,active)>70||z.kind==='boost');
  }
  if(ev.points[ev.point]&&dist(active,ev.points[ev.point])<active.r+ev.points[ev.point].r){ev.point++;evNotice('Punto guida '+ev.point+'/'+ev.points.length)}
