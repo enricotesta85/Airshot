@@ -9,7 +9,8 @@ const mean=a=>a.reduce((n,x)=>n+x,0)/a.length;
 const goal=r=>4.5+38*(r-1)/(MAX-1);
 function cases(html,start,end){
  const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
- return new Function('start','end',SHIM+js+`\nconst rows=[];for(let l=1;l<=1000;l++){const n=sectorsFor(l);for(let s=1;s<=n;s++){const rank=evRank(l,s);if(rank<start||rank>end)continue;const carry=s===1?0:fieldForSector(l,s-1,n,0).balls.at(-1).type;rows.push({level:l,sector:s,rank,carry});}}return rows;`)(start,end);
+ const rows=new Function('rangeStart','rangeEnd',SHIM+js+`\nconst rows=[];for(let l=1;l<=1000;l++){const n=sectorsFor(l);for(let s=1;s<=n;s++){const rank=evRank(l,s);if(rank<rangeStart||rank>rangeEnd)continue;const carry=s===1?0:fieldForSector(l,s-1,n,0).balls.at(-1).type;rows.push({level:l,sector:s,rank,carry});}}return rows;`)(start,end);
+ if(rows.length!==end-start+1||rows.some((r,i)=>r.rank!==start+i))throw Error('Incorrect sector range');return rows;
 }
 function effort(row){
  const last=row.attempts.at(-1),failed=row.attempts.filter(x=>!x.win).length;
