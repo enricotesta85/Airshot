@@ -350,7 +350,8 @@ function evFixtures(f,t){
  if(t===74&&!f.walls.some(w=>w.kind==='gate'))evWall(f,70,260,'gate');
  if(t===57)for(const w of f.walls)w.evRotatable=true;
  if(t===62&&!f.portals.length)evPortalPair(f,{x:60,y:200},{x:300,y:400});
- if([82,91].includes(t)&&!f.zones.length){const p=evSpot(f,90,300,30);if(p)f.zones.push({...p,r:30,kind:'ice'})}
+ if([43,82,91,94].includes(t)&&!f.zones.length){const p=evSpot(f,90,300,30);if(p)f.zones.push({...p,r:30,kind:t===43?'mud':'ice',...(t===43?{ev:true,from:0,until:Infinity,owner:38}:{})})}
+ if(t===87&&!f.hazards.some(h=>h.kind==='blink'))evHazard(f,90,175,'blink');
  if([89,92].includes(t)&&!f.hunter){const p=evSpot(f,290,90,14);if(p)f.hunter={...p,r:13}}
  if(t===80&&!f.checkpoints.length){const p=evSpot(f,220,280,12);if(p)f.checkpoints.push({...p,r:12,after:0,done:false})}
  if(t===88)f.rule='dark';
@@ -436,6 +437,7 @@ function evReset(b,previous=-1){
  if([76,78].includes(b.type)&&!(mode==='training'&&trainingVariant==='free')){
   const sign=b.x<W/2?1:-1;for(let i=0;i<(b.type===78?2:1);i++){const p=evSpot(field,b.x+sign*(55+i*40),clamp(b.y-45-i*35,70,490),10,b);if(p)ev.points.push({...p,r:15})}
  }
+ if(b.type===45&&mode==='training'&&trainingVariant==='ability'&&previous<0)ev.previous=1;
  if(b.type===72)ev.guide=evNext();
 }
 function evNext(){const list=field.balls.filter(b=>b.state==='idle');if(['sequence','color','combo'].includes(field.rule))return list.sort((a,b)=>a.order-b.order)[0]||null;const safe=['last','twin'].includes(field.rule)&&list.length>1?list.filter(b=>b.order!==initialBallCount):list;return safe.sort((a,b)=>dist(active,a)-dist(active,b))[0]||null}
@@ -559,6 +561,7 @@ function evTrainingField(type,variant,combo){
  // Optional special targets are selected to suit the ability, not random clutter.
  if(type<30){if(type===13){f.rule='clock';f.timeLimit=35;}if([7,8,10,16,19,21].includes(type))evHazard(f,260,410,'fixed');if(type===10)evWall(f,100,230,'break');if(type===9||type===21){const p=evSpot(f,180,370,R);if(p)f.balls.push({...p,type:0,r:R,state:'spent',order:0})}}
  else evFixtures(f,type);
+ if([9,21,49,50].includes(type)&&!f.balls.some(b=>b.state==='spent')){const p=evSpot(f,175,410,R);if(p)f.balls.push({...p,type:0,r:R,state:'spent',order:0})}
  if([65,66].includes(type))f.evDeadline=35;
  for(const t of combo||[])if(variant==='combo')evFixtures(f,t);
  return f;
@@ -791,6 +794,7 @@ function step(dt){
  ({x,y}=evInput(x,y,dt));if(field.evGlobal==='mud')cap*=.75;if(field.evGlobal==='ice'){response*=.7;brake*=.35;}
  if(rule==='gravity'){let a=Math.floor(roundElapsed/9)%4*Math.PI/2;[x,y]=[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
  for(const z of field.zones){if(!evZoneActive(z)||dist(z,active)>z.r)continue;let k=z.kind||'gravity';if(['lava','seed','echo'].includes(k)&&z.owner!==typ&&phasePower<=0){if(fail('Scia pericolosa'))return;}if(typ===82){ev.zone=k;ev.zoneUntil=roundElapsed+3;}if(k==='chaos')k=['ice','mud','boost','gravity'][Math.floor(roundElapsed/4)%4];if(k==='ice'){response*=.6;brake*=.22}else if(k==='mud')cap*=.52;else if(k==='boost')cap*=1.32;else if(k==='gravity')[x,y]=[y,-x];else if(k==='wind')x+=.32;else if(k==='belt')y-=.36;else if(k==='orbit'){x+=(z.y-active.y)/z.r*.5;y-=(z.x-active.x)/z.r*.5}}
+ if(typ===94&&field.zones.some(z=>evZoneActive(z)&&dist(z,active)<z.r)){let k=Math.min(.40,activeAge*.04);response*=1-k;cap*=1+k*.5;brake*=1-k*.7;}
  if(typ===82&&ev.zoneUntil>roundElapsed){if(ev.zone==='ice')brake*=.5;if(ev.zone==='mud')cap*=.8;if(ev.zone==='boost')cap*=1.15;if(ev.zone==='gravity')[x,y]=[y,-x]}
  const force=evolutionForce(active);x+=force.x;y+=force.y;
  if(typ===7||typ===8){for(const b of field.balls){if(b.state!=='idle')continue;let d=dist(b,active);if(d<85&&d>r+b.r+4){let sign=typ===7?1:-1;let a=sign*dt*24*(1-d/85);let nx=clamp(b.x+(active.x-b.x)/d*a,b.r,W-b.r),ny=clamp(b.y+(active.y-b.y)/d*a,b.r,H-b.r);if(field.balls.every(q=>q===b||Math.hypot(nx-q.x,ny-q.y)>b.r+q.r+2)&&field.hazards.every(q=>Math.hypot(nx-q.x,ny-q.y)>b.r+q.r+8)&&field.walls.every(w=>!wallCollision({x:nx,y:ny,r:b.r},w))){b.x=nx;b.y=ny}}}}
@@ -849,9 +853,9 @@ function updateHUD(){if(!field)return;
  $('levelLabel').textContent='BIGLIA';$('levelVal').textContent=String(active.type+1)+'/'+TYPES.length;
  $('relayVal').textContent=Math.round(Math.hypot(vx,vy));
  $('scoreLabel').textContent=active.type===20?'RESTANO':'TEMPO';
- if(active.type===20)$('scoreVal').textContent=Math.max(0,19-activeAge).toFixed(1);
+ if(active.type===20)$('scoreVal').textContent=Math.max(0,19-activeAge).toFixed(1);else if(Number.isFinite(field.evDeadline)||field.rule==='clock'){ $('scoreLabel').textContent='RESTANO';$('scoreVal').textContent=Math.max(0,Math.min(field.evDeadline??Infinity,field.timeLimit??Infinity)-roundElapsed-charges).toFixed(1);}
  const context=trainingVariant==='free'?' · Campo libero':trainingVariant==='ability'?' · Prova abilità':' · Combo';
- $('challenge').textContent=elapsed<trainingNoticeUntil?trainingNotice:TYPES[active.type].desc+context+(ev?.points.length?' · Punti '+ev.point+'/'+ev.points.length:'')+(active.type===31||active.type===58?' · '+(ev.cd>0?'Ricarica '+ev.cd.toFixed(1)+'s':'Pronta'):'');
+ $('challenge').textContent=elapsed<trainingNoticeUntil?trainingNotice:TYPES[active.type].desc+context+(active.type===45&&ev.previous>=0?' · Copia '+TYPES[ev.previous].name:'')+(active.type===84?' · '+(activeAge<4?'Ruotata tra '+(4-activeAge).toFixed(1)+'s':'Ruotata attiva'):'')+(active.type===35?' · prossimo scatto '+(3-activeAge%3).toFixed(1)+'s':'')+(active.type===97?' · fase '+(1+Math.floor(activeAge/3)%2):'')+(active.type===98?' · prossimo: '+(['wind','mud','ice','none'][(['wind','mud','ice','none'].indexOf(field.evGlobal)+1)%4]):'')+(ev?.points.length?' · Punti '+ev.point+'/'+ev.points.length:'')+(active.type===31||active.type===58?' · '+(ev.cd>0?'Ricarica '+ev.cd.toFixed(1)+'s':'Pronta'):'');
  }
  if(active){$('typeState').style.color=TYPES[active.type].c;$('typeState').textContent='● '+TYPES[active.type].name;if(mode==='career'&&active.type!==tipType){tipType=active.type;if(!seenTypes.has(tipType)){seenTypes.add(tipType);tipUntil=elapsed+4}else tipUntil=0}
  const tip=$('tipline');tip.classList.toggle('other',mode!=='career');const typeTip=elapsed<tipUntil?TYPES[tipType].name+' · '+TYPES[tipType].desc:'';const msg=elapsed<ruleTipUntil?ruleTip:typeTip;tip.textContent=msg;tip.hidden=!msg||mode!=='career'}
