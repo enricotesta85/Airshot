@@ -33,11 +33,12 @@ function buildEvolution(html,engine){
  replace(' let inset=rule===',' evBoundary(px,py);\n let inset=rule===');
  replace("for(const w of field.walls){if(w.removed||w.kind==='gate'","for(const w of field.walls){if(w.removed||w.evDimensionOff||w.evOffUntil>roundElapsed||w.kind==='laser'&&field.evLaserUntil>roundElapsed||w.kind==='gate'");
  replace("if(!wallCollision(active,w))continue;if(w.kind==='break'","if(!wallCollision(active,w))continue;if(evWallContact(w,speed))continue;if(w.kind==='break'");
- replace('rollMarble(active,dx,dy);','rollMarble(active,dx,dy);evAfterMove(px,py,dt);');
+ replace('rollMarble(active,dx,dy);',`rollMarble(active,dx,dy);evAfterMove(px,py,dt);if(evClones(active).some(q=>field.walls.some(w=>!w.removed&&!w.evDimensionOff&&!(w.evOffUntil>roundElapsed)&&!(w.kind==='gate'&&switched)&&!(w.kind==='laser'&&(field.evLaserUntil>roundElapsed||Math.sin(roundElapsed*2)<0))&&wallCollision(q,w)))&&phasePower<=0){if(fail('Triade: barriera colpita'))return;}`);
  replace("if(mode!=='training'&&typ===19","if((mode!=='training'||trainingVariant!=='free')&&typ===19");
  replace("for(const h of field.hazards){if(!freeze){","field.hazards=field.hazards.filter(h=>!h.evDestroyed);for(const h of field.hazards){if(h.evDimensionOff){h.visible=false;continue}if(!freeze&&!(h.evFrozenUntil>roundElapsed)){");
- replace('roundElapsed*1.6*(field.motionScale||1)','roundElapsed*1.6*(field.motionScale||1)*(typ===94?1+Math.min(.7,activeAge*.08):1)');
- html=html.replaceAll('roundElapsed*1.4*(field.motionScale||1)','roundElapsed*1.4*(field.motionScale||1)*(typ===94?1+Math.min(.7,activeAge*.08):1)');
+ replace('if(h.kind===\'moving\')h.x=',`h.evMotionTime=(h.evMotionTime||0)+dt*(field.motionScale||1)*(typ===94?1+Math.min(.7,activeAge*.08):1);if(h.kind==='moving')h.x=`);
+ replace('roundElapsed*1.6*(field.motionScale||1)','h.evMotionTime*1.6');
+ html=html.replaceAll('roundElapsed*1.4*(field.motionScale||1)','h.evMotionTime*1.4');
  replace("h.visible=h.kind!=='blink'||Math.sin(roundElapsed*2+h.phase)>-.2","h.visible=typ===87||h.kind!=='blink'||Math.sin(roundElapsed*2+h.phase)>-.2");
  replace("typ===16&&dist(h,twinPoint())<r+h.r)){if(fail('Ostacolo colpito'))return}","typ===16&&dist(h,twinPoint())<r+h.r||evClones(active).some(q=>dist(h,q)<q.r+h.r))){if(evHazardContact(h,speed))continue;if(fail('Ostacolo colpito'))return}");
  replace("let h=field.hunter,d=dist(h,active);","let h=field.hunter,d=dist(h,active),decoy=field.evDecoy&&field.evDecoy.until>roundElapsed?field.evDecoy:active,hd=dist(h,decoy)||1;");
@@ -50,6 +51,7 @@ function buildEvolution(html,engine){
  replace("if(training){\n $('levelLabel').textContent='BIGLIA';","if(field.evRank){$('challenge').textContent='S '+field.evRank+'/'+EV_TOTAL+' · D '+field.evDifficulty.toFixed(3)+' · '+(Number.isFinite(field.evDeadline)?Math.max(0,field.evDeadline-roundElapsed-charges).toFixed(1)+'s · ':'')+$('challenge').textContent;}\n if(training){\n $('levelLabel').textContent='BIGLIA';");
  replace("const context=active.type===19?' · Barriere disattivate nel campo vuoto.':[7,8,9,10,13,21].includes(active.type)?' · Gli effetti su altre biglie o ostacoli richiedono la carriera.':'';","const context=trainingVariant==='free'?' · Campo libero':trainingVariant==='ability'?' · Prova abilità':' · Combo';");
  replace("TYPES[trainingType].desc+context;","TYPES[active.type].desc+context+(ev?.points.length?' · Punti '+ev.point+'/'+ev.points.length:'')+(active.type===31||active.type===58?' · '+(ev.cd>0?'Ricarica '+ev.cd.toFixed(1)+'s':'Pronta'):'');");
+ replace("$('levelVal').textContent=String(trainingType+1)+'/'+TYPES.length;","$('levelVal').textContent=String(active.type+1)+'/'+TYPES.length;");
  replace("if(spent){ctx.fillStyle='#e2e8f4';","if(!spent){ctx.fillStyle='#ffffff';ctx.font='bold '+Math.max(7,Math.min(10,r*.78))+'px system-ui';ctx.textAlign='center';ctx.fillText(TYPES[b.type].symbol,b.x,b.y+3)}\n if(spent){ctx.fillStyle='#e2e8f4';");
  replace("for(const z of field.zones){let c=({ice:","for(const z of field.zones){if(z.ev&&roundElapsed<z.from){circle(z.x,z.y,z.r,'#ffb04020','#ffb040',1);continue}let c=({lava:'#ff4f30',seed:'#aaff22',echo:'#da99ff',sentinel:'#4499dd',ice:");
  replace("for(const w of field.walls){if(w.removed||w.kind==='gate'","for(const w of field.walls){if(w.removed||w.evDimensionOff||w.evOffUntil>roundElapsed||w.kind==='laser'&&field.evLaserUntil>roundElapsed||w.kind==='gate'");
