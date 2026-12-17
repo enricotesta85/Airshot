@@ -1,0 +1,340 @@
+{
+  "profile": "medium",
+  "seeds": [
+    1009,
+    1103,
+    1201
+  ],
+  "attemptsPerSector": 3,
+  "before": {
+    "runs": 3000,
+    "wins": 2823,
+    "first": 2080,
+    "levelMAE": 7.825164891033889,
+    "bandMAE": 2.1032749270699194,
+    "meanAdjacentDifference": 10.826378998045662,
+    "bandInversions": 0,
+    "adjacentInversions": 494,
+    "maximumAdjacentJump": 84.48333333333333,
+    "allSeedFailures": [
+      626,
+      710,
+      733,
+      736,
+      886,
+      906,
+      914,
+      937,
+      956,
+      983
+    ],
+    "bands": [
+      {
+        "start": 1,
+        "end": 50,
+        "target": 7.207207207207209,
+        "effort": 6.465266666666666,
+        "wins": 150
+      },
+      {
+        "start": 51,
+        "end": 100,
+        "target": 11.711711711711715,
+        "effort": 13.523399999999997,
+        "wins": 148
+      },
+      {
+        "start": 101,
+        "end": 150,
+        "target": 16.216216216216218,
+        "effort": 19.330399999999997,
+        "wins": 147
+      },
+      {
+        "start": 151,
+        "end": 200,
+        "target": 20.720720720720724,
+        "effort": 24.113599999999998,
+        "wins": 143
+      },
+      {
+        "start": 201,
+        "end": 250,
+        "target": 25.22522522522523,
+        "effort": 26.713666666666676,
+        "wins": 148
+      },
+      {
+        "start": 251,
+        "end": 300,
+        "target": 29.72972972972973,
+        "effort": 30.068999999999996,
+        "wins": 147
+      },
+      {
+        "start": 301,
+        "end": 350,
+        "target": 34.234234234234236,
+        "effort": 35.966733333333366,
+        "wins": 146
+      },
+      {
+        "start": 351,
+        "end": 400,
+        "target": 38.738738738738746,
+        "effort": 39.35886666666665,
+        "wins": 148
+      },
+      {
+        "start": 401,
+        "end": 450,
+        "target": 43.24324324324325,
+        "effort": 45.09069333333334,
+        "wins": 146
+      },
+      {
+        "start": 451,
+        "end": 500,
+        "target": 47.74774774774775,
+        "effort": 51.61881666666667,
+        "wins": 145
+      },
+      {
+        "start": 501,
+        "end": 550,
+        "target": 52.25225225225226,
+        "effort": 53.05698,
+        "wins": 140
+      },
+      {
+        "start": 551,
+        "end": 600,
+        "target": 56.75675675675676,
+        "effort": 57.70506666666663,
+        "wins": 142
+      },
+      {
+        "start": 601,
+        "end": 650,
+        "target": 61.26126126126126,
+        "effort": 62.14786666666666,
+        "wins": 138
+      },
+      {
+        "start": 651,
+        "end": 700,
+        "target": 65.76576576576575,
+        "effort": 68.6459825396825,
+        "wins": 144
+      },
+      {
+        "start": 701,
+        "end": 750,
+        "target": 70.27027027027027,
+        "effort": 70.82926666666661,
+        "wins": 127
+      },
+      {
+        "start": 751,
+        "end": 800,
+        "target": 74.77477477477478,
+        "effort": 79.5491138888889,
+        "wins": 142
+      },
+      {
+        "start": 801,
+        "end": 850,
+        "target": 79.2792792792793,
+        "effort": 82.40623999999998,
+        "wins": 142
+      },
+      {
+        "start": 851,
+        "end": 900,
+        "target": 83.78378378378379,
+        "effort": 86.94206333333332,
+        "wins": 131
+      },
+      {
+        "start": 901,
+        "end": 950,
+        "target": 88.28828828828827,
+        "effort": 89.56283484126988,
+        "wins": 127
+      },
+      {
+        "start": 951,
+        "end": 1000,
+        "target": 92.79279279279281,
+        "effort": 97.48575952380952,
+        "wins": 122
+      }
+    ]
+  },
+  "after": {
+    "runs": 3000,
+    "wins": 2906,
+    "first": 2237,
+    "levelMAE": 6.259095921385667,
+    "bandMAE": 0.8814238493135977,
+    "meanAdjacentDifference": 9.22071241082352,
+    "bandInversions": 0,
+    "adjacentInversions": 478,
+    "maximumAdjacentJump": 68.9,
+    "allSeedFailures": [
+      710
+    ],
+    "bands": [
+      {
+        "start": 1,
+        "end": 50,
+        "target": 7.207207207207209,
+        "effort": 6.465266666666666,
+        "wins": 150
+      },
+      {
+        "start": 51,
+        "end": 100,
+        "target": 11.711711711711715,
+        "effort": 12.231733333333327,
+        "wins": 149
+      },
+      {
+        "start": 101,
+        "end": 150,
+        "target": 16.216216216216218,
+        "effort": 16.623,
+        "wins": 147
+      },
+      {
+        "start": 151,
+        "end": 200,
+        "target": 20.720720720720724,
+        "effort": 22.29766666666667,
+        "wins": 145
+      },
+      {
+        "start": 201,
+        "end": 250,
+        "target": 25.22522522522523,
+        "effort": 26.07833333333334,
+        "wins": 148
+      },
+      {
+        "start": 251,
+        "end": 300,
+        "target": 29.72972972972973,
+        "effort": 29.89766666666667,
+        "wins": 149
+      },
+      {
+        "start": 301,
+        "end": 350,
+        "target": 34.234234234234236,
+        "effort": 33.97260000000001,
+        "wins": 150
+      },
+      {
+        "start": 351,
+        "end": 400,
+        "target": 38.738738738738746,
+        "effort": 39.06213333333333,
+        "wins": 148
+      },
+      {
+        "start": 401,
+        "end": 450,
+        "target": 43.24324324324325,
+        "effort": 43.37182666666667,
+        "wins": 149
+      },
+      {
+        "start": 451,
+        "end": 500,
+        "target": 47.74774774774775,
+        "effort": 49.01206666666665,
+        "wins": 150
+      },
+      {
+        "start": 501,
+        "end": 550,
+        "target": 52.25225225225226,
+        "effort": 50.903733333333335,
+        "wins": 145
+      },
+      {
+        "start": 551,
+        "end": 600,
+        "target": 56.75675675675676,
+        "effort": 56.96033333333334,
+        "wins": 146
+      },
+      {
+        "start": 601,
+        "end": 650,
+        "target": 61.26126126126126,
+        "effort": 60.45306666666665,
+        "wins": 146
+      },
+      {
+        "start": 651,
+        "end": 700,
+        "target": 65.76576576576575,
+        "effort": 66.34428444444443,
+        "wins": 146
+      },
+      {
+        "start": 701,
+        "end": 750,
+        "target": 70.27027027027027,
+        "effort": 69.56079999999997,
+        "wins": 130
+      },
+      {
+        "start": 751,
+        "end": 800,
+        "target": 74.77477477477478,
+        "effort": 77.18279999999997,
+        "wins": 148
+      },
+      {
+        "start": 801,
+        "end": 850,
+        "target": 79.2792792792793,
+        "effort": 81.54884000000001,
+        "wins": 147
+      },
+      {
+        "start": 851,
+        "end": 900,
+        "target": 83.78378378378379,
+        "effort": 83.29216,
+        "wins": 141
+      },
+      {
+        "start": 901,
+        "end": 950,
+        "target": 88.28828828828827,
+        "effort": 88.89072738095238,
+        "wins": 140
+      },
+      {
+        "start": 951,
+        "end": 1000,
+        "target": 92.79279279279281,
+        "effort": 94.75667380952379,
+        "wins": 132
+      }
+    ]
+  },
+  "acceptance": {
+    "winsNotWorse": true,
+    "levelMAENotWorse": true,
+    "bandMAENotWorse": true,
+    "adjacentVariationNotWorse": true,
+    "bandInversionsNotWorse": true,
+    "bandMonotonic": true,
+    "allSeedFailuresNotWorse": true
+  },
+  "accepted": true
+}

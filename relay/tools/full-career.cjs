@@ -14,10 +14,11 @@ const names=name==='all'?Object.keys(PROFILES):[name];
 if(names.some(p=>!PROFILES[p]))throw Error('Unknown profile');
 fs.mkdirSync(dir,{recursive:true});
 function write(file,obj){const tmp=file+'.tmp';fs.writeFileSync(tmp,JSON.stringify(obj,null,2));fs.renameSync(tmp,file)}
+const growth=process.env.RELAY_FIXED_PROFILE!=='1';
 const results={};
 for(const profile of names){
  const file=path.join(dir,profile+'-seed-'+seedOffset+'.json');
- const meta={profile,engine,simulator,attemptLimit:attempts,seedOffset};
+ const meta={profile,engine,simulator,attemptLimit:attempts,seedOffset,growth};
  let rows=[];
  if(fs.existsSync(file)){
   const prev=JSON.parse(fs.readFileSync(file,'utf8'));
@@ -26,7 +27,7 @@ for(const profile of names){
  }
  while(rows.length<limits.max&&(!rows.length||rows.at(-1).win)){
   const end=Math.min(limits.max,rows.length+chunk);
-  rows=simulate(html,{profile,fullCareer:true,attempts,seedOffset,completedPrefix:rows,end});
+  rows=simulate(html,{profile,fullCareer:true,growth,attempts,seedOffset,completedPrefix:rows,end});
   const summary=summarizeCareer(rows,limits);write(file,{meta,summary,rows});
   console.error(profile,summary.wins+'/'+limits.max,summary.complete?'complete':summary.blocked?'blocked':'checkpoint');
  }
