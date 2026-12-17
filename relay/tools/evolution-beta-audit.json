@@ -1,6 +1,7 @@
 {
   "version": "6.0.0-beta",
   "baseline": "f6f32c29b565069887432fd13e738d1ce1e8c554",
+  "engine": "8cd3fc8e3c59be3945d0b64f4cfa98626c7ba57e",
   "geometryAndTraining": {
     "types": 100,
     "sectors": 5705,
@@ -14,7 +15,7 @@
     "strictTarget": true,
     "trainingRuns": 300,
     "trainingSteps": 576000,
-    "trainingAutomaticResets": 76,
+    "trainingAutomaticResets": 79,
     "saveIsolation": true,
     "transferSmoke": [
       {
@@ -50,8 +51,8 @@
       {
         "id": 50,
         "name": "RIDUTTRICE",
-        "ballsBefore": 4,
-        "ballsAfter": 4,
+        "ballsBefore": 5,
+        "ballsAfter": 5,
         "zones": 0,
         "portals": 0,
         "global": "none",
@@ -60,8 +61,8 @@
       {
         "id": 51,
         "name": "GONFIANTE",
-        "ballsBefore": 4,
-        "ballsAfter": 4,
+        "ballsBefore": 5,
+        "ballsAfter": 5,
         "zones": 0,
         "portals": 0,
         "global": "none",
@@ -155,48 +156,6 @@
           }
         ],
         "time": 3.71
-      },
-      {
-        "level": 10,
-        "sector": 1,
-        "rank": 10,
-        "target": 4.559957924263674,
-        "difficulty": 1.1562061711079945,
-        "win": true,
-        "first": true,
-        "attempts": [
-          {
-            "sector": 1,
-            "entryType": 0,
-            "win": true,
-            "time": 4.47,
-            "why": "ok",
-            "collected": 4,
-            "total": 4
-          }
-        ],
-        "time": 4.47
-      },
-      {
-        "level": 30,
-        "sector": 1,
-        "rank": 30,
-        "target": 4.693197755960729,
-        "difficulty": 1.5033309957924264,
-        "win": true,
-        "first": true,
-        "attempts": [
-          {
-            "sector": 1,
-            "entryType": 0,
-            "win": true,
-            "time": 5.23,
-            "why": "ok",
-            "collected": 4,
-            "total": 4
-          }
-        ],
-        "time": 5.23
       },
       {
         "level": 65,
@@ -325,48 +284,6 @@
         "time": 11.88
       },
       {
-        "level": 200,
-        "sector": 4,
-        "rank": 605,
-        "target": 8.523842917251052,
-        "difficulty": 11.483169705469846,
-        "win": true,
-        "first": true,
-        "attempts": [
-          {
-            "sector": 4,
-            "entryType": 0,
-            "win": true,
-            "time": 15.4,
-            "why": "ok",
-            "collected": 12,
-            "total": 12
-          }
-        ],
-        "time": 15.4
-      },
-      {
-        "level": 300,
-        "sector": 1,
-        "rank": 1101,
-        "target": 11.82819074333801,
-        "difficulty": 20.09186535764376,
-        "win": true,
-        "first": true,
-        "attempts": [
-          {
-            "sector": 1,
-            "entryType": 0,
-            "win": true,
-            "time": 11.62,
-            "why": "ok",
-            "collected": 7,
-            "total": 7
-          }
-        ],
-        "time": 11.62
-      },
-      {
         "level": 500,
         "sector": 5,
         "rank": 2204,
@@ -386,66 +303,6 @@
           }
         ],
         "time": 11.42
-      },
-      {
-        "level": 700,
-        "sector": 7,
-        "rank": 3455,
-        "target": 27.510518934081347,
-        "difficulty": 60.948457223001405,
-        "win": true,
-        "first": true,
-        "attempts": [
-          {
-            "sector": 7,
-            "entryType": 0,
-            "win": true,
-            "time": 18.56,
-            "why": "ok",
-            "collected": 9,
-            "total": 9
-          }
-        ],
-        "time": 18.56
-      },
-      {
-        "level": 900,
-        "sector": 8,
-        "rank": 4905,
-        "target": 37.17040673211781,
-        "difficulty": 86.11500701262273,
-        "win": false,
-        "first": false,
-        "attempts": [
-          {
-            "sector": 8,
-            "entryType": 0,
-            "win": false,
-            "time": 7.25,
-            "why": "Inseguitore",
-            "collected": 4,
-            "total": 12
-          },
-          {
-            "sector": 8,
-            "entryType": 0,
-            "win": false,
-            "time": 8.05,
-            "why": "Inseguitore",
-            "collected": 5,
-            "total": 12
-          },
-          {
-            "sector": 8,
-            "entryType": 0,
-            "win": false,
-            "time": 6.01,
-            "why": "Ostacolo colpito",
-            "collected": 5,
-            "total": 12
-          }
-        ],
-        "time": 21.31
       },
       {
         "level": 1000,
