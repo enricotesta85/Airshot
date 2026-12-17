@@ -1,0 +1,715 @@
+{
+  "method": "Maximin OKLab with lightness weighting and reduced weight for simulated protanopia, deuteranopia, tritanopia; minimum linear luminance 0.125; global minimum-cost mapping to previous colors, preserving normal cyan; five subtle finishes.",
+  "old": {
+    "min": 0.005534492439768067,
+    "averageNearest": 0.050598255518099294,
+    "minContrast": 1.0168082536155802
+  },
+  "new": {
+    "min": 0.07211986633984264,
+    "averageNearest": 0.0808844489294904,
+    "minContrast": 3.253311328214286
+  },
+  "colors": [
+    {
+      "name": "NORMALE",
+      "old": "#62e9ff",
+      "color": "#62e9ff",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "INVERSA",
+      "old": "#ff557d",
+      "color": "#df408f",
+      "finish": 2,
+      "lightRim": true
+    },
+    {
+      "name": "RAPIDA",
+      "old": "#60f8a6",
+      "color": "#00efcf",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "PESANTE",
+      "old": "#ffd66b",
+      "color": "#ffbf60",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "RUOTATA",
+      "old": "#b48aff",
+      "color": "#af70cf",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "RIMBALZO",
+      "old": "#f0f5ff",
+      "color": "#dfdfff",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "SOGLIA",
+      "old": "#ff9c49",
+      "color": "#ff8050",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "MAGNETICA",
+      "old": "#f76fff",
+      "color": "#ff50ff",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "REPULSIVA",
+      "old": "#fa926b",
+      "color": "#cf8f70",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "FANTASMA",
+      "old": "#a1baff",
+      "color": "#809fdf",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "ESPLOSIVA",
+      "old": "#ff6646",
+      "color": "#ff5080",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "GHIACCIO",
+      "old": "#9ce9ff",
+      "color": "#60cfff",
+      "finish": 0,
+      "lightRim": false
+    },
+    {
+      "name": "CAMALEONTE",
+      "old": "#d6ff78",
+      "color": "#cfef50",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "VAMPIRO",
+      "old": "#9d4bdf",
+      "color": "#af40df",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "GIGANTE",
+      "old": "#e5b55f",
+      "color": "#cfaf9f",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "MICRO",
+      "old": "#c7f7a4",
+      "color": "#cfdf8f",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "GEMELLA",
+      "old": "#f3a1ff",
+      "color": "#ff80ff",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "FRAGILE",
+      "old": "#f9dbe0",
+      "color": "#efcfaf",
+      "finish": 0,
+      "lightRim": false
+    },
+    {
+      "name": "CARICA",
+      "old": "#ffed82",
+      "color": "#ffff00",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "COSTRUTTRICE",
+      "old": "#8ba5fa",
+      "color": "#9f8fff",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "TEMPORALE",
+      "old": "#e0a1ff",
+      "color": "#df80df",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "FENICE",
+      "old": "#ffab5d",
+      "color": "#ff9f40",
+      "finish": 0,
+      "lightRim": false
+    },
+    {
+      "name": "MANCINA",
+      "old": "#ffbd45",
+      "color": "#cfbf70",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "PULSANTE",
+      "old": "#32e3df",
+      "color": "#00bf9f",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "DERIVA",
+      "old": "#fb85c2",
+      "color": "#ff60bf",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "PENDOLO",
+      "old": "#e98aff",
+      "color": "#cf60ff",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "MONASSE",
+      "old": "#99ff91",
+      "color": "#80ff9f",
+      "finish": 0,
+      "lightRim": false
+    },
+    {
+      "name": "MOLLA",
+      "old": "#fd9267",
+      "color": "#df7070",
+      "finish": 3,
+      "lightRim": true
+    },
+    {
+      "name": "ORBITALE",
+      "old": "#788dff",
+      "color": "#408fff",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "TEMPESTA",
+      "old": "#ff4a99",
+      "color": "#ff00af",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "DIESEL",
+      "old": "#808000",
+      "color": "#508f40",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "JET",
+      "old": "#00bfff",
+      "color": "#009fcf",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "FRENO",
+      "old": "#b22222",
+      "color": "#cf0080",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "BINARIO",
+      "old": "#708090",
+      "color": "#80709f",
+      "finish": 3,
+      "lightRim": true
+    },
+    {
+      "name": "SERPENTINA",
+      "old": "#4f7942",
+      "color": "#708060",
+      "finish": 2,
+      "lightRim": true
+    },
+    {
+      "name": "SISMICA",
+      "old": "#a0522d",
+      "color": "#bf6060",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "BISTABILE",
+      "old": "#f5f5f5",
+      "color": "#ffafff",
+      "finish": 0,
+      "lightRim": false
+    },
+    {
+      "name": "LAVA",
+      "old": "#cf1020",
+      "color": "#ef0050",
+      "finish": 3,
+      "lightRim": true
+    },
+    {
+      "name": "COLLA",
+      "old": "#eaa221",
+      "color": "#af8020",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "OLIO",
+      "old": "#004c54",
+      "color": "#507040",
+      "finish": 3,
+      "lightRim": true
+    },
+    {
+      "name": "ACIDA",
+      "old": "#b0ff00",
+      "color": "#60ef70",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "SEMINATRICE",
+      "old": "#7cfc00",
+      "color": "#50df00",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "TORNADO",
+      "old": "#b8c6cc",
+      "color": "#60afbf",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "BONIFICATRICE",
+      "old": "#98fb98",
+      "color": "#00df8f",
+      "finish": 0,
+      "lightRim": false
+    },
+    {
+      "name": "CONTAGIOSA",
+      "old": "#7fff00",
+      "color": "#60ff00",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "MIMETICA",
+      "old": "#c2b280",
+      "color": "#9f8070",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "GEMMATRICE",
+      "old": "#ff7f50",
+      "color": "#df4010",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "SCAMBIATRICE",
+      "old": "#9966cc",
+      "color": "#9f50af",
+      "finish": 2,
+      "lightRim": true
+    },
+    {
+      "name": "IPNOTICA",
+      "old": "#bf00ff",
+      "color": "#df00ff",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "RIDUTTRICE",
+      "old": "#9acd32",
+      "color": "#00af70",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "GONFIANTE",
+      "old": "#ffc1cc",
+      "color": "#ff8faf",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "DEMOLITRICE",
+      "old": "#ff8c00",
+      "color": "#ef6000",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "SPAZZATRICE",
+      "old": "#0047ab",
+      "color": "#3060cf",
+      "finish": 3,
+      "lightRim": true
+    },
+    {
+      "name": "GLACIALE",
+      "old": "#d6f5ff",
+      "color": "#afcfdf",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "CALAMITÀ",
+      "old": "#301934",
+      "color": "#8f5070",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "DISGREGATRICE",
+      "old": "#c0c0c0",
+      "color": "#8f8faf",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "DISARMANTE",
+      "old": "#89cff0",
+      "color": "#00afff",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "ARCHITETTA",
+      "old": "#d4c16b",
+      "color": "#9f9f8f",
+      "finish": 0,
+      "lightRim": false
+    },
+    {
+      "name": "QUANTUM",
+      "old": "#8f00ff",
+      "color": "#8f00ff",
+      "finish": 2,
+      "lightRim": true
+    },
+    {
+      "name": "SPECCHIO",
+      "old": "#bcc6cc",
+      "color": "#cf8faf",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "TUNNEL",
+      "old": "#654321",
+      "color": "#8f6050",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "PORTATRICE",
+      "old": "#ff00ff",
+      "color": "#df00cf",
+      "finish": 2,
+      "lightRim": true
+    },
+    {
+      "name": "DISTORSIONE",
+      "old": "#8a2be2",
+      "color": "#9f60ff",
+      "finish": 3,
+      "lightRim": true
+    },
+    {
+      "name": "SINGOLARITÀ",
+      "old": "#171020",
+      "color": "#806000",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "ANCORATA",
+      "old": "#000080",
+      "color": "#0050ff",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "CRONOFAGA",
+      "old": "#9b111e",
+      "color": "#cf0000",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "CRONOBONUS",
+      "old": "#ffe135",
+      "color": "#dfcf00",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "METRONOMO",
+      "old": "#fffff0",
+      "color": "#efffef",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "RETROCESSA",
+      "old": "#191970",
+      "color": "#7050bf",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "STASI",
+      "old": "#b0e0e6",
+      "color": "#afafdf",
+      "finish": 0,
+      "lightRim": false
+    },
+    {
+      "name": "ECO TEMPORALE",
+      "old": "#c8a2c8",
+      "color": "#bf709f",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "RITARDATA",
+      "old": "#b57edc",
+      "color": "#cf50bf",
+      "finish": 3,
+      "lightRim": true
+    },
+    {
+      "name": "COMANDANTE",
+      "old": "#daa520",
+      "color": "#809f60",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "RIBELLE",
+      "old": "#880808",
+      "color": "#af4040",
+      "finish": 2,
+      "lightRim": true
+    },
+    {
+      "name": "CHIAVE",
+      "old": "#ffd700",
+      "color": "#9fcf60",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "GIUDICE",
+      "old": "#e5e4e2",
+      "color": "#ffafaf",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "CUSTODE",
+      "old": "#228b22",
+      "color": "#008020",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "MINIMALISTA",
+      "old": "#d3d3d3",
+      "color": "#cf9fff",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "RITUALISTA",
+      "old": "#800080",
+      "color": "#af00bf",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "MUTANTE",
+      "old": "#39ff14",
+      "color": "#30bf50",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "EVOLUTIVA",
+      "old": "#5d8aa8",
+      "color": "#40808f",
+      "finish": 4,
+      "lightRim": true
+    },
+    {
+      "name": "INSTABILE",
+      "old": "#eed202",
+      "color": "#afaf00",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "ADATTIVA",
+      "old": "#30d5c8",
+      "color": "#009f8f",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "PRISMATICA",
+      "old": "#ff66cc",
+      "color": "#ff10df",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "BOZZOLO",
+      "old": "#fffdd0",
+      "color": "#efef9f",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "COMPRESSA",
+      "old": "#003153",
+      "color": "#00709f",
+      "finish": 0,
+      "lightRim": true
+    },
+    {
+      "name": "SCUDATA",
+      "old": "#0f52ba",
+      "color": "#2080cf",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "RADAR",
+      "old": "#32cd32",
+      "color": "#009f00",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "LANTERNA",
+      "old": "#ffd580",
+      "color": "#8fbf8f",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "OLOGRAFICA",
+      "old": "#b2f5ff",
+      "color": "#8fdfaf",
+      "finish": 3,
+      "lightRim": false
+    },
+    {
+      "name": "CORTOCIRCUITO",
+      "old": "#7df9ff",
+      "color": "#00cfcf",
+      "finish": 4,
+      "lightRim": false
+    },
+    {
+      "name": "PURIFICATRICE",
+      "old": "#eaf6ff",
+      "color": "#cfbfff",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "SENTINELLA",
+      "old": "#4682b4",
+      "color": "#8080df",
+      "finish": 2,
+      "lightRim": true
+    },
+    {
+      "name": "TRIADE",
+      "old": "#f0ffff",
+      "color": "#9fffdf",
+      "finish": 1,
+      "lightRim": false
+    },
+    {
+      "name": "ENTROPIA",
+      "old": "#590d22",
+      "color": "#af4080",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "SUPERNOVA",
+      "old": "#ffae42",
+      "color": "#df8f00",
+      "finish": 2,
+      "lightRim": false
+    },
+    {
+      "name": "ECLISSI",
+      "old": "#21152c",
+      "color": "#60608f",
+      "finish": 2,
+      "lightRim": true
+    },
+    {
+      "name": "DIMENSIONALE",
+      "old": "#6455ff",
+      "color": "#6060ff",
+      "finish": 1,
+      "lightRim": true
+    },
+    {
+      "name": "DOMINIO",
+      "old": "#b8860b",
+      "color": "#af6000",
+      "finish": 3,
+      "lightRim": true
+    },
+    {
+      "name": "OMEGA",
+      "old": "#101018",
+      "color": "#007070",
+      "finish": 1,
+      "lightRim": true
+    }
+  ]
+}
