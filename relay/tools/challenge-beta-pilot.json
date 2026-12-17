@@ -1,0 +1,361 @@
+{
+  "version": "5.0.0-beta",
+  "baseline": "80924613ace2fcbeeb349503d0d8e515f2b22339",
+  "types": [
+    {
+      "name": "MANCINA",
+      "color": "#ffbd45",
+      "description": "Inverte solo il movimento orizzontale: destra e sinistra si scambiano.",
+      "level": 65,
+      "category": 3,
+      "weight": 7,
+      "rating": 8
+    },
+    {
+      "name": "PULSANTE",
+      "color": "#32e3df",
+      "description": "Alterna accelerazioni e rallentamenti ogni 3 secondi.",
+      "level": 75,
+      "category": 2,
+      "weight": 4,
+      "rating": 5
+    },
+    {
+      "name": "DERIVA",
+      "color": "#fb85c2",
+      "description": "Una spinta laterale cambia direzione gradualmente. Compensala con l'inclinazione.",
+      "level": 85,
+      "category": 3,
+      "weight": 7,
+      "rating": 8
+    },
+    {
+      "name": "PENDOLO",
+      "color": "#e98aff",
+      "description": "La direzione di risposta oscilla di 60 gradi. Segui la freccia colorata.",
+      "level": 105,
+      "category": 4,
+      "weight": 9,
+      "rating": 10
+    },
+    {
+      "name": "MONASSE",
+      "color": "#99ff91",
+      "description": "Ogni 2 secondi cambia l'asse più reattivo; l'altro risponde solo parzialmente.",
+      "level": 181,
+      "category": 4,
+      "weight": 8,
+      "rating": 10
+    },
+    {
+      "name": "MOLLA",
+      "color": "#fd9267",
+      "description": "Una forza elastica la richiama verso il centro del campo.",
+      "level": 301,
+      "category": 3,
+      "weight": 8,
+      "rating": 8
+    },
+    {
+      "name": "ORBITALE",
+      "color": "#788dff",
+      "description": "Il riferimento dei comandi ruota continuamente, una rivoluzione ogni 8 secondi.",
+      "level": 501,
+      "category": 4,
+      "weight": 11,
+      "rating": 11
+    },
+    {
+      "name": "TEMPESTA",
+      "color": "#ff4a99",
+      "description": "Combina velocità pulsante, deriva e rotazione dei comandi.",
+      "level": 701,
+      "category": 4,
+      "weight": 14,
+      "rating": 12
+    }
+  ],
+  "audit": {
+    "cases": 19564,
+    "invalidCount": 0,
+    "invalid": [],
+    "dups": 0,
+    "introExact": true,
+    "totalFields": 5705,
+    "bosses": 100,
+    "counts": {
+      "1": 45,
+      "2": 15,
+      "3": 30,
+      "4": 110,
+      "5": 200,
+      "6": 250,
+      "7": 200,
+      "8": 150
+    },
+    "bandMix": [
+      {
+        "start": 1,
+        "mix": [
+          11.9,
+          20,
+          37.6,
+          30.5,
+          0
+        ]
+      },
+      {
+        "start": 101,
+        "mix": [
+          0.1,
+          0.4,
+          15.9,
+          40.8,
+          42.8
+        ]
+      },
+      {
+        "start": 201,
+        "mix": [
+          0,
+          0,
+          0,
+          39.4,
+          60.6
+        ]
+      },
+      {
+        "start": 301,
+        "mix": [
+          0,
+          0,
+          0,
+          37.9,
+          62
+        ]
+      },
+      {
+        "start": 401,
+        "mix": [
+          0,
+          0,
+          0,
+          36.5,
+          63.5
+        ]
+      },
+      {
+        "start": 501,
+        "mix": [
+          0.1,
+          0.1,
+          0.1,
+          35.4,
+          64.4
+        ]
+      },
+      {
+        "start": 601,
+        "mix": [
+          0,
+          0,
+          0,
+          34.5,
+          65.5
+        ]
+      },
+      {
+        "start": 701,
+        "mix": [
+          0,
+          0,
+          0,
+          34,
+          65.9
+        ]
+      },
+      {
+        "start": 801,
+        "mix": [
+          0,
+          0,
+          0,
+          33.4,
+          66.6
+        ]
+      },
+      {
+        "start": 901,
+        "mix": [
+          0,
+          0,
+          0,
+          31.5,
+          68.5
+        ]
+      }
+    ],
+    "finalBoss": true,
+    "menu": true,
+    "unlock201": true,
+    "checkpoint": true,
+    "testIsolation": true
+  },
+  "pilot": {
+    "profile": "medium",
+    "attemptsPerSector": 3,
+    "seed": 47,
+    "rows": [
+      {
+        "l": 10,
+        "before": 4.47,
+        "after": 4.47,
+        "oldFields": 1,
+        "fields": 1,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 20,
+        "before": 4.57,
+        "after": 4.57,
+        "oldFields": 1,
+        "fields": 1,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 30,
+        "before": 5.23,
+        "after": 5.23,
+        "oldFields": 1,
+        "fields": 1,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 40,
+        "before": 11.58,
+        "after": 15.03,
+        "oldFields": 2,
+        "fields": 2,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 50,
+        "before": 14.85,
+        "after": 16.76,
+        "oldFields": 2,
+        "fields": 2,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 65,
+        "before": 20.89,
+        "after": 28.57,
+        "oldFields": 1,
+        "fields": 3,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 75,
+        "before": 10.11,
+        "after": 24.03,
+        "oldFields": 1,
+        "fields": 3,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 85,
+        "before": 13.46,
+        "after": 39.01,
+        "oldFields": 1,
+        "fields": 3,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 100,
+        "before": 23.42,
+        "after": 34.42,
+        "oldFields": 2,
+        "fields": 4,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 105,
+        "before": 13.1,
+        "after": 30.34,
+        "oldFields": 1,
+        "fields": 4,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 181,
+        "before": 18.92,
+        "after": 44.77,
+        "oldFields": 1,
+        "fields": 4,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 301,
+        "before": 31.98,
+        "after": 66.22,
+        "oldFields": 3,
+        "fields": 5,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 501,
+        "before": 50.51,
+        "after": 56.02,
+        "oldFields": 4,
+        "fields": 6,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 701,
+        "before": 63.23,
+        "after": 76.28,
+        "oldFields": 5,
+        "fields": 7,
+        "win": true,
+        "reason": "ok"
+      },
+      {
+        "l": 850,
+        "before": 74.47,
+        "after": 47.32,
+        "oldFields": 5,
+        "fields": 7,
+        "win": false,
+        "reason": "Ostacolo colpito"
+      },
+      {
+        "l": 1000,
+        "before": 90.97,
+        "after": 75.27,
+        "oldFields": 7,
+        "fields": 8,
+        "win": false,
+        "reason": "Ostacolo colpito"
+      }
+    ]
+  },
+  "limitations": [
+    "Full 1000-level simulation not yet performed",
+    "Geometric audit does not establish playability",
+    "Preview saves isolated from 4.2",
+    "Pilot is single-seed"
+  ]
+}
