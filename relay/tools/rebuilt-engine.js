@@ -4,7 +4,7 @@ const RB_UNLOCK=Object.fromEntries(RB_CURRICULUM),RB_OFFSETS=[0];
 for(let i=1;i<=SHORT_MAX;i++)RB_OFFSETS[i]=RB_OFFSETS[i-1]+shortSectors(i);
 const RB_TOTAL=RB_OFFSETS.at(-1),RB_PLAN=/*RB_TUNING*/{};
 const RB_ENV={fixed:6,moving:25,rotating:49,blink:80,solid:38,break:64,rotwall:220,gate:104,laser:142,oneway:165,portal:253,movingexit:290,ice:36,mud:120,boost:31,belt:134,wind:151,orbit:176,fragile:190,hunter:96};
-const RB_RULES=[['none',1],['sequence',12],['clock',72],['hunter',96],['chase',56],['labyrinth',220],['dark',270],['collapse',200],['precision',100],['twin',370],['energy',150],['gravity',185],['reactive',220],['escape',290],['puzzle',310]];
+const RB_RULES=[['none',1],['sequence',12],['clock',72],['hunter',96],['chase',56],['labyrinth',220],['dark',270],['collapse',200],['precision',99],['twin',370],['energy',150],['gravity',185],['reactive',220],['escape',290],['puzzle',310]];
 const RB_SECRET_LEVELS=[20,30,40,50,60,70,80,90,100].map(l=>l*10);
 function rbRank(l,s){const i=clamp(Math.round(l/10),1,100);return RB_OFFSETS[i-1]+s}
 function rbLevel(r){let l=1;while(RB_OFFSETS[l]<r&&l<100)l++;return l*10}
@@ -94,7 +94,7 @@ function rbConstruct(l,s,count,type,variant,attempt){
   // Early bosses test learned obstacles, not future mechanics.
   if(bi===0){const h=dynFindHazard(f,a,b,'fixed',13,true);if(h)h.boss=true;}
   else if(bi===1){const h=dynFindHazard(f,a,b,'moving',12,true);if(h)h.boss=true}
-  else if(bi===2||bi===9){rbAddElement(f,'rotwall',a,b,rnd,p);}
+  else if(bi===2||bi===9){rbAddElement(f,rank>=RB_ENV.rotwall?'rotwall':'solid',a,b,rnd,p);}
   else if(bi===3||bi===4||bi===5||bi===6||bi===8){let kind=bi===4?'mirror':bi===5?'blink':bi===6?'fixed':'moving';let h=dynFindHazard(f,a,b,kind,bi===6?15:12,true);if(h){h.boss=true;if(bi===6)h.dynTitan=true;}if(bi===3){let q=dynFindHazard(f,b,a,'moving',10,true);if(q)q.boss=true;}}
   if(bi===7){const q=f.balls.find(q=>q.state==='idle'&&q!==f.balls[n]);if(q)dynSetMotion(f,q,'fuga',12+18*p)}
   if(bi===8)f.dynChronos=true;
