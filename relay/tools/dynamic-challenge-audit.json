@@ -1,0 +1,31 @@
+{
+  "version": "7.1.0-beta",
+  "geometry": {
+    "catalog": 50,
+    "unique": 50,
+    "n": 5705,
+    "last": 100,
+    "boss": 100,
+    "secret": 100,
+    "cases": 21707,
+    "invalid": 0,
+    "invalidExamples": [],
+    "fallback": 0,
+    "fallbackExamples": [],
+    "early": [],
+    "contexts": 0,
+    "contextExamples": [],
+    "carryBad": 0,
+    "carryExamples": [],
+    "unseen": [],
+    "introMismatch": []
+  },
+  "training": {
+    "runs": 150,
+    "steps": 216000,
+    "failures": [],
+    "context": []
+  },
+  "pilotPlanCount": 45,
+  "saveKey": "relay.save.v7.dynamic"
+}
