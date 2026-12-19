@@ -62,8 +62,10 @@ function variants(c){
  add({balls:(b.balls||0)+1});add({balls:(b.balls||0)+1,path:(b.path||0)+35});
  if(c.rank>=6)add({hazards:(b.hazards||0)+1});
  if(c.rank>=25){add({motion:(b.motion||0)+3});add({hazards:(b.hazards||0)+1,motion:(b.motion||0)+2});}
+ if(c.boss&&c.rank>=25){add({motion:(b.motion||0)+5});add({path:(b.path||0)+35,hazards:(b.hazards||0)+1});add({chase:(b.chase||0)+2});add({chase:(b.chase||0)-2,path:(b.path||0)+35});}
  if(c.rank>=12){
-  const n=Math.min(5,Math.max(1,Math.round(delta/2.5)));
+  if(c.boss&&c.hunter)add({extra:1,span:65,depth:-40,chase:(b.chase||0)-3});
+  const n=Math.min(c.boss&&c.hunter?2:5,Math.max(1,Math.round(delta/2.5)));
   for(const extra of [...new Set([1,Math.max(1,n-1),n,Math.min(6,n+1),Math.min(6,n+2)])]){
    add({extra,span:105});add({extra,span:145,side:1});
   }
@@ -109,7 +111,7 @@ function select(rows){
   for(let l=1;l<=100;l++){
    const g=chosen.filter(x=>x.level===l);if(!g.length)continue;
    const avg=mean(g.map(x=>x.effort)),old=groups[l-1][0].oldLevel,t=mean(g.map(x=>x.target));
-   const desired=Math.max(old*1.04,previous+.10,t);
+   const desired=l===100?END:Math.max(old*1.04,previous+.10,t);
    // Aim at the final target, not indefinite overshoot.
    offset[l]=Math.max(-3,Math.min(5,(offset[l]||0)+.65*(desired-avg)));
    previous=avg;
