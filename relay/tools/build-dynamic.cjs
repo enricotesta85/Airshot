@@ -13,11 +13,13 @@ function buildDynamic(html,engine){
  r("let sector=1,sectorCount=1,entry=",engine+"\nlet sector=1,sectorCount=1,entry=");
  r("function trainingField(type){return evTrainingField(type,trainingVariant,trainingCombo)}","function trainingField(type){return dynTraining(type,trainingVariant,trainingCombo)}");
  r("field=mode==='training'?trainingField(trainingType):sectorMode()?fieldForSector(level,sector,sectorCount,entry.type):mode==='zen'&&level>200?fieldForSector(level,1,sectorsFor(level),0):generate(difficulty,seed,mode==='puzzle');","field=mode==='training'?trainingField(trainingType):sectorMode()?fieldForSector(level,sector,sectorCount,entry.type):mode==='secret'?dynField(level,1,sectorsFor(level),0,1000+dynBonusId):mode==='lab'?generate(1,seed,false):dynField(clamp(difficulty,1,1000),1,sectorsFor(clamp(difficulty,1,1000)),0,1+seed%10000);");
+ r("powerIndex=(difficulty-1)%POWERS.length;","powerIndex=(difficulty-1)%POWERS.length;if(field.dyn&&[0,4].includes(powerIndex))powerIndex=1;");
  r("evReset(active);clearPointer();updateHUD();","evReset(active);dynReset();clearPointer();updateHUD();");
  r("function completeField(){if(!advanceSector())finish(true,'Portale raggiunto')}","function completeField(){dynCommit();if(!advanceSector())finish(true,dynRun?.bonus?'Portale bonus raggiunto':'Portale raggiunto')}");
  r("evBeforeTransfer(old,b);old.state='spent';","dynBeforeTransfer(old,b);evBeforeTransfer(old,b);old.state='spent';");
  r("const previousEV=ev;evTick(dt);if(ev!==previousEV||state!=='running')return;","const previousEV=ev;evTick(dt);if(ev!==previousEV||state!=='running')return;dynTick(dt);");
  r("if(['lava','seed','echo'].includes(k)&&z.owner!==typ&&phasePower<=0)","if((['lava','seed','echo'].includes(k)&&z.owner!==typ||k==='fragile'&&z.dynTriggered&&roundElapsed>=z.dynTriggered&&z.dynOwner!==active)&&phasePower<=0)");
+ r("if(field.rule==='dark'||active.type===96)","if(field.rule==='dark'||field.dynDark||active.type===96)");
  r("if(slow>0)cap*=.48;","if(slow>0)cap*=.48;if(field.dyn&&dynRun?.burstUntil>elapsed)cap*=1.08;");
  r("if(!evAllowTransfer(b,speed)){","if(!dynAllow(b)||!evAllowTransfer(b,speed)){");
  r("dist(active,currentExit())<currentExit().r){completeField();","dynExitHit()){completeField();");
@@ -36,6 +38,7 @@ function buildDynamic(html,engine){
  r("TYPES.map(t=>'<div><i class=\"chip\"","DYN_TYPES.map(t=>'<div><i class=\"chip\"");
  r("TYPES.map((t,i)=>'<option value=\"'+i+'\">'+t.name+'</option>')","DYN_TYPES.map(t=>'<option value=\"'+t.id+'\">'+t.name+'</option>')");
  r("b.type>=0&&b.type<TYPES.length","DYN_SET.has(b.type)");
+ r("type:score%7","type:[0,1,2,3,4,5,6][score%7]");
  r("MARBLE_INTRO.map((v,t)=>Math.floor((v-1)/10)===wi?TYPES[t].name:null).filter(Boolean)","DYN_CURRICULUM.map(([t,v])=>Math.floor((v-1)/10)===wi?TYPES[t].name:null).filter(Boolean)");
  r("$('trainingBtn').onclick=trainingMenu;","$('dynMasteryBtn').onclick=dynCollection;$('trainingBtn').onclick=trainingMenu;");
  r('<button id="skinBtn">COLLEZIONE</button>','<button id="skinBtn">MAESTRIA E SKIN</button><button id="dynSecretBtn">SETTORI SEGRETI</button>');
