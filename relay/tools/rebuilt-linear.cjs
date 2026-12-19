@@ -7,9 +7,11 @@ function prepare(html){
  const replace=(a,b)=>{if(!html.includes(a))throw Error('Missing '+a.slice(0,100));html=html.replace(a,b)};
  replace('function rbTune(r){return RB_PLAN[r]||{}}','let rbDiagnosticTune=null;function rbTune(r){return (rbDiagnosticTune?.rank===r?rbDiagnosticTune.tune:RB_PLAN[r])??{}}');
  replace('rank*104729+attempt*15485863+variant*50000017','rank*104729+attempt*15485863+variant*50000017+(tune.layout||0)*99991');
+ replace('const shape=(Math.floor(rank/9)+Math.floor(attempt/4))%5;','const shape=((tune.shape??Math.floor(rank/9))+Math.floor(attempt/4))%5;');
  replace('if(!f.balls.every(q=>q.state===\'spent\'||dynCompatible(f,q.type)))return null;',`
  // Independent corrections that preserve the defining mechanic.
  if(tune.radius)for(const h of f.hazards)if(!h.dynBlast&&!h.dynDemolish&&!h.boss)h.r=Math.max(7,h.r+tune.radius);
+ if(tune.gateOff&&f.switcher&&!special&&!boss){for(const w of f.walls)if(w.kind==='gate')w.kind='solid';f.switcher=null;}
  if(tune.gate&&f.switcher){const anchor=f.balls[Math.min(n,Math.max(1,Math.floor(n*.6)))],q=evSpot(f,clamp(anchor.x+tune.gate,25,335),anchor.y,12,f.switcher);if(q)f.switcher={...q,r:12}}
  if(tune.corridor&&f.dynNarrow){for(const w of f.walls.filter(w=>w.dynNarrow)){const left=w.x<f.dynNarrow.x;const cut=Math.min(w.w-22,tune.corridor);if(left)w.x+=cut;w.w-=cut}}
  if(tune.targetMotion)for(const b of f.balls)if(b.dynMotion)b.dynAmp=Math.max(6,b.dynAmp+tune.targetMotion);
@@ -33,7 +35,7 @@ function options(c){
  if(c.rank>=72)opts.push({time:3},{time:-2});
  if(c.rank>=96&&c.hunter)opts.push({chase:-4},{chase:3});
  if(c.rank>=100)opts.push({scenery:-2});
- if(c.rank>=6)opts.push({radius:-3});if(c.rank>=56)opts.push({targetMotion:-12});if(c.gate)opts.push({gate:45},{gate:-45});if(p>.25)opts.push({path:-25,hazards:-2,motion:-3,time:2},{path:20,balls:1,hazards:1},{layout:1},{layout:2},{hazards:-3,scenery:-2,motion:-4,time:3});if(c.narrow&&p>.35)opts.push({corridor:35},{corridor:35,hazards:-3,scenery:-2,radius:-3,motion:-4},{corridor:35,path:-30,hazards:-3,time:3});if(c.hunter&&p>.35)opts.push({chase:-9},{chase:-9,hazards:-3,scenery:-2,motion:-4,time:3,gate:45},{chase:-9,hazards:-4,scenery:-2,path:-35,gate:-45});if(p<.25)opts.push({path:50,balls:1},{path:65,balls:2});
+ if(c.rank>=6)opts.push({radius:-3});if(c.rank>=56)opts.push({targetMotion:-12});if(c.gate)opts.push({gate:45},{gate:-45},...(!c.lesson&&!c.boss?[{gateOff:true},{gateOff:true,chase:-5},{gateOff:true,path:-45}]:[]));if(p>.25)opts.push({path:-25,hazards:-2,motion:-3,time:2},{path:20,balls:1,hazards:1},{layout:1},{layout:2},{shape:0},{shape:1},{hazards:-3,scenery:-2,motion:-4,time:3});if(c.narrow&&p>.35)opts.push({corridor:35},{corridor:35,hazards:-3,scenery:-2,radius:-3,motion:-4},{corridor:35,path:-30,hazards:-3,time:3});if(c.hunter&&p>.35)opts.push({chase:-9},{chase:-9,hazards:-3,scenery:-2,motion:-4,time:3,gate:45},{chase:-9,hazards:-4,scenery:-2,path:-35,gate:-45});if(p<.25)opts.push({path:50,balls:1},{path:65,balls:2});
  return opts.filter(t=>!(c.rank<6&&t.hazards)&&!(c.lesson&&t.balls===-1&&c.balls<=2));
 }
 function evalCases(html,req,seeds=DEV,attempts=8){
