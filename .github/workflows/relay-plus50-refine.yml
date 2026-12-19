@@ -1,0 +1,166 @@
+name: RELAY 8.2.1 — Linear Plus 50 refined
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/relay-plus50-refine.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - name: Test higher difficulty variants
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*16+1)); b=$((i*16+16)); if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/rebuilt-plus50-refine.cjs sweep base/rebuilt-candidate.html base/linear-validation.json "$a" "$b" "sweep-$i.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plus50-sweep-${{ matrix.shard }}
+          path: sweep-${{ matrix.shard }}.json
+          if-no-files-found: error
+  candidate:
+    needs: sweep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plus50-sweep-*
+          path: reports
+          merge-multiple: true
+      - run: node relay/tools/rebuilt-plus50-refine.cjs merge base/rebuilt-candidate.html base/linear-validation.json rebuilt-plus50.html tuning-plan.json geometry.json reports/sweep-*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plus50-candidate
+          path: |
+            rebuilt-plus50.html
+            tuning-plan.json
+            geometry.json
+          if-no-files-found: error
+  holdout:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-candidate
+      - name: Verify new difficulty on three independent seeds
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*16+1)); b=$((i*16+16)); if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/rebuilt-plus50-refine.cjs validate base/rebuilt-candidate.html base/linear-validation.json rebuilt-plus50.html "$a" "$b" "hold-$i.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plus50-hold-${{ matrix.shard }}
+          path: hold-${{ matrix.shard }}.json
+          if-no-files-found: error
+  career:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [47, 311, 419]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-candidate
+      - name: Full sequential medium career, unlimited retries
+        env:
+          SEED: ${{ matrix.seed }}
+        run: node -e "const fs=require('fs'),s=require('./relay/tools/rebuilt-medium.cjs');const seed=Number(process.env.SEED),r=s.simulate(fs.readFileSync('rebuilt-plus50.html','utf8'),{profile:'medium',seedOffset:seed,wallBudgetMs:600000,limit:70});const summary=s.progression(r);fs.writeFileSync('career-'+seed+'.json',JSON.stringify({seed,report:r,summary}));console.log(JSON.stringify({...summary,sectorsDetail:undefined},null,2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plus50-career-${{ matrix.seed }}
+          path: career-${{ matrix.seed }}.json
+          if-no-files-found: error
+  validation:
+    needs: [holdout, career]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-candidate
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plus50-hold-*
+          path: reports
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plus50-career-*
+          path: careers
+          merge-multiple: true
+      - run: |
+          node relay/tools/rebuilt-plus50-refine.cjs report base/rebuilt-candidate.html base/linear-validation.json plus50-validation.json reports/hold-*.json
+          node -e "const fs=require('fs'),r=require('./plus50-validation.json');const careers=fs.readdirSync('careers').map(p=>JSON.parse(fs.readFileSync('careers/'+p)));r.careers=careers.map(x=>({seed:x.seed,...x.summary,sectorsDetail:undefined}));r.fullCareers=careers.every(x=>x.report.complete);r.certified=r.harderLevels===100&&r.levelInversionsAfter===0&&r.sectorInversionsAfter===0&&Math.abs(r.level100.change-50)<=5&&r.fullCareers&&r.winsAfter===r.runs;fs.writeFileSync('plus50-validation.json',JSON.stringify(r,null,2));console.log(JSON.stringify({certified:r.certified,fullCareers:r.fullCareers,level100:r.level100,harderLevels:r.harderLevels,careers:r.careers},null,2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plus50-validation
+          path: |
+            plus50-validation.json
+            tuning-plan.json
+            geometry.json
+            rebuilt-plus50.html
+            careers/
+          if-no-files-found: error
+      - run: node -e "if(!require('./plus50-validation.json').certified){console.error('Candidate not certified; original unchanged');process.exit(2)}"
