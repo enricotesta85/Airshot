@@ -40,11 +40,11 @@ function rbConstruct(l,s,count,type,variant,attempt){
  const combos=DYN_COMBOS.filter(([a,b])=>RB_UNLOCK[a]<=rank&&RB_UNLOCK[b]<=rank);
  const combo=!lesson&&!envIntro&&!ruleIntro&&rank>=160&&rank%17===0&&combos.length?combos[Math.floor(rank/17)%combos.length]:null;
  const feature=intro?intro[0]:combo?combo[0]:rank<12||rank%5===0?0:eligible.length?eligible[(rank*7+Math.floor(rank/11))%eligible.length]:0;
- let n=clamp(1+Math.floor(7*Math.pow(p,.84))+Math.floor(Math.min(1,rank/35))+(tune.balls||0),1,8);
+ let n=clamp(1+Math.floor(7*Math.pow(p,.84))+Math.floor(Math.min(1,rank/35))+(tune.balls||0)-Math.floor(attempt/18),1,8);
  if(lesson||DYN_CONTEXT.has(feature)||combo)n=Math.max(n,feature===16?3:2);
  if([7,8,47,48].includes(feature)||[7,8,47,48].includes(type)||combo)n=Math.max(n,3);
- const amp=clamp(9+115*Math.pow(p,.75)+Math.min(26,rank*.55)+(tune.path||0),8,140);
- const shape=Math.floor(rank/9)%5;
+ const amp=clamp(9+115*Math.pow(p,.75)+Math.min(26,rank*.55)+(tune.path||0)-Math.floor(attempt/16)*14,8,140);
+ const shape=(Math.floor(rank/9)+Math.floor(attempt/4))%5;
  f.balls.push({x:180,y:525,type:DYN_SET.has(type)&&RB_UNLOCK[type]<=rank?type:0,r:marbleRadius(DYN_SET.has(type)&&RB_UNLOCK[type]<=rank?type:0),state:'active'});
  const safe=available.filter(t=>!DYN_CONTEXT.has(t)&&t!==14&&t!==feature&&t!==20&&t!==17&&t!==12&&t!==28);
  const harder=safe.filter(t=>TYPES[t].rank>=Math.floor(p*2.7)),pool=harder.length?harder:safe;
@@ -77,7 +77,7 @@ function rbConstruct(l,s,count,type,variant,attempt){
   if(q)dynSetMotion(f,q,kinds[rank%kinds.length],8+25*p);
  }
  if(['reactive','labyrinth'].includes(choice)&&!rbAddElement(f,'rotwall',a,b,rnd,p))return null;
- if(choice==='precision'&&!f.dynNarrow&&!dynNarrow(f,f.balls[1],f.balls[2]||f.exit,false))return null;
+ if(choice==='precision'&&!f.dynNarrow&&!dynNarrow(f,f.balls[1],f.balls[2]||f.exit,false)&&!dynNarrow(f,f.balls[0],f.balls[1],false)){if(ruleIntro)return null;f.topic='Precisione tra le biglie';}
  if(choice==='escape'&&!rbAddElement(f,'movingexit',a,b,rnd,p))return null;
  if(choice==='puzzle')f.topic='Scelta del percorso';
  const env=Object.keys(RB_ENV).filter(k=>RB_ENV[k]<=rank&&k!=='hunter'&&k!=='portal'&&k!=='movingexit');
@@ -120,6 +120,6 @@ function rbConstruct(l,s,count,type,variant,attempt){
  return f;
 }
 function rbField(l,s,count,type=0,variant=0){
- for(let attempt=0;attempt<48;attempt++){const f=rbConstruct(l,s,count,type,variant,attempt);if(f)return f}
+ for(let attempt=0;attempt<90;attempt++){const f=rbConstruct(l,s,count,type,variant,attempt);if(f)return f}
  throw Error('Rebuilt geometry/context: '+l+'/'+s+' entry '+type);
 }
