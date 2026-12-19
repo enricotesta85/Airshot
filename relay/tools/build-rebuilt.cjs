@@ -16,6 +16,7 @@ function build(html,engine){
  r("CHALLENGE 100 · '+(testMode?","REBUILT 100 · '+(testMode?");
  r("Carriera compatta: livello 1 = originale 10, livello 2 = originale 20, fino al 100 = originale 1000. Difficoltà e campi identici alla 7.1.","Carriera ricostruita: ogni settore aggiunge gradualmente difficoltà e nuove abilità.");
  html=html.replaceAll('DYN_DYN_TYPES','DYN_TYPES').replace("'Predator','Sentinel'","'Custode','Sentinel'").replace("(d.bosses[b]||0)+'/10'","(d.bosses[b]||0)+' vittorie'").replace("[1,2,3,5,10,15,20,30,50,90]","[1,2,3,4,5,6,7,8,9,10]");
+ r("field.hazards.every(h=>h.evDestroyed||dist(p,h)>b.r+h.r+5)","field.hazards.every(h=>{if(h.evDestroyed)return true;const dynamic=['moving','rotating','mirror'].includes(h.kind),amp=h.kind==='mirror'?32:dynamic?(h.dynAmp||22):0,rr=h.dynTitan?23:h.r;return dist(p,h)>b.r+rr+7&&(!dynamic||Math.hypot(p.x-(h.ox??h.x),p.y-(h.oy??h.y))>b.r+rr+amp+7)})");
  return html;
 }
 module.exports={build};
