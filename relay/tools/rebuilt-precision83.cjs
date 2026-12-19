@@ -151,7 +151,11 @@ function summarize(rows){
  const delta=rows.slice(1).map((x,i)=>({d:x.effort-rows[i].effort,b:x.level!==rows[i].level}));
  return {levels,sectorInversions:delta.filter(x=>x.d<=0).length,boundaryInversions:delta.filter(x=>x.b&&x.d<=0).length,levelInversions:levels.slice(1).filter((x,i)=>x.effort<=levels[i].effort).length,harderLevels:levels.filter(x=>x.effort>x.old).length,meanDrop:mean(delta.map(x=>Math.max(0,-x.d))),mae:mean(rows.map(x=>Math.abs(x.effort-x.target))),end:levels.at(-1),allSolved:rows.every(x=>x.wins===x.n)};
 }
-function audit(html){return L.audit(html)}
+function audit(html){
+ const a=L.audit(html),js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+ const routes=new Function(S.SHIM+js+'\nreturn (()=>{let checked=0,invalid=[];for(let l=1;l<=100;l++)for(let s=1;s<=shortSectors(l);s++){const rank=rbRank(l*10,s);for(const t of s===1?[0]:RB_CURRICULUM.filter(([t,u])=>u<rank).map(x=>x[0])){try{const f=rbField(l*10,s,shortSectors(l),t),q=f.checkpoints.filter(x=>x.rbExtra),n=f.balls.filter(x=>x.state==="idle").length;checked+=q.length;if(q.some((x,i)=>x.rbOrder!==i||x.after<0||x.after>n||i&&x.after<q[i-1].after||!Number.isFinite(x.x)||!Number.isFinite(x.y)||f.balls.some(b=>dist(b,x)<b.r+x.r)||f.walls.some(w=>wallCollision(x,w))||f.hazards.some(h=>dist(h,x)<h.r+x.r)))invalid.push({rank,t,message:"checkpoint geometry/order"});}catch(e){invalid.push({rank,t,message:String(e)})}}}return {checked,invalid}})()')();
+ return {...a,checkpointCases:routes.checked,bad:a.bad.concat(routes.invalid)};
+}
 function finalMetrics(cs,b,a){
  const bRows=cs.map((c,i)=>({...c,effort:b[i].effort,old:b[i].effort,wins:b[i].wins,n:b[i].samples.length})),aRows=cs.map((c,i)=>({...c,effort:a[i].effort,old:b[i].effort,wins:a[i].wins,n:a[i].samples.length}));
  const before=summarize(bRows),after=summarize(aRows),level100Change=100*(after.end.effort/before.end.effort-1);
@@ -169,7 +173,7 @@ if(require.main===module){
   for(const rank of bad){if(original[rank])sel.plan[rank]=original[rank];else delete sel.plan[rank]}
   if(bad.size){c=L.patch(html,sel.plan);a=audit(c)}
   if(a.bad.length||a.unlockMismatch.length||a.bosses!==10||a.lessons!==49)throw Error('Geometry or curriculum audit failed');
-  sel.reverted=[...bad];sel.metrics=summarize(sel.chosen);for(let i=0;i<rows.length;i++)rows[i].chosen=sel.chosen[i];fs.writeFileSync(out,c);write(planFile,sel);write(auditFile,a);write(poolFile,rows);
+  sel.reverted=[...bad];for(const rank of bad){const row=rows[rank-1],x=row.candidates.find(c=>JSON.stringify(c.case.rbTune)===JSON.stringify(original[rank]||{}));if(!x||!x.valid)throw Error('Missing valid rollback measurement '+rank);sel.chosen[rank-1]={rank,level:row.level,sector:row.sector,target:row.target,effort:x.effort,old:row.old,tune:x.case.rbTune,wins:x.wins,n:x.samples.length,spread:x.spread};}sel.metrics=summarize(sel.chosen);for(let i=0;i<rows.length;i++)rows[i].chosen=sel.chosen[i];fs.writeFileSync(out,c);write(planFile,sel);write(auditFile,a);write(poolFile,rows);
   console.log(JSON.stringify({reverted:sel.reverted.length,...sel.metrics,levels:undefined},null,2));
  }else if(cmd==='validate'){
   const [candidate,start,end,out]=args,q=cs.slice(+start-1,+end),c=fs.readFileSync(candidate,'utf8');
