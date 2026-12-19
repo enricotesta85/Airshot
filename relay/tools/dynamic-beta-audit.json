@@ -1,0 +1,590 @@
+{
+  "version": "7.0.0-beta",
+  "geometry": {
+    "catalog": 50,
+    "unique": 50,
+    "n": 5705,
+    "last": 100,
+    "boss": 100,
+    "secret": 100,
+    "cases": 21158,
+    "invalid": 0,
+    "invalidExamples": [],
+    "fallback": 0,
+    "fallbackExamples": [],
+    "early": [],
+    "contexts": 0,
+    "contextExamples": [],
+    "carryBad": 0,
+    "carryExamples": [],
+    "unseen": [],
+    "introMismatch": [],
+    "modes": [
+      "none",
+      "sequence",
+      "clock",
+      "chase",
+      "reactive",
+      "hunter",
+      "labyrinth",
+      "precision",
+      "gravity",
+      "dark",
+      "energy",
+      "collapse",
+      "escape",
+      "puzzle",
+      "twin"
+    ],
+    "moves": [
+      "pendolare",
+      "pattuglia",
+      "fuga",
+      "orbita",
+      "intermittente",
+      "timida",
+      "attratta"
+    ],
+    "elements": [
+      "fixed",
+      "rotating",
+      "boost",
+      "moving",
+      "solid",
+      "ice",
+      "break",
+      "mirror",
+      "blink",
+      "mud",
+      "gate",
+      "belt",
+      "wind",
+      "laser",
+      "orbit",
+      "oneway",
+      "fragile"
+    ],
+    "combos": {
+      "Ghiaccio + Freno": 115,
+      "Glaciale + Jet": 102,
+      "Costruttrice + Demolitrice": 101,
+      "Lava + Bonificatrice": 92,
+      "Portatrice + Jet": 62
+    },
+    "domino": 398
+  },
+  "training": {
+    "runs": 150,
+    "steps": 216000,
+    "failures": [],
+    "context": [],
+    "selector": true
+  },
+  "pilot": {
+    "profile": "medium",
+    "seed": 47,
+    "attempts": 3,
+    "rows": [
+      {
+        "level": 1,
+        "sector": 1,
+        "rank": 1,
+        "target": 4.5,
+        "difficulty": 1,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 3.77,
+            "why": "ok",
+            "collected": 2,
+            "total": 2
+          }
+        ],
+        "time": 3.77
+      },
+      {
+        "level": 10,
+        "sector": 1,
+        "rank": 10,
+        "target": 4.559957924263674,
+        "difficulty": 1.1562061711079945,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 3.59,
+            "why": "ok",
+            "collected": 2,
+            "total": 2
+          }
+        ],
+        "time": 3.59
+      },
+      {
+        "level": 25,
+        "sector": 1,
+        "rank": 25,
+        "target": 4.659887798036466,
+        "difficulty": 1.4165497896213184,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 4.56,
+            "why": "ok",
+            "collected": 3,
+            "total": 3
+          }
+        ],
+        "time": 4.56
+      },
+      {
+        "level": 34,
+        "sector": 1,
+        "rank": 35,
+        "target": 4.726507713884993,
+        "difficulty": 1.5901122019635343,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 3.69,
+            "why": "ok",
+            "collected": 2,
+            "total": 2
+          }
+        ],
+        "time": 3.69
+      },
+      {
+        "level": 65,
+        "sector": 1,
+        "rank": 88,
+        "target": 5.079593267882188,
+        "difficulty": 2.509992987377279,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 5.17,
+            "why": "ok",
+            "collected": 3,
+            "total": 3
+          }
+        ],
+        "time": 5.17
+      },
+      {
+        "level": 65,
+        "sector": 2,
+        "rank": 89,
+        "target": 5.086255259467041,
+        "difficulty": 2.5273492286115005,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 2,
+            "entryType": 0,
+            "win": true,
+            "time": 4.73,
+            "why": "ok",
+            "collected": 3,
+            "total": 3
+          }
+        ],
+        "time": 4.73
+      },
+      {
+        "level": 65,
+        "sector": 3,
+        "rank": 90,
+        "target": 5.092917251051894,
+        "difficulty": 2.5447054698457223,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 3,
+            "entryType": 0,
+            "win": true,
+            "time": 3.77,
+            "why": "ok",
+            "collected": 2,
+            "total": 2
+          }
+        ],
+        "time": 3.77
+      },
+      {
+        "level": 66,
+        "sector": 1,
+        "rank": 91,
+        "target": 5.099579242636747,
+        "difficulty": 2.562061711079944,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 5.78,
+            "why": "ok",
+            "collected": 2,
+            "total": 2
+          }
+        ],
+        "time": 5.78
+      },
+      {
+        "level": 100,
+        "sector": 1,
+        "rank": 202,
+        "target": 5.8390603085554,
+        "difficulty": 4.488604488078542,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 5.18,
+            "why": "ok",
+            "collected": 3,
+            "total": 3
+          }
+        ],
+        "time": 5.18
+      },
+      {
+        "level": 100,
+        "sector": 4,
+        "rank": 205,
+        "target": 5.859046283309958,
+        "difficulty": 4.540673211781206,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 4,
+            "entryType": 0,
+            "win": true,
+            "time": 5.15,
+            "why": "ok",
+            "collected": 3,
+            "total": 3
+          }
+        ],
+        "time": 5.15
+      },
+      {
+        "level": 101,
+        "sector": 1,
+        "rank": 206,
+        "target": 5.865708274894811,
+        "difficulty": 4.558029453015428,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 6.45,
+            "why": "ok",
+            "collected": 4,
+            "total": 4
+          }
+        ],
+        "time": 6.45
+      },
+      {
+        "level": 150,
+        "sector": 1,
+        "rank": 402,
+        "target": 7.171458625525947,
+        "difficulty": 7.959852734922861,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 6.28,
+            "why": "ok",
+            "collected": 4,
+            "total": 4
+          }
+        ],
+        "time": 6.28
+      },
+      {
+        "level": 200,
+        "sector": 4,
+        "rank": 605,
+        "target": 8.523842917251052,
+        "difficulty": 11.483169705469846,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 4,
+            "entryType": 0,
+            "win": true,
+            "time": 6.33,
+            "why": "ok",
+            "collected": 4,
+            "total": 4
+          }
+        ],
+        "time": 6.33
+      },
+      {
+        "level": 250,
+        "sector": 1,
+        "rank": 851,
+        "target": 10.162692847124825,
+        "difficulty": 15.752805049088359,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 7.84,
+            "why": "ok",
+            "collected": 4,
+            "total": 4
+          }
+        ],
+        "time": 7.84
+      },
+      {
+        "level": 300,
+        "sector": 1,
+        "rank": 1101,
+        "target": 11.82819074333801,
+        "difficulty": 20.09186535764376,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 9.44,
+            "why": "ok",
+            "collected": 5,
+            "total": 5
+          }
+        ],
+        "time": 9.44
+      },
+      {
+        "level": 500,
+        "sector": 5,
+        "rank": 2204,
+        "target": 19.176367461430573,
+        "difficulty": 39.235799438990185,
+        "win": true,
+        "first": false,
+        "attempts": [
+          {
+            "sector": 5,
+            "entryType": 0,
+            "win": false,
+            "time": 9.18,
+            "why": "Biglia già utilizzata",
+            "collected": 6,
+            "total": 6
+          },
+          {
+            "sector": 5,
+            "entryType": 0,
+            "win": true,
+            "time": 11.02,
+            "why": "ok",
+            "collected": 6,
+            "total": 6
+          }
+        ],
+        "time": 20.2
+      },
+      {
+        "level": 700,
+        "sector": 1,
+        "rank": 3449,
+        "target": 27.470546984572227,
+        "difficulty": 60.84431977559607,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 9.5,
+            "why": "ok",
+            "collected": 7,
+            "total": 7
+          }
+        ],
+        "time": 9.5
+      },
+      {
+        "level": 700,
+        "sector": 7,
+        "rank": 3455,
+        "target": 27.510518934081347,
+        "difficulty": 60.948457223001405,
+        "win": true,
+        "first": false,
+        "attempts": [
+          {
+            "sector": 7,
+            "entryType": 0,
+            "win": false,
+            "time": 2.51,
+            "why": "Biglia già utilizzata",
+            "collected": 2,
+            "total": 7
+          },
+          {
+            "sector": 7,
+            "entryType": 0,
+            "win": true,
+            "time": 9.4,
+            "why": "ok",
+            "collected": 7,
+            "total": 7
+          }
+        ],
+        "time": 11.91
+      },
+      {
+        "level": 800,
+        "sector": 1,
+        "rank": 4149,
+        "target": 32.13394109396914,
+        "difficulty": 72.9936886395512,
+        "win": true,
+        "first": true,
+        "attempts": [
+          {
+            "sector": 1,
+            "entryType": 0,
+            "win": true,
+            "time": 12.16,
+            "why": "ok",
+            "collected": 8,
+            "total": 8
+          }
+        ],
+        "time": 12.16
+      },
+      {
+        "level": 900,
+        "sector": 8,
+        "rank": 4905,
+        "target": 37.17040673211781,
+        "difficulty": 86.11500701262273,
+        "win": false,
+        "first": false,
+        "attempts": [
+          {
+            "sector": 8,
+            "entryType": 0,
+            "win": false,
+            "time": 12.82,
+            "why": "Inseguitore",
+            "collected": 7,
+            "total": 9
+          },
+          {
+            "sector": 8,
+            "entryType": 0,
+            "win": false,
+            "time": 0.88,
+            "why": "Ostacolo colpito",
+            "collected": 0,
+            "total": 9
+          },
+          {
+            "sector": 8,
+            "entryType": 0,
+            "win": false,
+            "time": 0.77,
+            "why": "Ostacolo colpito",
+            "collected": 0,
+            "total": 9
+          }
+        ],
+        "time": 14.47
+      },
+      {
+        "level": 1000,
+        "sector": 8,
+        "rank": 5705,
+        "target": 42.5,
+        "difficulty": 100,
+        "win": false,
+        "first": false,
+        "attempts": [
+          {
+            "sector": 8,
+            "entryType": 0,
+            "win": false,
+            "time": 14.81,
+            "why": "Inseguitore",
+            "collected": 3,
+            "total": 9
+          },
+          {
+            "sector": 8,
+            "entryType": 0,
+            "win": false,
+            "time": 14.81,
+            "why": "Inseguitore",
+            "collected": 3,
+            "total": 9
+          },
+          {
+            "sector": 8,
+            "entryType": 0,
+            "win": false,
+            "time": 14.41,
+            "why": "Inseguitore",
+            "collected": 8,
+            "total": 9
+          }
+        ],
+        "time": 44.02
+      }
+    ]
+  },
+  "limitations": [
+    "Measured sector-by-sector monotonicity is not certified",
+    "Headless tests are not physical smartphone tests",
+    "Pilot uses independent sector starts with normal entry"
+  ]
+}
