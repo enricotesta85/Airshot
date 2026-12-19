@@ -40,7 +40,7 @@ function rbConstruct(l,s,count,type,variant,attempt){
  const combos=DYN_COMBOS.filter(([a,b])=>RB_UNLOCK[a]<=rank&&RB_UNLOCK[b]<=rank);
  const combo=!lesson&&!envIntro&&!ruleIntro&&rank>=160&&rank%17===0&&combos.length?combos[Math.floor(rank/17)%combos.length]:null;
  const feature=intro?intro[0]:combo?combo[0]:rank<12||rank%5===0?0:eligible.length?eligible[(rank*7+Math.floor(rank/11))%eligible.length]:0;
- let n=clamp(1+Math.floor(7*Math.pow(p,.84))+Math.floor(Math.min(1,rank/35))+(tune.balls||0)-Math.floor(attempt/18),1,8);
+ let n=clamp(1+[12,55,115,180,260,360,475].filter(u=>rank>=u).length+(tune.balls||0)-Math.floor(attempt/18),1,8);
  if(lesson||DYN_CONTEXT.has(feature)||combo)n=Math.max(n,feature===16?3:2);
  if([7,8,47,48].includes(feature)||[7,8,47,48].includes(type)||combo)n=Math.max(n,3);
  const amp=clamp(9+115*Math.pow(p,.75)+Math.min(26,rank*.55)+(tune.path||0)-Math.floor(attempt/16)*14,8,140);
@@ -85,7 +85,8 @@ function rbConstruct(l,s,count,type,variant,attempt){
  for(let k=0;k<extras;k++)if(env.length)rbAddElement(f,env[(rank*11+k*7)%env.length],a,b,rnd,p);
  // Fixed obstacle density is independent from moving speed and time budget.
  const desired=rank<6?0:clamp(Math.floor(1+5.8*p+Math.min(.7,rank/100))+(tune.hazards||0),0,8);
- if(!special)for(let j=0;j<90&&f.hazards.length<desired;j++){
+ const budget=special?Math.min(desired,Math.floor(3*p)):desired;
+ for(let j=0;j<90&&f.hazards.length<budget;j++){
   const kind=rank>=49&&j%4===0?'rotating':rank>=25&&j%3===0?'moving':'fixed';
   dynHazard(f,36+rnd()*288,85+rnd()*390,kind,9+Math.floor(4*p),10+10*p);
  }
