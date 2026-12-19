@@ -1,18 +1,18 @@
 /* RELAY Dynamic Evolution — contextual curriculum and deterministic fields.
    Internal identifiers are preserved for engine compatibility; public catalog has 50 types. */
 const DYN_CURRICULUM=[
-[0,1],[2,4],[3,7],[5,9],[32,10],[6,14],[15,18],[18,21],[11,24],[7,25],
+[0,1],[2,4],[3,7],[5,9],[32,10],[1,12],[6,14],[15,18],[4,20],[18,21],[11,24],[7,25],
 [8,30],[10,34],[23,38],[17,42],[31,46],[9,50],[24,56],[14,62],[38,68],[21,75],
-[1,81],[4,87],[37,92],[51,96],[53,100],[19,110],[20,120],[13,130],[33,140],[86,150],
+[37,92],[51,96],[53,100],[19,110],[20,120],[13,130],[33,140],[86,150],
 [43,162],[67,175],[49,188],[66,200],[57,225],[85,250],[58,275],[88,300],
-[47,335],[48,370],[42,400],[41,430],[61,465],[87,500],[89,550],[12,600],[70,650],[16,700],[28,750],[97,800]
+[47,335],[48,370],[42,400],[41,430],[61,465],[87,500],[89,550],[12,320],[70,650],[16,600],[28,480],[97,800]
 ];
 const DYN_IDS=DYN_CURRICULUM.map(v=>v[0]),DYN_SET=new Set(DYN_IDS),DYN_UNLOCK=Object.fromEntries(DYN_CURRICULUM),DYN_PUBLIC=[...Array.from({length:22},(_,i)=>i),23,24,28,31,32,33,85,67,37,38,41,42,43,53,51,57,47,48,49,58,61,89,86,66,88,87,70,97];
 const DYN_TYPES=DYN_PUBLIC.map(i=>({...TYPES[i],id:i}));
 const DYN_CONTEXT=new Set([7,8,9,10,13,16,19,21,37,38,41,42,43,47,48,49,51,53,57,61,66,85,86,87,88,89,70,97]);
 const DYN_BOSSES=['Predator','Sentinel','Architect','Hydra','Mirror','Phantom','Titan','Thief','Chronos','Omega'];
 const DYN_MOVES=['pattuglia','pendolare','orbita','fuga','timida','attratta','intermittente'];
-const DYN_RULES=[['none',1],['sequence',18],['clock',30],['hunter',70],['chase',42],['labyrinth',85],['dark',140],['collapse',180],['precision',100],['twin',700],['energy',150],['gravity',120],['reactive',65],['escape',210],['puzzle',250]];
+const DYN_RULES=[['none',1],['sequence',18],['clock',30],['hunter',55],['chase',32],['labyrinth',85],['dark',140],['collapse',180],['precision',100],['twin',600],['energy',150],['gravity',120],['reactive',65],['escape',210],['puzzle',250]];
 const DYN_ELEMENTS={fixed:8,moving:20,rotating:45,blink:55,solid:25,break:34,rotwall:85,gate:90,laser:115,oneway:130,portal:145,movingexit:210,ice:24,mud:68,boost:21,belt:95,wind:105,orbit:120,fragile:190,hunter:70};
 const DYN_PLAN=/*DYN_TUNING*/{};
 const DYN_COMBOS=[[37,43,'Lava + Bonificatrice'],[19,51,'Costruttrice + Demolitrice'],[61,31,'Portatrice + Jet'],[11,32,'Ghiaccio + Freno'],[53,31,'Glaciale + Jet']];
@@ -27,12 +27,12 @@ function dynPublicIndex(t){return DYN_PUBLIC.indexOf(t)+1}
 function dynBase(l,s,count,type,seed,feature,p,variant,combo=null){
  const rnd=rng(seed),boss=l%10===0&&s===count&&!variant,rank=dynRank(l,s),adjust=dynAdjustment(rank);
  const q=dynHardness(rank),ramp=Math.min(1,Math.max(0,(rank-5)/180));
- const n=clamp(2+Math.floor(4*ramp+5*q)+Math.round(adjust*.55),combo?3:2,10);
+ const n=clamp(2+Math.floor(5*ramp+4*q)+Math.round(adjust*.55),combo?3:2,10);
  const f={level:l,wi:Math.min(19,Math.floor(p*20)),stage:Math.min(9,Math.floor(p*10)),world:'Dynamic',topic:'Staffetta',lesson:null,boss,bossName:boss?DYN_BOSSES[(Math.floor(l/10)-1)%10]:'',rule:'none',balls:[],hazards:[],walls:[],portals:[],zones:[],checkpoints:[],exit:{x:180,y:35,r:20},exit2:null,switcher:null,hunter:null,target:12,energy:Infinity,timeLimit:Infinity,route:0,seed,evGlobal:'none',evDeadline:Infinity,evLaserUntil:0,evRank:rank,evDifficulty:dynTarget(l,s),dyn:true,p,dynMode:'none',dynCrystals:[],dynReactive:false,dynSecret:false,dynBossTier:boss?1+Math.floor((l-1)/100):0};
  // Each map is built around a top-to-bottom route, then context is placed between successive relay targets.
  const lesson=s===1&&DYN_CURRICULUM.some(([t,u])=>t!==0&&u===l);
  if(lesson)f.lesson={type:feature,age:0};
- const amp=clamp(18+62*q+77*ramp+adjust*6,12,140);
+ const amp=clamp(18+62*q+88*ramp+adjust*6,12,140);
  const startType=DYN_SET.has(type)?type:0;
  f.balls.push({x:180,y:525,type:startType,r:marbleRadius(startType),state:'active'});
  const safePool=DYN_CURRICULUM.filter(([t,u])=>u<=l&&!DYN_CONTEXT.has(t)&&t!==14&&t!==feature).map(v=>v[0]);
@@ -43,8 +43,8 @@ function dynBase(l,s,count,type,seed,feature,p,variant,combo=null){
   const y=485-(i-.5)*410/n;
   let x=180+(shape===0?Math.sin(i*1.1)*amp:shape===1?(i%2?1:-1)*amp:shape===2?Math.sin(i*2.15)*amp:shape===3?Math.cos(i*.8)*amp:((i%3)-1)*amp);
   x=clamp(x+(rnd()-.5)*(10+18*p),40,320);
-  const pick=safePool.filter(t=>TYPES[t].rank>=Math.min(4,Math.floor(q*4+ramp*.65)));const pool=pick.length?pick:safePool;
-  let t=i===fi?feature:combo&&i===fi+1?combo[1]:i===n?0:pool.length&&rnd()<.12+.55*ramp+.29*q?pool[Math.floor(rnd()*pool.length)]:0;
+  const pick=safePool.filter(t=>TYPES[t].rank>=Math.min(4,Math.floor(q*3.5+ramp*1.65)));const pool=pick.length?pick:safePool;
+  let t=i===fi?feature:combo&&i===fi+1?combo[1]:i===n?0:pool.length&&rnd()<.12+.67*ramp+.20*q?pool[Math.floor(rnd()*pool.length)]:0;
   if(lesson&&i!==fi)t=0;
   f.balls.push({x,y,type:t,r:marbleRadius(t),state:'idle',order:i,id:i});
  }
@@ -129,15 +129,15 @@ function dynSetMotion(f,b,kind,amp){
 function dynRule(f,l,s,feature,p,variant){
  const rank=f.evRank,rnd=rng(f.seed^0x148b2b),lesson=f.lesson;
  const options=DYN_RULES.filter(([r,u])=>u<=l&&r!=='twin'&&!(r==='hunter'&&feature===17)&&!(r==='clock'&&l<30));
- const choice=feature===16&&l>=700?'twin':lesson||rank<15?'none':options[(rank*7+Math.floor(rank/13)+variant)%options.length][0];
+ const choice=feature===16&&l>=600?'twin':lesson||rank<15?'none':options[(rank*7+Math.floor(rank/13)+variant)%options.length][0];
  f.dynMode=choice;
  if(f.rule==='none'){
   if(['sequence','clock','dark','collapse','energy','gravity'].includes(choice))f.rule=choice;
   if(choice==='puzzle')f.rule='none';
-  if(choice==='twin'&&l>=700&&feature===16)f.rule='twin';
+  if(choice==='twin'&&l>=600&&feature===16)f.rule='twin';
  }
  const targets=f.balls.filter(b=>b.state==='idle'),a=targets[0],b=targets[1];
- if(choice==='chase'||l>=42&&!lesson&&(rank%3===0||feature===7||feature===8)){
+ if(choice==='chase'||l>=32&&!lesson&&(rank%3===0||feature===7||feature===8)){
   const kinds=DYN_MOVES.slice(0,l<80?2:l<150?4:7);let t=targets.find(q=>q.type!==feature)||a;if(t&&t!==targets.at(-1))dynSetMotion(f,t,kinds[(rank+variant)%kinds.length],13+40*dynHardness(rank));if(l>=150&&p>.07){const q=targets.find(q=>q!==t&&q!==targets.at(-1)&&q.type!==feature);if(q)dynSetMotion(f,q,kinds[(rank+3)%kinds.length],12+30*dynHardness(rank))}
  }
  if(choice==='labyrinth'||choice==='reactive'){const w=dynAddWall(f,70,280,54,8,'solid',true)||dynAddWall(f,290,280,54,8,'solid',true);if(w){f.dynReactive=true;w.dynReactive=true}}
@@ -205,14 +205,14 @@ function dynField(l,s,count,type=0,variant=0){
   if(DYN_CONTEXT.has(type))dynContext(f,type,f.balls[0],f.balls[1]);dynRule(f,l,s,f.dynFeature,p,variant);
  }
  // Continuous difficulty budget: relative deadline slack, dynamic speed, chase speed, obstacle density.
- const rnd=rng(f.seed^0x9f4b),adjust=dynAdjustment(rank),q=dynHardness(rank),ramp=Math.min(1,Math.max(0,(rank-5)/180));const desired=f.lesson?f.hazards.length:l<8?0:clamp(Math.floor(4*ramp+5*q+adjust*.65),0,11);
+ const rnd=rng(f.seed^0x9f4b),adjust=dynAdjustment(rank),q=dynHardness(rank),ramp=Math.min(1,Math.max(0,(rank-5)/180));const desired=f.lesson?f.hazards.length:l<8?0:clamp(Math.floor(4.5*ramp+4.5*q+adjust*.65),0,11);
  for(let j=0;j<180&&f.hazards.length<desired;j++){const kind=l>=45&&j%3===0?'rotating':l>=20&&j%2===0?'moving':'fixed';dynHazard(f,38+rnd()*284,90+rnd()*365,kind,11+Math.floor(4*q),20);}
  f.motionScale=(.72+.65*ramp+1.5*q)*Math.exp(adjust*.065);f.chaseScale=(.55+.48*ramp+1.18*q)*Math.exp(adjust*.065);f.dynBaseMotion=f.motionScale;
  const route=dynRoute(f),n=f.balls.filter(b=>b.state==='idle').length,base=3.0+route/(145+10*p)+n*.65;
  f.target=Math.max(5,Math.round(base*(1.85-.40*p)));
- f.dynSlack=(2.9-.83*ramp-.78*q)*Math.exp(-adjust*.075);f.evTargetEffort=4.5+85*p;
- if(rank>=15)f.evDeadline=Math.max(10,base*f.dynSlack);if(f.rule==='clock'||f.dynClock)f.timeLimit=Number.isFinite(f.evDeadline)?f.evDeadline:35;
- f.energy=route*(2.4-.55*ramp-.4*q)+120;f.impactMin=135;f.impactMax=135;
+ f.dynSlack=(2.65-1.10*ramp-.35*q)*Math.exp(-adjust*.095);f.evTargetEffort=4.5+85*p;
+ if(rank>=15)f.evDeadline=Math.max(f.lesson?14:9,base*f.dynSlack*(f.lesson?1.12:1));if(f.rule==='clock'||f.dynClock)f.timeLimit=Number.isFinite(f.evDeadline)?f.evDeadline:35;
+ f.energy=route*(2.25-.60*ramp-.32*q)+100;f.impactMin=135;f.impactMax=135;
  return f;
 }
 let dynRun=null,dynBonusId=0;
