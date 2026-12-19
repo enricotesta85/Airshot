@@ -1,0 +1,224 @@
+{
+  "seed": 419,
+  "profile": "medium",
+  "attempts": 3,
+  "entry": "previous sector nominal final type",
+  "results": {
+    "raw": {
+      "total": 181,
+      "wins": 124,
+      "first": 93,
+      "effort": 31.92,
+      "bands": [
+        {
+          "start": 1,
+          "end": 25,
+          "n": 25,
+          "win": 25,
+          "first": 25,
+          "effort": 3.83
+        },
+        {
+          "start": 26,
+          "end": 207,
+          "n": 15,
+          "win": 14,
+          "first": 12,
+          "effort": 13.88
+        },
+        {
+          "start": 208,
+          "end": 607,
+          "n": 15,
+          "win": 13,
+          "first": 7,
+          "effort": 27.85
+        },
+        {
+          "start": 608,
+          "end": 1557,
+          "n": 24,
+          "win": 21,
+          "first": 18,
+          "effort": 21.46
+        },
+        {
+          "start": 1558,
+          "end": 2207,
+          "n": 19,
+          "win": 15,
+          "first": 10,
+          "effort": 30.34
+        },
+        {
+          "start": 2208,
+          "end": 3456,
+          "n": 29,
+          "win": 20,
+          "first": 10,
+          "effort": 36.48
+        },
+        {
+          "start": 3457,
+          "end": 4905,
+          "n": 33,
+          "win": 10,
+          "first": 8,
+          "effort": 53.34
+        },
+        {
+          "start": 4906,
+          "end": 5705,
+          "n": 21,
+          "win": 6,
+          "first": 3,
+          "effort": 54.62
+        }
+      ]
+    },
+    "pilot": {
+      "total": 181,
+      "wins": 122,
+      "first": 97,
+      "effort": 30.98,
+      "bands": [
+        {
+          "start": 1,
+          "end": 25,
+          "n": 25,
+          "win": 25,
+          "first": 25,
+          "effort": 3.83
+        },
+        {
+          "start": 26,
+          "end": 207,
+          "n": 15,
+          "win": 15,
+          "first": 14,
+          "effort": 8.71
+        },
+        {
+          "start": 208,
+          "end": 607,
+          "n": 15,
+          "win": 14,
+          "first": 10,
+          "effort": 20.95
+        },
+        {
+          "start": 608,
+          "end": 1557,
+          "n": 24,
+          "win": 22,
+          "first": 17,
+          "effort": 21.39
+        },
+        {
+          "start": 1558,
+          "end": 2207,
+          "n": 19,
+          "win": 14,
+          "first": 11,
+          "effort": 28.58
+        },
+        {
+          "start": 2208,
+          "end": 3456,
+          "n": 29,
+          "win": 17,
+          "first": 8,
+          "effort": 39.34
+        },
+        {
+          "start": 3457,
+          "end": 4905,
+          "n": 33,
+          "win": 11,
+          "first": 9,
+          "effort": 50.61
+        },
+        {
+          "start": 4906,
+          "end": 5705,
+          "n": 21,
+          "win": 4,
+          "first": 3,
+          "effort": 57.11
+        }
+      ]
+    },
+    "old": {
+      "total": 181,
+      "wins": 164,
+      "first": 146,
+      "effort": 16.74,
+      "bands": [
+        {
+          "start": 1,
+          "end": 25,
+          "n": 25,
+          "win": 25,
+          "first": 25,
+          "effort": 3.92
+        },
+        {
+          "start": 26,
+          "end": 207,
+          "n": 15,
+          "win": 15,
+          "first": 15,
+          "effort": 4.69
+        },
+        {
+          "start": 208,
+          "end": 607,
+          "n": 15,
+          "win": 15,
+          "first": 14,
+          "effort": 8.31
+        },
+        {
+          "start": 608,
+          "end": 1557,
+          "n": 24,
+          "win": 24,
+          "first": 23,
+          "effort": 9.11
+        },
+        {
+          "start": 1558,
+          "end": 2207,
+          "n": 19,
+          "win": 19,
+          "first": 18,
+          "effort": 10.58
+        },
+        {
+          "start": 2208,
+          "end": 3456,
+          "n": 29,
+          "win": 29,
+          "first": 26,
+          "effort": 13.47
+        },
+        {
+          "start": 3457,
+          "end": 4905,
+          "n": 33,
+          "win": 27,
+          "first": 21,
+          "effort": 27.3
+        },
+        {
+          "start": 4906,
+          "end": 5705,
+          "n": 21,
+          "win": 10,
+          "first": 4,
+          "effort": 48.79
+        }
+      ]
+    }
+  }
+}
