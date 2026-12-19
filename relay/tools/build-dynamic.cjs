@@ -20,7 +20,11 @@ function buildDynamic(html,engine){
  r("const previousEV=ev;evTick(dt);if(ev!==previousEV||state!=='running')return;","const previousEV=ev;evTick(dt);if(ev!==previousEV||state!=='running')return;dynTick(dt);");
  r("if(['lava','seed','echo'].includes(k)&&z.owner!==typ&&phasePower<=0)","if((['lava','seed','echo'].includes(k)&&z.owner!==typ||k==='fragile'&&z.dynTriggered&&roundElapsed>=z.dynTriggered&&z.dynOwner!==active)&&phasePower<=0)");
  r("if(field.rule==='dark'||active.type===96)","if(field.rule==='dark'||field.dynDark||active.type===96)");
+ r("if(d>0&&!freeze&&roundElapsed>3)","if(d>0&&!freeze&&!h.dynPaused&&roundElapsed>3)");
+ r("if(roundElapsed>3&&d<r+h.r", "if(!h.dynPaused&&roundElapsed>3&&d<r+h.r");
  r("if(slow>0)cap*=.48;","if(slow>0)cap*=.48;if(field.dyn&&dynRun?.burstUntil>elapsed)cap*=1.08;");
+ r("function evWallContact(w,speed){if(!ev)return false;","function evWallContact(w,speed){if(!ev)return false;if(active.type===51&&w.dynBuilt&&!ev.used&&speed>=130){w.removed=true;ev.used=true;burst(active.x,active.y,TYPES[51].c);return true;}");
+ r("kind:'solid'})}\n if(rule==='perfect'","kind:'solid',dynBuilt:true})}\n if(rule==='perfect'");
  r("if(!evAllowTransfer(b,speed)){","if(!dynAllow(b)||!evAllowTransfer(b,speed)){");
  r("dist(active,currentExit())<currentExit().r){completeField();","dynExitHit()){completeField();");
  r("if(state!=='running')return;if(mode==='training'){trainingReset(reason);return;}state='over';","if(state!=='running')return;if(mode==='training'){trainingReset(reason);return;}if(won)dynCommit();state='over';");
