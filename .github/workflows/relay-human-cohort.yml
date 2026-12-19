@@ -1,0 +1,53 @@
+name: RELAY Challenge 100 — human player cohort
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/relay-human-cohort.yml']
+permissions:
+  contents: read
+concurrency:
+  group: relay-human-cohort-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        profile: [novice, casual, medium, expert, elite]
+        seed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test every sector and play a sequential career
+        run: node relay/tools/human-cohort.cjs player relay/challenge100.html ${{ matrix.profile }} ${{ matrix.seed }} player-${{ matrix.profile }}-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: human-player-${{ matrix.profile }}-${{ matrix.seed }}
+          path: player-${{ matrix.profile }}-${{ matrix.seed }}.json
+          if-no-files-found: error
+  report:
+    needs: player
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: human-player-*
+          path: reports
+          merge-multiple: true
+      - name: Verify all 100 agents and all 572 sectors per agent
+        run: node relay/tools/human-cohort.cjs aggregate relay/challenge100.html human-cohort-summary.json reports/player-*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: human-cohort-summary
+          path: human-cohort-summary.json
+          if-no-files-found: error
