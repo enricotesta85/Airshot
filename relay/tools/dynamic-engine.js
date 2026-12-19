@@ -15,38 +15,40 @@ const DYN_MOVES=['pattuglia','pendolare','orbita','fuga','timida','attratta','in
 const DYN_RULES=[['none',1],['sequence',18],['clock',30],['hunter',70],['chase',42],['labyrinth',85],['dark',140],['collapse',180],['precision',100],['twin',700],['energy',150],['gravity',120],['reactive',65],['escape',210],['puzzle',250]];
 const DYN_ELEMENTS={fixed:8,moving:20,rotating:45,blink:55,solid:25,break:34,rotwall:85,gate:90,laser:115,oneway:130,portal:145,movingexit:210,ice:24,mud:68,boost:21,belt:95,wind:105,orbit:120,fragile:190,hunter:70};
 const DYN_PLAN=/*DYN_TUNING*/{};
+const DYN_COMBOS=[[37,43,'Lava + Bonificatrice'],[19,51,'Costruttrice + Demolitrice'],[61,31,'Portatrice + Jet'],[11,32,'Ghiaccio + Freno'],[53,31,'Glaciale + Jet']];
+function dynAdjustment(rank){return clamp(evDiagnosticTune??(DYN_PLAN[rank]||0),-4,4)}
 const DYN_SECRET_LEVELS=Array.from({length:100},(_,i)=>25+Math.round(i*974/99));
 function dynRank(l,s){return EV_OFFSETS[l-1]+s}
 function dynPressure(l,s){return (dynRank(l,s)-1)/(EV_TOTAL-1)}
 function dynTarget(l,s){return 1+99*dynPressure(l,s)}
 function dynLevelForRank(rank){let l=1;while(l<CAMPAIGN_MAX&&EV_OFFSETS[l]<rank)l++;return [l,rank-EV_OFFSETS[l-1]]}
 function dynPublicIndex(t){return DYN_PUBLIC.indexOf(t)+1}
-function dynBase(l,s,count,type,seed,feature,p,variant){
- const rnd=rng(seed),boss=l%10===0&&s===count&&!variant,rank=dynRank(l,s),adjust=DYN_PLAN[rank]||0;
- const n=clamp(2+Math.floor(p*5+Math.min(1,rank/170))+Math.round(adjust),2,8);
+function dynBase(l,s,count,type,seed,feature,p,variant,combo=null){
+ const rnd=rng(seed),boss=l%10===0&&s===count&&!variant,rank=dynRank(l,s),adjust=dynAdjustment(rank);
+ const n=clamp(2+Math.floor(p*6+Math.min(1.9,rank/115))+Math.round(adjust*.7),combo?3:2,9);
  const f={level:l,wi:Math.min(19,Math.floor(p*20)),stage:Math.min(9,Math.floor(p*10)),world:'Dynamic',topic:'Staffetta',lesson:null,boss,bossName:boss?DYN_BOSSES[(Math.floor(l/10)-1)%10]:'',rule:'none',balls:[],hazards:[],walls:[],portals:[],zones:[],checkpoints:[],exit:{x:180,y:35,r:20},exit2:null,switcher:null,hunter:null,target:12,energy:Infinity,timeLimit:Infinity,route:0,seed,evGlobal:'none',evDeadline:Infinity,evLaserUntil:0,evRank:rank,evDifficulty:dynTarget(l,s),dyn:true,p,dynMode:'none',dynCrystals:[],dynReactive:false,dynSecret:false,dynBossTier:boss?1+Math.floor((l-1)/100):0};
  // Each map is built around a top-to-bottom route, then context is placed between successive relay targets.
  const lesson=s===1&&DYN_CURRICULUM.some(([t,u])=>t!==0&&u===l);
  if(lesson)f.lesson={type:feature,age:0};
- const amp=18+100*p+Math.min(55,rank*.24);
+ const amp=clamp(18+106*p+Math.min(68,rank*.28)+adjust*7,12,140);
  const startType=DYN_SET.has(type)?type:0;
  f.balls.push({x:180,y:525,type:startType,r:marbleRadius(startType),state:'active'});
  const safePool=DYN_CURRICULUM.filter(([t,u])=>u<=l&&!DYN_CONTEXT.has(t)&&t!==14&&t!==feature).map(v=>v[0]);
  const needsLater=DYN_CONTEXT.has(feature);
- let fi=feature===16?n:needsLater?Math.min(n-1,feature===49?2:1):Math.max(1,Math.floor(n/2));
+ let fi=combo?1:feature===16?n:needsLater?Math.min(n-1,feature===49?2:1):Math.max(1,Math.floor(n/2));
  const shape=(rank+variant*3)%5;
  for(let i=1;i<=n;i++){
   const y=485-(i-.5)*410/n;
   let x=180+(shape===0?Math.sin(i*1.1)*amp:shape===1?(i%2?1:-1)*amp:shape===2?Math.sin(i*2.15)*amp:shape===3?Math.cos(i*.8)*amp:((i%3)-1)*amp);
   x=clamp(x+(rnd()-.5)*(10+18*p),40,320);
   const pick=safePool.filter(t=>TYPES[t].rank>=Math.floor(p*2));const pool=pick.length?pick:safePool;
-  let t=i===fi?feature:i===n?0:pool.length&&rnd()<.15+.65*p?pool[Math.floor(rnd()*pool.length)]:0;
+  let t=i===fi?feature:combo&&i===fi+1?combo[1]:i===n?0:pool.length&&rnd()<.15+.65*p?pool[Math.floor(rnd()*pool.length)]:0;
   if(lesson&&i!==fi)t=0;
   f.balls.push({x,y,type:t,r:marbleRadius(t),state:'idle',order:i,id:i});
  }
  // The compression lesson explicitly aligns two targets around a narrow shortcut.
  if(feature===85){const a=f.balls[fi],b=f.balls[fi+1];if(b){const x=clamp(a.x,100,260);a.x=b.x=x;}}
- f.dynFeature=feature;f.dynFocus=fi;
+ f.dynFeature=feature;f.dynFocus=fi;f.dynCombo=combo?.[2]||null;
  return f;
 }
 function dynPointClear(f,p,r,ignore=null){
@@ -133,8 +135,8 @@ function dynRule(f,l,s,feature,p,variant){
   if(choice==='twin'&&l>=700&&feature===16)f.rule='twin';
  }
  const targets=f.balls.filter(b=>b.state==='idle'),a=targets[0],b=targets[1];
- if(choice==='chase'||l>=42&&!lesson&&rank%5===0){
-  const kinds=DYN_MOVES.slice(0,l<80?2:l<150?4:7);let t=targets.find(q=>q.type!==feature)||a;if(t&&t!==targets.at(-1))dynSetMotion(f,t,kinds[(rank+variant)%kinds.length],10+22*p);
+ if(choice==='chase'||l>=42&&!lesson&&(rank%5===0||feature===7||feature===8)){
+  const kinds=DYN_MOVES.slice(0,l<80?2:l<150?4:7);let t=targets.find(q=>q.type!==feature)||a;if(t&&t!==targets.at(-1))dynSetMotion(f,t,kinds[(rank+variant)%kinds.length],10+22*p);if(l>=300&&p>.20){const q=targets.find(q=>q!==t&&q!==targets.at(-1)&&q.type!==feature);if(q)dynSetMotion(f,q,kinds[(rank+3)%kinds.length],8+18*p)}
  }
  if(choice==='labyrinth'||choice==='reactive'){const w=dynAddWall(f,70,280,54,8,'solid',true)||dynAddWall(f,290,280,54,8,'solid',true);if(w){f.dynReactive=true;w.dynReactive=true}}
  if(choice==='precision'&&!f.dynNarrow&&a&&b)dynNarrow(f,a,b,false);
@@ -162,7 +164,7 @@ function dynRule(f,l,s,feature,p,variant){
   if(k===1||k===3||k===4||k===5||k===6||k===8||k===9){let kind=k===4?'mirror':k===5?'blink':k===6?'fixed':k===1?'rotating':'moving';let h=dynFindHazard(f,a,b,kind,k===6?16:12,true);if(h){h.boss=true;if(k===6)h.dynTitan=true;}if(k===3||k===9){let q=dynFindHazard(f,b,a,'moving',10,true);if(q)q.boss=true;}}
   if(k===2||k===9){let w=dynAddWall(f,75,290,58,8,'solid',true)||dynAddWall(f,285,290,58,8,'solid',true);if(w){w.dynReactive=true;f.dynReactive=true;}}
   if(k===7){let q=targets.find(q=>q!==targets.at(-1));if(q)dynSetMotion(f,q,'fuga',12+22*p)}
-  if(k===8)f.dynChronos=true;
+  if(k===8)f.dynChronos=true;if(k===9){f.dynOmega=true;f.dynPhase=-1;}
  }
  // Guaranteed, optional risk/reward. Bonus gate never blocks progression.
  if(!lesson&&l>=35&&rank%4===0){
@@ -178,19 +180,21 @@ function dynRule(f,l,s,feature,p,variant){
 function dynField(l,s,count,type=0,variant=0){
  l=clamp(l,1,CAMPAIGN_MAX);const rank=dynRank(l,s),p=dynPressure(l,s),intro=s===1?DYN_CURRICULUM.find(([t,u])=>u===l&&t!==0):null;
  const available=DYN_CURRICULUM.filter(([t,u])=>u<=l&&t!==0);
- const feature=intro?intro[0]:l>=180&&rank%13===0?10:available.length?available[(rank*13+Math.floor(rank/11)+variant*17)%available.length][0]:0;
+ const eligibleCombos=DYN_COMBOS.filter(([a,b])=>DYN_UNLOCK[a]<=l&&DYN_UNLOCK[b]<=l);const combo=!intro&&rank%11===0&&rank%13!==0&&eligibleCombos.length?eligibleCombos[rank%eligibleCombos.length]:null;
+ const feature=intro?intro[0]:combo?combo[0]:l>=180&&rank%13===0?10:available.length?available[(rank*13+Math.floor(rank/11)+variant*17)%available.length][0]:0;
  let f,ok=false;
  for(let attempt=0;attempt<14;attempt++){
   const seed=(l*9137+s*104729+variant*50000017+attempt*15485863)>>>0;
-  f=dynBase(l,s,count,type,seed,feature,p,attempt+variant);
+  f=dynBase(l,s,count,type,seed,feature,p,attempt+variant,combo);
   // Boss marker depends on chronological position, not generator retries.
   f.boss=!variant&&l%10===0&&s===count;f.bossName=f.boss?DYN_BOSSES[(Math.floor(l/10)-1)%10]:'';f.dynBossTier=f.boss?1+Math.floor((l-1)/100):0;
   if(([7,8,47,48].includes(feature)||[7,8,47,48].includes(type))&&f.balls.length<4){const q=evSpot(f,300,120,R);if(q)f.balls.push({...q,type:0,r:R,state:'idle',order:f.balls.length,id:f.balls.length})}
   const a=f.balls[f.dynFocus],b=f.balls[f.dynFocus+1]||f.exit;
   if(!dynContext(f,feature,a,b))continue;
+  if(combo&&DYN_CONTEXT.has(combo[1])&&!dynCompatible(f,combo[1])&&!dynContext(f,combo[1],b,f.balls[f.dynFocus+2]||f.exit))continue;
   if(type!==feature&&DYN_CONTEXT.has(type)&&!dynCompatible(f,type)&&!dynContext(f,type,f.balls[0],f.balls[1]))continue;
   dynRule(f,l,s,feature,p,variant);
-  if(!dynCompatible(f,feature)||!dynCompatible(f,type))continue;
+  if(!f.balls.every(b=>b.state==='spent'||dynCompatible(f,b.type)))continue;
   ok=true;break;
  }
  if(!ok){ // No invalid or meaningless feature: use a simple, deterministic compatible fallback.
@@ -199,19 +203,19 @@ function dynField(l,s,count,type=0,variant=0){
   if(DYN_CONTEXT.has(type))dynContext(f,type,f.balls[0],f.balls[1]);dynRule(f,l,s,f.dynFeature,p,variant);
  }
  // Continuous difficulty budget: relative deadline slack, dynamic speed, chase speed, obstacle density.
- const rnd=rng(f.seed^0x9f4b);const desired=f.lesson?f.hazards.length:Math.min(7,Math.floor(p*6+Math.min(1,rank/160)));
+ const rnd=rng(f.seed^0x9f4b),adjust=dynAdjustment(rank);const desired=f.lesson?f.hazards.length:l<8?0:clamp(Math.floor(p*7+Math.min(2,rank/110)+Math.max(0,adjust)*.75),0,9);
  for(let j=0;j<90&&f.hazards.length<desired;j++){const kind=l>=45&&j%3===0?'rotating':l>=20&&j%2===0?'moving':'fixed';dynHazard(f,38+rnd()*284,90+rnd()*365,kind,10+Math.floor(4*p),18);}
- f.motionScale=.62+1.10*p;f.chaseScale=.55+.86*p;
+ f.motionScale=(.65+1.50*p)*Math.exp(adjust*.065);f.chaseScale=(.55+1.03*p)*Math.exp(adjust*.065);
  const route=dynRoute(f),n=f.balls.filter(b=>b.state==='idle').length,base=3.0+route/(145+10*p)+n*.65;
  f.target=Math.max(5,Math.round(base*(1.85-.40*p)));
- f.dynSlack=3.20-1.42*p;f.evTargetEffort=4.5+38*p;
+ f.dynSlack=(2.9-1.15*p)*Math.exp(-adjust*.10);f.evTargetEffort=4.5+38*p;
  if(rank>=20)f.evDeadline=Math.max(12,base*f.dynSlack);if(f.rule==='clock'||f.dynClock)f.timeLimit=Number.isFinite(f.evDeadline)?f.evDeadline:35;
  f.energy=route*(2.5-.55*p)+150;f.impactMin=135;f.impactMax=135;
  return f;
 }
 let dynRun=null,dynBonusId=0;
 function dynReset(){
- dynRun={flow:0,maxFlow:0,lastTransfer:0,stopped:0,near:0,nearSeen:new Set(),points:0,crystals:0,types:{},effects:0,bonus:false,committed:false,burstUntil:0,wallHits:0,nearUntil:0,previousType:0};
+ dynRun={flow:0,maxFlow:0,lastTransfer:0,stopped:0,near:0,nearSeen:new Set(),points:0,crystals:0,types:{},combos:new Set(),effects:0,bonus:false,committed:false,burstUntil:0,wallHits:0,nearUntil:0,previousType:0};
  if(!field)return;
  // Timed effects in practice never limit free training.
  if(mode==='training'&&trainingVariant==='free')return;
@@ -250,7 +254,7 @@ function dynTick(dt){
  }
  for(const w of field.walls)if(w.dynPending&&roundElapsed>=w.dynPending){if(dynRotate(w)){dynRun.effects++;w.dynPending=0;burst(w.x+w.w/2,w.y+w.h/2,'#83ecff')}else if(roundElapsed>w.dynPending+1.2)w.dynPending=0;}
  for(const h of field.hazards)if(h.dynTitan){let rr=Math.min(23,16+roundElapsed*.15);if(field.balls.every(b=>dist(b,h)>b.r+rr+4))h.r=rr;}
- if(field.dynChronos)field.motionScale=(.62+1.10*field.p)*(.72+.5*(.5+.5*Math.sin(roundElapsed*.8)));
+ if(field.dynChronos)field.motionScale=(.65+1.50*field.p)*(.72+.5*(.5+.5*Math.sin(roundElapsed*.8)));if(field.dynOmega){const phase=Math.floor(roundElapsed/4)%3;if(field.dynPhase!==phase){field.dynPhase=phase;evNotice(['OMEGA · Inseguimento','OMEGA · Ostacoli mobili','OMEGA · Barriere'][phase]);for(const w of field.walls)if(phase===2&&w.dynReactive)w.dynPending=roundElapsed+.65;}if(field.hunter)field.hunter.dynPaused=phase!==0;for(const h of field.hazards)if(h.boss)h.evFrozenUntil=phase===1?0:roundElapsed+.1;}
  for(const z of field.zones)if(z.kind==='fragile'&&dist(z,active)<z.r&&!z.dynTriggered){z.dynTriggered=roundElapsed+.85;z.dynOwner=active;}
  if(Math.hypot(vx,vy)<16)dynRun.stopped+=dt;else dynRun.stopped=0;
  if(dynRun.stopped>.8||wallHits>dynRun.wallHits){dynRun.flow=0;dynRun.wallHits=wallHits}
@@ -261,7 +265,7 @@ function dynBeforeTransfer(old,b){
  if(!dynRun)return;
  if(!field.dyn&&mode!=='training')return;
  const gap=roundElapsed-dynRun.lastTransfer;dynRun.flow=gap<4.2&&dynRun.stopped<.8?dynRun.flow+1:1;dynRun.lastTransfer=roundElapsed;dynRun.maxFlow=Math.max(dynRun.flow,dynRun.maxFlow);
- dynRun.types[old.type]=(dynRun.types[old.type]||0)+1;dynRun.points+=Math.round(100*[1,1,1.5,2,3,4,5,6][Math.min(7,dynRun.flow)]);
+ dynRun.types[old.type]=(dynRun.types[old.type]||0)+1;for(const [a,c,name] of DYN_COMBOS)if(old.type===a&&b.type===c)dynRun.combos.add(name);dynRun.points+=Math.round(100*[1,1,1.5,2,3,4,5,6][Math.min(7,dynRun.flow)]);
  if(dynRun.flow>=4)dynRun.burstUntil=elapsed+.8;
  if(field.dynReactive)for(const w of field.walls.filter(w=>w.dynReactive&&!w.removed).slice(0,1))w.dynPending=roundElapsed+.65;
  if(field.dynDomino&&old.type===10){const targets=field.balls.filter(q=>q.state==='idle'&&q!==b);if(field.switcher)targets.sort((a,b)=>dist(a,field.switcher)-dist(b,field.switcher));for(const q of targets.slice(0,2)){if(!q.dynMotion)dynSetMotion(field,q,'pendolare',12+field.p*20);if(q===targets[0])q.dynDominoTarget=true;}dynRun.effects++;}
@@ -275,6 +279,7 @@ function dynCommit(){
  const d=saved.dynamic??={points:0,near:0,flow:0,perfect:0,crystals:0,effects:0,sectors:0,mastery:{},secrets:{},bonusWins:{},best:{},bosses:{},replay:null};
  d.points+=dynRun.points+(dynRun.bonus?200:0);d.near+=dynRun.near;d.flow=Math.max(d.flow,dynRun.maxFlow);d.perfect+=wallHits===0&&!powerUsed?1:0;d.crystals+=dynRun.crystals;d.effects+=dynRun.effects;d.sectors++;
  for(const [t,n] of Object.entries(dynRun.types))d.mastery[t]=(d.mastery[t]||0)+n;d.mastery[active.type]=(d.mastery[active.type]||0)+1;
+ d.combos??={};for(const name of dynRun.combos)d.combos[name]=(d.combos[name]||0)+1;
  if(field.dynSecret&&dynRun.bonus)d.secrets[field.dynSecretId]=true;
  if(mode==='secret')d.bonusWins[dynBonusId]=true;
  if(field.boss&&mode==='career')d.bosses[field.bossName]=(d.bosses[field.bossName]||0)+1;
@@ -308,7 +313,7 @@ function dynCollection(){
  const thresholds=[1,3,7,15,30,60,120,240,480,1000],grade=n=>thresholds.filter(v=>n>=v).length;
  const achievements=[['Settori',d.sectors],['Near Miss',d.near],['Cristalli',d.crystals],['Perfect Relay',d.perfect],['Reazioni',d.effects],['Punti',d.points],['Tipi padroneggiati',DYN_IDS.filter(t=>grade(d.mastery[t]||0)>=1).length],['Boss',Object.values(d.bosses).reduce((a,b)=>a+b,0)],['Segreti',Object.keys(d.secrets).length],['Bonus vinti',Object.keys(d.bonusWins).length]];
  const trophyThresholds=[1,2,3,5,10,20,40,80,160,320];let trophies=0;const badges=achievements.map(([name,value],i)=>{let limits=i===5?trophyThresholds.map(v=>v*500):i===6?[1,3,5,10,15,20,30,40,45,50]:[8,9].includes(i)?[1,2,3,5,10,15,20,30,50,90]:trophyThresholds;const count=limits.filter(v=>value>=v).length;trophies+=count;return '<p>'+name+' · '+count+'/10 · '+value+'</p>'}).join('');
- details('MAESTRIA','<p>FLOW record '+d.flow+' · '+d.points+' punti · '+trophies+'/100 trofei</p><h3>BIGLIE</h3><div class="types">'+DYN_TYPES.map(t=>'<div><i class="chip" style="--c:'+t.c+'"></i><b>'+t.name+'</b> · '+grade(d.mastery[t.id]||0)+'/10 · '+(d.mastery[t.id]||0)+' utilizzi</div>').join('')+'</div><h3>TROFEI</h3>'+badges+'<h3>BOSS</h3>'+DYN_BOSSES.map(b=>'<p>'+b+' · '+(d.bosses[b]||0)+'/10</p>').join('')+'<button id="dynSoundBtn">SUONO FLOW '+(saved.dynSound?'ON':'OFF')+'</button><button id="dynSkinBtn">SKIN</button><button id="dynReplayBtn" '+(!d.replay?'disabled':'')+'>ULTIMO REPLAY</button>');
+ details('MAESTRIA','<p>FLOW record '+d.flow+' · '+d.points+' punti · '+trophies+'/100 trofei</p><h3>BIGLIE</h3><div class="types">'+DYN_TYPES.map(t=>'<div><i class="chip" style="--c:'+t.c+'"></i><b>'+t.name+'</b> · '+grade(d.mastery[t.id]||0)+'/10 · '+(d.mastery[t.id]||0)+' utilizzi</div>').join('')+'</div><h3>COMBO</h3>'+DYN_COMBOS.map(([a,b,name])=>'<p>'+name+' · '+(d.combos?.[name]||0)+'</p>').join('')+'<h3>TROFEI</h3>'+badges+'<h3>BOSS</h3>'+DYN_BOSSES.map(b=>'<p>'+b+' · '+(d.bosses[b]||0)+'/10</p>').join('')+'<button id="dynSoundBtn">SUONO FLOW '+(saved.dynSound?'ON':'OFF')+'</button><button id="dynSkinBtn">SKIN</button><button id="dynReplayBtn" '+(!d.replay?'disabled':'')+'>ULTIMO REPLAY</button>');
  $('dynSoundBtn').onclick=()=>{saved.dynSound=!saved.dynSound;save();dynCollection()};$('dynSkinBtn').onclick=collection;$('dynReplayBtn').onclick=dynReplayMenu;
 }
 function dynSecretMenu(){const d=saved.dynamic||{secrets:{},bonusWins:{}};details('SETTORI SEGRETI','<p>Attraversa i portali dorati nei livelli di carriera per sbloccare i campi bonus.</p><div class="levels">'+Array.from({length:100},(_,i)=>'<button data-secret="'+i+'" '+(!testMode&&!d.secrets[i]?'disabled':'')+'>'+(d.bonusWins[i]?'✓ ': '')+(i+1)+'</button>').join('')+'</div>');$('detailBody').querySelectorAll('[data-secret]').forEach(b=>b.onclick=()=>{dynBonusId=+b.dataset.secret;start('secret',DYN_SECRET_LEVELS[dynBonusId],true)})}
