@@ -83,7 +83,7 @@ function humanAgent(options){
   const sec=sector,begin=elapsed,beginType=active.type,beginTotal=total,obsBuffer=[],memory=new Map(),history=[],used=new Set();
   let nextDecision=0,previous=null,actual={x:0,y:0},desired={x:0,y:0},lastId=-1,delay=0,target=null,seen=0,lapses=0,distTravel=0,oldPos={x:active.x,y:active.y},lastProgress=0,stall=0,learningUpdates=0,controlSamples=0;
   let reaction=person.reaction,noise=person.noise,speed=person.speed;
-  const growth=learn?Math.min(.22,experience/572*.22):0;reaction*=1-growth*.45;noise*=1-growth;speed*=1+growth*.4;
+  const growth=learn?Math.min(.22,experience/(typeof SHORT_MAX!=='undefined'?572:5705)*.22):0;reaction*=1-growth*.45;noise*=1-growth;speed*=1+growth*.4;
   for(let tick=0;tick<(options.limit||65)*120&&state==='running'&&sector===sec;tick++){
    now=tick/120;
    if(tick%6===0){obsBuffer.push(observe());if(obsBuffer.length>18)obsBuffer.shift()}
@@ -100,7 +100,7 @@ function humanAgent(options){
      const cmd=history.findLast(h=>h.t<=previous.time-.06);
      if(cmd&&Math.hypot(cmd.x,cmd.y)>.18&&Math.hypot(moved.x,moved.y)>25){
       const observed=angleWrap(Math.atan2(moved.y,moved.x)-Math.atan2(cmd.y,cmd.x));
-      const adapt=person.learn*(learn?1:0.65)*(a.type===28||a.type===12?2:1);
+      const adapt=person.learn*(learn?1:0.65)*([28,12,24].includes(a.type)?1.8:[0,1,2,3,4,5,6,14,15,32].includes(a.type)?.22:.75);
       const err=angleWrap(observed-model.angle);model.angle=angleWrap(model.angle+adapt*err);model.seen++;learningUpdates++;
      }
     }
@@ -109,17 +109,19 @@ function humanAgent(options){
     if(now<delay){desired={x:0,y:0}}
     else if(rand()<person.lapse*person.update*3){desired={x:(rand()-.5)*.8,y:(rand()-.5)*.8};lapses++}
     else{
-     const perceived={...a,x:a.x+vel.x*reaction*.35+(rand()-.5)*person.position,y:a.y+vel.y*reaction*.35+(rand()-.5)*person.position};
+     const perceived={...a,x:a.x+vel.x*reaction*.70+(rand()-.5)*person.position,y:a.y+vel.y*reaction*.70+(rand()-.5)*person.position};
      const scene={...o,active:perceived};
-     target=choose(scene,memory,rank,attempt);let p=route(scene,target,Math.max(1,person.margin-(learn?Math.min(3,attempt*.45):0)),person.look);
-     let dx=p.x-perceived.x,dy=p.y-perceived.y,d=Math.hypot(dx,dy),pace=Math.min(speed,Math.max(.16,d/80));
+     target=choose(scene,memory,rank,attempt);let p=route(scene,target,Math.max(1,person.margin+(learn?[0,2,4,-1,6,-3][attempt%6]:0)),person.look);
+     let dx=p.x-perceived.x,dy=p.y-perceived.y,d=Math.hypot(dx,dy),pace=Math.min(speed,Math.max(.13,d/(95+reaction*100)));
      if(a.type===6)pace=Math.max(.36,pace);
      if(a.type===3||a.type===11||a.type===14)pace*=.85;
-     if(learn&&attempt>0)pace*=Math.max(.65,1-.045*attempt);
+     if(learn&&attempt>0)pace*=Math.max(.48,1-.085*attempt);
      let clearance=Infinity;
      for(const h of o.hazards)clearance=Math.min(clearance,hyp(h,perceived)-h.r-a.r);
-     if(clearance<55)pace*=Math.max(.50,.55+Math.max(0,clearance)/120);
-     const wx=dx/(d||1)*pace-vel.x*.00065,wy=dy/(d||1)*pace-vel.y*.00065;
+     if(clearance<70)pace*=Math.max(.40,.42+Math.max(0,clearance)/125);
+     // Anticipate a relay contact; reduce momentum before the controls change.
+     if(target.state==='idle'&&hyp(perceived,target)<a.r+target.r+45)pace=Math.min(pace,.30+Math.max(0,hyp(perceived,target)-a.r-target.r)/160);
+     const brake=[3,11,14].includes(a.type)?.0015:.0011;const wx=dx/(d||1)*pace-vel.x*brake,wy=dy/(d||1)*pace-vel.y*brake;
      const ang=-model.angle+(rand()-.5)*noise,c=Math.cos(ang),s=Math.sin(ang);
      desired=norm({x:wx*c-wy*s+(rand()-.5)*noise*.18,y:wx*s+wy*c+(rand()-.5)*noise*.18});
     }
@@ -176,7 +178,7 @@ function run(html,opts={}){
 function summarize(report){
  const all=report.results.flatMap(r=>r.sectors),reasons={},types={};
  for(const r of all)for(const a of r.attempts){if(!a.win)reasons[a.reason]=(reasons[a.reason]||0)+1;for(const t of a.types){const x=types[t]??={exposures:0,failedAttempts:0};x.exposures++;if(!a.win)x.failedAttempts++}}
- return {profile:report.profile,seed:report.seed,learning:report.learn,levelsAttempted:report.results.length,levelsCompleted:report.results.filter(r=>r.win).length,sectorsAttempted:all.length,sectorsCompleted:all.filter(r=>r.win).length,first:all.filter(r=>r.first).length,attempts:all.reduce((n,r)=>n+r.attempts.length,0),seconds:+all.reduce((n,r)=>n+r.seconds,0).toFixed(2),blocked:report.complete||report.results.at(-1)?.win?null:report.results.at(-1)?.sectors.at(-1),complete:report.complete,reasons,types};
+ return {profile:report.profile,seed:report.seed,learning:report.learn,levelsAttempted:report.results.length,levelsCompleted:report.results.filter(r=>r.win).length,sectorsAttempted:all.length,sectorsCompleted:all.filter(r=>r.win).length,first:all.filter(r=>r.first).length,attempts:all.reduce((n,r)=>n+r.attempts.length,0),seconds:+all.reduce((n,r)=>n+r.seconds,0).toFixed(2),blocked:!report.learn||report.complete||report.results.at(-1)?.win?null:report.results.at(-1)?.sectors.at(-1),complete:report.complete,reasons,types};
 }
 module.exports={PROFILES,limits,run,summarize};
 if(require.main===module){
