@@ -129,7 +129,7 @@ function humanAgent(options){
    const alpha=1-Math.exp(-1/(120*(.055+reaction*.23)));
    actual=norm({x:actual.x+(desired.x-actual.x)*alpha,y:actual.y+(desired.y-actual.y)*alpha});
    joystick=actual;if(tick%6===0){history.push({t:now,...actual});if(history.length>30)history.shift()}
-   step(1/120);distTravel+=hyp(active,oldPos);oldPos={x:active.x,y:active.y};
+   step(1/120);if(sector===sec)distTravel+=hyp(active,oldPos);oldPos={x:active.x,y:active.y};
    if(tick%120===0){if(collected>lastProgress){lastProgress=collected;stall=0}else stall++;if(stall>=22&&state==='running'){ending={win:false,reason:'stallo'};break}}
   }
   const win=ending?.win===true||sector>sec,why=win?'ok':ending?.reason||'timeout';
