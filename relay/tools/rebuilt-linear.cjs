@@ -5,12 +5,13 @@ const median=a=>{a=a.slice().sort((x,y)=>x-y);return (a[(a.length-1)>>1]+a[a.len
 const DEV=[17,47,83],HOLD=[109,163,227];
 function prepare(html){
  const replace=(a,b)=>{if(!html.includes(a))throw Error('Missing '+a.slice(0,100));html=html.replace(a,b)};
- replace('function rbTune(r){return RB_PLAN[r]||{}}','let rbDiagnosticTune=null;function rbTune(r){return rbDiagnosticTune??RB_PLAN[r]??{}}');
+ replace('function rbTune(r){return RB_PLAN[r]||{}}','let rbDiagnosticTune=null;function rbTune(r){return (rbDiagnosticTune?.rank===r?rbDiagnosticTune.tune:RB_PLAN[r])??{}}');
  replace('rank*104729+attempt*15485863+variant*50000017','rank*104729+attempt*15485863+variant*50000017+(tune.layout||0)*99991');
  replace('if(!f.balls.every(q=>q.state===\'spent\'||dynCompatible(f,q.type)))return null;',`
  // Independent corrections that preserve the defining mechanic.
  if(tune.radius)for(const h of f.hazards)if(!h.dynBlast&&!h.dynDemolish&&!h.boss)h.r=Math.max(7,h.r+tune.radius);
  if(tune.gate&&f.switcher){const anchor=f.balls[Math.min(n,Math.max(1,Math.floor(n*.6)))],q=evSpot(f,clamp(anchor.x+tune.gate,25,335),anchor.y,12,f.switcher);if(q)f.switcher={...q,r:12}}
+ if(tune.corridor&&f.dynNarrow){for(const w of f.walls.filter(w=>w.dynNarrow)){const left=w.x<f.dynNarrow.x;const cut=Math.min(w.w-22,tune.corridor);if(left)w.x+=cut;w.w-=cut}}
  if(tune.targetMotion)for(const b of f.balls)if(b.dynMotion)b.dynAmp=Math.max(6,b.dynAmp+tune.targetMotion);
  if(!f.balls.every(q=>q.state==='spent'||dynCompatible(f,q.type)))return null;`);
  return html;
@@ -32,14 +33,14 @@ function options(c){
  if(c.rank>=72)opts.push({time:3},{time:-2});
  if(c.rank>=96&&c.hunter)opts.push({chase:-4},{chase:3});
  if(c.rank>=100)opts.push({scenery:-2});
- if(c.rank>=6)opts.push({radius:-3});if(c.rank>=56)opts.push({targetMotion:-12});if(c.gate)opts.push({gate:45},{gate:-45});if(p>.25)opts.push({path:-25,hazards:-2,motion:-3,time:2},{path:20,balls:1,hazards:1},{layout:1},{layout:2},{hazards:-3,scenery:-2,motion:-4,time:3});if(p<.25)opts.push({path:50,balls:1});
+ if(c.rank>=6)opts.push({radius:-3});if(c.rank>=56)opts.push({targetMotion:-12});if(c.gate)opts.push({gate:45},{gate:-45});if(p>.25)opts.push({path:-25,hazards:-2,motion:-3,time:2},{path:20,balls:1,hazards:1},{layout:1},{layout:2},{hazards:-3,scenery:-2,motion:-4,time:3});if(c.narrow&&p>.35)opts.push({corridor:35},{corridor:35,hazards:-3,scenery:-2,radius:-3,motion:-4},{corridor:35,path:-30,hazards:-3,time:3});if(c.hunter&&p>.35)opts.push({chase:-9},{chase:-9,hazards:-3,scenery:-2,motion:-4,time:3,gate:45},{chase:-9,hazards:-4,scenery:-2,path:-35,gate:-45});if(p<.25)opts.push({path:50,balls:1},{path:65,balls:2});
  return opts.filter(t=>!(c.rank<6&&t.hazards)&&!(c.lesson&&t.balls===-1&&c.balls<=2));
 }
 function evalCases(html,req,seeds=DEV,attempts=8){
  const results=req.map(c=>({case:c,samples:[]}));
  // Compile once per batch; invalid field generation is rejected before physics test.
  const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
- const valid=new Function(S.SHIM+js+'\nreturn '+JSON.stringify(req)+'.map(c=>{try{rbDiagnosticTune=c.rbTune??null;const f=rbField(c.level*10,c.sector,shortSectors(c.level),c.entryType);return f.balls[0].type===c.entryType&&f.balls.every(b=>b.state==="spent"||dynCompatible(f,b.type));}catch(e){return false}})')();
+ const valid=new Function(S.SHIM+js+'\nreturn '+JSON.stringify(req)+'.map(c=>{try{rbDiagnosticTune=c.rbTune?{rank:c.rank,tune:c.rbTune}:null;const f=rbField(c.level*10,c.sector,shortSectors(c.level),c.entryType);return f.balls[0].type===c.entryType&&f.balls.every(b=>b.state==="spent"||dynCompatible(f,b.type));}catch(e){return false}})')();
  const good=req.filter((c,i)=>valid[i]);for(const seed of seeds){const rows=S.simulate(html,{profile:'medium',solver:true,growth:false,attempts,sectorCases:good,seedOffset:seed,limit:70});let j=0;for(let i=0;i<req.length;i++){if(!valid[i])continue;const r=rows[j++];results[i].samples.push({seed,win:r.win,first:r.first,attempts:r.attempts.length,effort:score(r),winTime:r.win?r.attempts.at(-1).time:null,reason:r.attempts.at(-1).why});}}
  return results.map(x=>({...x,valid:x.samples.length===seeds.length,wins:x.samples.filter(s=>s.win).length,effort:x.samples.length?median(x.samples.map(s=>s.effort)):null,mean:x.samples.length?mean(x.samples.map(s=>s.effort)):null,spread:x.samples.length?Math.max(...x.samples.map(s=>s.effort))-Math.min(...x.samples.map(s=>s.effort)):null}));
 }
