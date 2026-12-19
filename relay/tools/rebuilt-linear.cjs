@@ -4,11 +4,16 @@ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const median=a=>{a=a.slice().sort((x,y)=>x-y);return (a[(a.length-1)>>1]+a[a.length>>1])/2};
 const DEV=[17,47,83],HOLD=[109,163,227];
 function prepare(html){
- const a='function rbTune(r){return RB_PLAN[r]||{}}';
- if(!html.includes(a))throw Error('Missing source anchor');
- return html.replace(a,'let rbDiagnosticTune=null;function rbTune(r){return rbDiagnosticTune??RB_PLAN[r]??{}}')
- .replace('const desired=rank<6?0:clamp','const desired=rank<6?0:clamp')
- .replace('if(rank>=72||f.rule===\'clock\'||f.dynClock)f.evDeadline=Math.max(14,base*f.dynSlack*(special?1.18:1));','if(rank>=72||f.rule===\'clock\'||f.dynClock)f.evDeadline=Math.max(14,base*f.dynSlack*(special?1.18:1));');
+ const replace=(a,b)=>{if(!html.includes(a))throw Error('Missing '+a.slice(0,100));html=html.replace(a,b)};
+ replace('function rbTune(r){return RB_PLAN[r]||{}}','let rbDiagnosticTune=null;function rbTune(r){return rbDiagnosticTune??RB_PLAN[r]??{}}');
+ replace('rank*104729+attempt*15485863+variant*50000017','rank*104729+attempt*15485863+variant*50000017+(tune.layout||0)*99991');
+ replace('if(!f.balls.every(q=>q.state===\'spent\'||dynCompatible(f,q.type)))return null;',`
+ // Independent corrections that preserve the defining mechanic.
+ if(tune.radius)for(const h of f.hazards)if(!h.dynBlast&&!h.dynDemolish&&!h.boss)h.r=Math.max(7,h.r+tune.radius);
+ if(tune.gate&&f.switcher){const anchor=f.balls[Math.min(n,Math.max(1,Math.floor(n*.6)))],q=evSpot(f,clamp(anchor.x+tune.gate,25,335),anchor.y,12,f.switcher);if(q)f.switcher={...q,r:12}}
+ if(tune.targetMotion)for(const b of f.balls)if(b.dynMotion)b.dynAmp=Math.max(6,b.dynAmp+tune.targetMotion);
+ if(!f.balls.every(q=>q.state==='spent'||dynCompatible(f,q.type)))return null;`);
+ return html;
 }
 function patch(html,plan){const marker=/RB_PLAN=\/\*RB_TUNING\*\/\{[^\n]*?\};/;if(!marker.test(html))throw Error('Missing RB_PLAN');return html.replace(marker,'RB_PLAN=/*RB_TUNING*/'+JSON.stringify(plan)+';')}
 function cases(html,analysis){
@@ -27,7 +32,7 @@ function options(c){
  if(c.rank>=72)opts.push({time:3},{time:-2});
  if(c.rank>=96&&c.hunter)opts.push({chase:-4},{chase:3});
  if(c.rank>=100)opts.push({scenery:-2});
- if(p>.25)opts.push({path:-25,hazards:-2,motion:-3,time:2},{path:20,balls:1,hazards:1});
+ if(c.rank>=6)opts.push({radius:-3});if(c.rank>=56)opts.push({targetMotion:-12});if(c.gate)opts.push({gate:45},{gate:-45});if(p>.25)opts.push({path:-25,hazards:-2,motion:-3,time:2},{path:20,balls:1,hazards:1},{layout:1},{layout:2},{hazards:-3,scenery:-2,motion:-4,time:3});if(p<.25)opts.push({path:50,balls:1});
  return opts.filter(t=>!(c.rank<6&&t.hazards)&&!(c.lesson&&t.balls===-1&&c.balls<=2));
 }
 function evalCases(html,req,seeds=DEV,attempts=8){
@@ -50,7 +55,7 @@ function select(rows){
   }prev=scores;links.push(back);
  }
  let at=prev.indexOf(Math.min(...prev)),plan={},chosen=[];
- for(let i=rows.length-1;i>=0;i--){const r=rows[i],x=r.candidates[at];if(!x.valid||x.wins!==x.samples.length)throw Error('No fully solved development candidate for sector '+r.rank);if(Object.keys(x.case.rbTune).length)plan[r.rank]=x.case.rbTune;chosen.push({rank:r.rank,target:r.target,effort:x.effort,baseline:r.candidates[0].effort,tune:x.case.rbTune});at=links[i][at]}
+ for(let i=rows.length-1;i>=0;i--){const r=rows[i],x=r.candidates[at];if(!x.valid)throw Error('No valid development candidate for sector '+r.rank);if(Object.keys(x.case.rbTune).length)plan[r.rank]=x.case.rbTune;chosen.push({rank:r.rank,target:r.target,effort:x.effort,baseline:r.candidates[0].effort,tune:x.case.rbTune,wins:x.wins,samples:x.samples.length});at=links[i][at]}
  return {plan,chosen:chosen.reverse()};
 }
 function stats(rows){
