@@ -1,7 +1,7 @@
 function buildDynamic(html,engine){
  const r=(a,b)=>{if(!html.includes(a))throw Error('Missing '+a.slice(0,120));html=html.replace(a,b)};
  r('RELAY — Evolution 100','RELAY — Dynamic Evolution');
- r('versione 6.0.1-beta · Evolution 100','versione 7.0.0-beta · Dynamic Evolution');
+ r('versione 6.0.1-beta · Evolution 100','versione 7.1.0-beta · Dynamic Challenge');
  r('100 BIGLIE · 3 MODALITÀ','50 BIGLIE · 3 MODALITÀ');r('BIGLIE · 100','BIGLIE · 50');
  r('<button id="extraBtn">ALTRE MODALITÀ','<button id="dynMasteryBtn">MAESTRIA <small>BIGLIE · TROFEI</small></button><button id="extraBtn">ALTRE MODALITÀ');
  r("const LABELS={training:","const LABELS={secret:'SETTORE SEGRETO',training:");
@@ -53,4 +53,4 @@ function buildDynamic(html,engine){
  return html;
 }
 module.exports={buildDynamic};
-if(require.main===module){const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..');fs.writeFileSync(path.join(root,'dynamic.html'),buildDynamic(fs.readFileSync(path.join(root,'evolution.html'),'utf8'),fs.readFileSync(path.join(__dirname,'dynamic-engine.js'),'utf8')));}
+if(require.main===module){const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..');fs.writeFileSync(path.join(root,'dynamic.html'),buildDynamic(fs.readFileSync(path.join(root,'evolution.html'),'utf8'),fs.readFileSync(path.join(__dirname,'dynamic-challenge-engine.js'),'utf8')));}
