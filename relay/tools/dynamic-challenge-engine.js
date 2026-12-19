@@ -14,7 +14,7 @@ const DYN_BOSSES=['Predator','Sentinel','Architect','Hydra','Mirror','Phantom','
 const DYN_MOVES=['pattuglia','pendolare','orbita','fuga','timida','attratta','intermittente'];
 const DYN_RULES=[['none',1],['sequence',18],['clock',30],['hunter',55],['chase',32],['labyrinth',85],['dark',140],['collapse',180],['precision',100],['twin',600],['energy',150],['gravity',120],['reactive',65],['escape',210],['puzzle',250]];
 const DYN_ELEMENTS={fixed:8,moving:20,rotating:45,blink:55,solid:25,break:34,rotwall:85,gate:90,laser:115,oneway:130,portal:145,movingexit:210,ice:24,mud:68,boost:21,belt:95,wind:105,orbit:120,fragile:190,hunter:70};
-const DYN_PLAN=/*DYN_TUNING*/{};
+const DYN_PLAN=/*DYN_TUNING*/{"59":2,"60":-2,"62":2,"201":-4,"203":2,"204":-2,"205":2,"206":-4,"207":-4,"600":2,"601":-2,"604":-4,"606":4,"1550":-2,"1551":2,"1552":-2,"1554":-4,"1555":-4,"1556":-2,"1557":4,"2200":2,"2201":-4,"2203":-2,"2204":-4,"2205":-2,"2206":-2,"2207":-4,"3449":-2,"3451":2,"3453":2,"3454":-4,"3455":-4,"3456":4,"4898":2,"4900":2,"4901":-2,"4902":2,"4903":-4,"4904":4,"4905":4,"5699":2,"5700":4,"5702":4,"5703":2,"5705":-2};
 const DYN_COMBOS=[[37,43,'Lava + Bonificatrice'],[19,51,'Costruttrice + Demolitrice'],[61,31,'Portatrice + Jet'],[11,32,'Ghiaccio + Freno'],[53,31,'Glaciale + Jet']];
 function dynAdjustment(rank){return clamp(evDiagnosticTune??(DYN_PLAN[rank]||0),-6,6)}
 function dynHardness(rank){const p=(rank-1)/(EV_TOTAL-1);return .62*p+.38*Math.sqrt(p)}
