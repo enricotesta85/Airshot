@@ -15,6 +15,7 @@ function build(html,engine){
  r("l+' ◆<small>orig. '+shortSource(l)+'</small><small>'","l+(l%10===0?' ◆':'')+'<small>'");
  r("CHALLENGE 100 · '+(testMode?","REBUILT 100 · '+(testMode?");
  r("Carriera compatta: livello 1 = originale 10, livello 2 = originale 20, fino al 100 = originale 1000. Difficoltà e campi identici alla 7.1.","Carriera ricostruita: ogni settore aggiunge gradualmente difficoltà e nuove abilità.");
+ html=html.replaceAll('DYN_DYN_TYPES','DYN_TYPES').replace("'Predator','Sentinel'","'Custode','Sentinel'").replace("(d.bosses[b]||0)+'/10'","(d.bosses[b]||0)+' vittorie'").replace("[1,2,3,5,10,15,20,30,50,90]","[1,2,3,4,5,6,7,8,9,10]");
  return html;
 }
 module.exports={build};
