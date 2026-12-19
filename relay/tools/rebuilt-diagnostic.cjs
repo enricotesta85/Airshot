@@ -111,7 +111,7 @@ if(options.sectorCases){
  if(options.fullCareer)throw Error('Sector diagnostics are not Full Career');
  const out=[];
  for(const c of options.sectorCases){
-  level=c.level;round=1;score=elapsed=0;initSectors();sector=c.sector;entry={type:c.entryType||0,rotation:c.rotation||null};evDiagnosticTune=Number.isFinite(c.tune)?c.tune:null;rbDiagnosticTune=c.rbTune??null;setup();state='running';const rank=field.evRank,target=field.evTargetEffort,difficulty=field.evDifficulty;const geometryOK=field.balls.every(b=>b.state==='spent'||dynCompatible(field,b.type))&&field.balls[0].type===(c.entryType||0);
+  level=c.level;round=1;score=elapsed=0;initSectors();sector=c.sector;entry={type:c.entryType||0,rotation:c.rotation||null};evDiagnosticTune=Number.isFinite(c.tune)?c.tune:null;rbDiagnosticTune=c.rbTune?{rank:c.rank,tune:c.rbTune}:null;setup();state='running';const rank=field.evRank,target=field.evTargetEffort,difficulty=field.evDifficulty;const geometryOK=field.balls.every(b=>b.state==='spent'||dynCompatible(field,b.type))&&field.balls[0].type===(c.entryType||0);
   let attempts=[];learning={bad:{},lastReason:null};for(let a=0;a<options.attempts;a++){currentStrategy=options.solver?strategy(options.profile,a):null;let x=playSector(level,a,currentStrategy||options.profile);attempts.push(x);if(x.win)break;if(a+1<options.attempts){state='over';restart();transitionLeft=0}}
   out.push({...c,rank,target,difficulty,geometryOK,win:attempts.at(-1).win,first:attempts[0].win,attempts,time:Math.round(elapsed*100)/100});evDiagnosticTune=null;rbDiagnosticTune=null;
  }
