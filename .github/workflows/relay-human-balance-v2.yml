@@ -1,16 +1,24 @@
 name: RELAY Challenge 100 — human calibration v2
 on:
   workflow_dispatch:
+    inputs:
+      reuse_run:
+        description: 'Existing completed development/tuning run ID; empty = fresh simulation'
+        required: false
+        type: string
+        default: ''
   push:
     branches: [main]
     paths: ['.github/workflows/relay-human-balance-v2.yml']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: relay-human-balance-v2-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   development:
+    if: ${{ github.event_name != 'push' && inputs.reuse_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
@@ -49,6 +57,7 @@ jobs:
           path: development-summary.json
           if-no-files-found: error
   tune:
+    if: ${{ github.event_name != 'push' && inputs.reuse_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
@@ -75,18 +84,31 @@ jobs:
           if-no-files-found: error
   candidate:
     needs: [development-report, tune]
+    if: ${{ always() && !cancelled() && ((github.event_name == 'push' || inputs.reuse_run != '') || (needs.development-report.result == 'success' && needs.tune.result == 'success')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/download-artifact@v4
+      - name: Load fresh tuning reports
+        if: ${{ github.event_name != 'push' && inputs.reuse_run == '' }}
+        uses: actions/download-artifact@v4
         with:
           pattern: v2-tune-*
           path: reports
           merge-multiple: true
-      - run: node relay/tools/human-balance-v2.cjs merge relay-candidate.html tuning-plan.json geometry.json reports/tune-*.json
+      - name: Recover completed tuning reports without repeating tests
+        if: ${{ github.event_name == 'push' || inputs.reuse_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v2-tune-*
+          path: reports
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.reuse_run || '50535456015' }}
+      - name: Generate candidate from source and all tuning reports
+        run: node relay/tools/human-balance-v2.cjs merge relay/challenge100.html relay-candidate.html tuning-plan.json geometry.json reports/tune-*.json
       - uses: actions/upload-artifact@v4
         with:
           name: v2-candidate
