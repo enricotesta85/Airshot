@@ -1,0 +1,247 @@
+{
+  "plan": {
+    "433": {
+      "corridor": 35,
+      "hazards": -3,
+      "scenery": -2,
+      "radius": -3,
+      "motion": -4
+    },
+    "472": {
+      "corridor": 35,
+      "hazards": -3,
+      "scenery": -2,
+      "radius": -3,
+      "motion": -4
+    },
+    "557": {
+      "shape": 0
+    }
+  },
+  "holdoutSeeds": [
+    109,
+    163,
+    227
+  ],
+  "attempts": 8,
+  "rows": [
+    {
+      "rank": 433,
+      "level": 83,
+      "sector": 2,
+      "original": 121.55,
+      "candidate": 9.13,
+      "beforeWins": 3,
+      "afterWins": 3,
+      "originalSamples": [
+        {
+          "seed": 109,
+          "win": true,
+          "first": false,
+          "attempts": 3,
+          "effort": 82.92,
+          "winTime": 12.83,
+          "reason": "ok"
+        },
+        {
+          "seed": 163,
+          "win": true,
+          "first": false,
+          "attempts": 6,
+          "effort": 148.18,
+          "winTime": 14.58,
+          "reason": "ok"
+        },
+        {
+          "seed": 227,
+          "win": true,
+          "first": false,
+          "attempts": 6,
+          "effort": 121.55,
+          "winTime": 14.21,
+          "reason": "ok"
+        }
+      ],
+      "afterSamples": [
+        {
+          "seed": 109,
+          "win": true,
+          "first": true,
+          "attempts": 1,
+          "effort": 8.75,
+          "winTime": 8.75,
+          "reason": "ok"
+        },
+        {
+          "seed": 163,
+          "win": true,
+          "first": false,
+          "attempts": 2,
+          "effort": 24.27,
+          "winTime": 13.07,
+          "reason": "ok"
+        },
+        {
+          "seed": 227,
+          "win": true,
+          "first": true,
+          "attempts": 1,
+          "effort": 9.13,
+          "winTime": 9.13,
+          "reason": "ok"
+        }
+      ],
+      "tune": {
+        "corridor": 35,
+        "hazards": -3,
+        "scenery": -2,
+        "radius": -3,
+        "motion": -4
+      }
+    },
+    {
+      "rank": 472,
+      "level": 88,
+      "sector": 4,
+      "original": 304.93,
+      "candidate": 30.99,
+      "beforeWins": 1,
+      "afterWins": 3,
+      "originalSamples": [
+        {
+          "seed": 109,
+          "win": true,
+          "first": false,
+          "attempts": 6,
+          "effort": 204.57,
+          "winTime": 18.52,
+          "reason": "ok"
+        },
+        {
+          "seed": 163,
+          "win": false,
+          "first": false,
+          "attempts": 8,
+          "effort": 304.93,
+          "winTime": null,
+          "reason": "Tempo settore scaduto"
+        },
+        {
+          "seed": 227,
+          "win": false,
+          "first": false,
+          "attempts": 8,
+          "effort": 313.22,
+          "winTime": null,
+          "reason": "Tempo settore scaduto"
+        }
+      ],
+      "afterSamples": [
+        {
+          "seed": 109,
+          "win": true,
+          "first": false,
+          "attempts": 2,
+          "effort": 31.19,
+          "winTime": 14.03,
+          "reason": "ok"
+        },
+        {
+          "seed": 163,
+          "win": true,
+          "first": false,
+          "attempts": 2,
+          "effort": 30.99,
+          "winTime": 13.67,
+          "reason": "ok"
+        },
+        {
+          "seed": 227,
+          "win": true,
+          "first": true,
+          "attempts": 1,
+          "effort": 13.47,
+          "winTime": 13.47,
+          "reason": "ok"
+        }
+      ],
+      "tune": {
+        "corridor": 35,
+        "hazards": -3,
+        "scenery": -2,
+        "radius": -3,
+        "motion": -4
+      }
+    },
+    {
+      "rank": 557,
+      "level": 99,
+      "sector": 1,
+      "original": 139.84,
+      "candidate": 39.75,
+      "beforeWins": 0,
+      "afterWins": 3,
+      "originalSamples": [
+        {
+          "seed": 109,
+          "win": false,
+          "first": false,
+          "attempts": 8,
+          "effort": 139.84,
+          "winTime": null,
+          "reason": "Inseguitore"
+        },
+        {
+          "seed": 163,
+          "win": false,
+          "first": false,
+          "attempts": 8,
+          "effort": 155.7,
+          "winTime": null,
+          "reason": "Inseguitore"
+        },
+        {
+          "seed": 227,
+          "win": false,
+          "first": false,
+          "attempts": 8,
+          "effort": 138.97,
+          "winTime": null,
+          "reason": "Inseguitore"
+        }
+      ],
+      "afterSamples": [
+        {
+          "seed": 109,
+          "win": true,
+          "first": false,
+          "attempts": 2,
+          "effort": 39.75,
+          "winTime": 17.99,
+          "reason": "ok"
+        },
+        {
+          "seed": 163,
+          "win": true,
+          "first": false,
+          "attempts": 3,
+          "effort": 60.57,
+          "winTime": 19.47,
+          "reason": "ok"
+        },
+        {
+          "seed": 227,
+          "win": true,
+          "first": true,
+          "attempts": 1,
+          "effort": 17.42,
+          "winTime": 17.42,
+          "reason": "ok"
+        }
+      ],
+      "tune": {
+        "shape": 0
+      }
+    }
+  ]
+}
