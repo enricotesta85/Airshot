@@ -119,6 +119,7 @@ jobs:
           if-no-files-found: error
   holdout:
     needs: candidate
+    if: ${{ !cancelled() && needs.candidate.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
@@ -145,6 +146,7 @@ jobs:
           if-no-files-found: error
   oracle:
     needs: candidate
+    if: ${{ !cancelled() && needs.candidate.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
@@ -175,6 +177,7 @@ jobs:
           if-no-files-found: error
   validation-report:
     needs: [holdout, oracle]
+    if: ${{ !cancelled() && needs.holdout.result == 'success' && needs.oracle.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
