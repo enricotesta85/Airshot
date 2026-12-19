@@ -1,0 +1,406 @@
+{
+  "source": "2e3bae462a2529d14ad5c5b23ce47cd9bf8f05c3",
+  "method": "Exploratory field composition association; matching within 45 ranks, ±1 relay target, ±2 hazards; not direct causal effects; each marble presence includes potential last active to exit.",
+  "effects": [
+    {
+      "id": 85,
+      "name": "COMPRESSA",
+      "exposures": 9,
+      "matched": 9,
+      "medianEffortDifference": 28.349999999999994,
+      "firstFailureDifference": 0.5223371881214232
+    },
+    {
+      "id": 16,
+      "name": "GEMELLA",
+      "exposures": 2,
+      "matched": 1,
+      "medianEffortDifference": 17.025,
+      "firstFailureDifference": 0.8953488372093024
+    },
+    {
+      "id": 89,
+      "name": "OLOGRAFICA",
+      "exposures": 5,
+      "matched": 5,
+      "medianEffortDifference": 4.23,
+      "firstFailureDifference": 0.1783895666990705
+    },
+    {
+      "id": 53,
+      "name": "GLACIALE",
+      "exposures": 13,
+      "matched": 13,
+      "medianEffortDifference": 2.4000000000000004,
+      "firstFailureDifference": 0.2959886807686232
+    },
+    {
+      "id": 70,
+      "name": "ECO TEMPORALE",
+      "exposures": 4,
+      "matched": 4,
+      "medianEffortDifference": 2.3875,
+      "firstFailureDifference": 0.34659090909090906
+    },
+    {
+      "id": 37,
+      "name": "LAVA",
+      "exposures": 14,
+      "matched": 14,
+      "medianEffortDifference": 1.9925000000000002,
+      "firstFailureDifference": -0.08518375581680455
+    },
+    {
+      "id": 20,
+      "name": "TEMPORALE",
+      "exposures": 12,
+      "matched": 12,
+      "medianEffortDifference": 1.9299999999999997,
+      "firstFailureDifference": -0.08460410240796623
+    },
+    {
+      "id": 57,
+      "name": "ARCHITETTA",
+      "exposures": 7,
+      "matched": 7,
+      "medianEffortDifference": 1.6800000000000015,
+      "firstFailureDifference": -0.10831703821577758
+    },
+    {
+      "id": 42,
+      "name": "TORNADO",
+      "exposures": 5,
+      "matched": 5,
+      "medianEffortDifference": 1.5700000000000003,
+      "firstFailureDifference": 0.26178557729190643
+    },
+    {
+      "id": 4,
+      "name": "RUOTATA",
+      "exposures": 81,
+      "matched": 81,
+      "medianEffortDifference": 1.42,
+      "firstFailureDifference": 0.05849721131461882
+    },
+    {
+      "id": 11,
+      "name": "GHIACCIO",
+      "exposures": 97,
+      "matched": 97,
+      "medianEffortDifference": 0.9249999999999998,
+      "firstFailureDifference": 0.02412989229449762
+    },
+    {
+      "id": 58,
+      "name": "QUANTUM",
+      "exposures": 63,
+      "matched": 63,
+      "medianEffortDifference": 0.8800000000000008,
+      "firstFailureDifference": 0.032480225532172904
+    },
+    {
+      "id": 18,
+      "name": "CARICA",
+      "exposures": 86,
+      "matched": 86,
+      "medianEffortDifference": 0.6799999999999993,
+      "firstFailureDifference": 0.12186524934043987
+    },
+    {
+      "id": 31,
+      "name": "JET",
+      "exposures": 82,
+      "matched": 82,
+      "medianEffortDifference": 0.6599999999999993,
+      "firstFailureDifference": 0.04625772742649038
+    },
+    {
+      "id": 19,
+      "name": "COSTRUTTRICE",
+      "exposures": 15,
+      "matched": 15,
+      "medianEffortDifference": 0.5800000000000001,
+      "firstFailureDifference": -0.06906904477594636
+    },
+    {
+      "id": 8,
+      "name": "REPULSIVA",
+      "exposures": 9,
+      "matched": 9,
+      "medianEffortDifference": 0.5150000000000006,
+      "firstFailureDifference": 0.1817012834968453
+    },
+    {
+      "id": 7,
+      "name": "MAGNETICA",
+      "exposures": 12,
+      "matched": 12,
+      "medianEffortDifference": 0.3624999999999998,
+      "firstFailureDifference": 0.06598789265131526
+    },
+    {
+      "id": 2,
+      "name": "RAPIDA",
+      "exposures": 98,
+      "matched": 98,
+      "medianEffortDifference": 0.3599999999999999,
+      "firstFailureDifference": 0.06855463586286234
+    },
+    {
+      "id": 6,
+      "name": "SOGLIA",
+      "exposures": 82,
+      "matched": 82,
+      "medianEffortDifference": 0.34750000000000014,
+      "firstFailureDifference": 0.08342514092223229
+    },
+    {
+      "id": 32,
+      "name": "FRENO",
+      "exposures": 50,
+      "matched": 50,
+      "medianEffortDifference": 0.14749999999999996,
+      "firstFailureDifference": -0.045807753972263665
+    },
+    {
+      "id": 3,
+      "name": "PESANTE",
+      "exposures": 70,
+      "matched": 70,
+      "medianEffortDifference": 0.08999999999999986,
+      "firstFailureDifference": -0.03170492136569905
+    },
+    {
+      "id": 41,
+      "name": "SEMINATRICE",
+      "exposures": 5,
+      "matched": 5,
+      "medianEffortDifference": 0.02000000000000135,
+      "firstFailureDifference": -0.10448310210774703
+    },
+    {
+      "id": 5,
+      "name": "RIMBALZO",
+      "exposures": 51,
+      "matched": 51,
+      "medianEffortDifference": -0.015000000000000124,
+      "firstFailureDifference": -0.04549776245946474
+    },
+    {
+      "id": 10,
+      "name": "ESPLOSIVA",
+      "exposures": 14,
+      "matched": 14,
+      "medianEffortDifference": -0.03999999999999959,
+      "firstFailureDifference": 0.0003889227669106341
+    },
+    {
+      "id": 13,
+      "name": "VAMPIRO",
+      "exposures": 9,
+      "matched": 9,
+      "medianEffortDifference": -0.10000000000000053,
+      "firstFailureDifference": -0.10212262392384115
+    },
+    {
+      "id": 14,
+      "name": "GIGANTE",
+      "exposures": 1,
+      "matched": 1,
+      "medianEffortDifference": -0.1200000000000001,
+      "firstFailureDifference": 0
+    },
+    {
+      "id": 15,
+      "name": "MICRO",
+      "exposures": 49,
+      "matched": 49,
+      "medianEffortDifference": -0.1299999999999999,
+      "firstFailureDifference": -0.04512812746413841
+    },
+    {
+      "id": 33,
+      "name": "BINARIO",
+      "exposures": 65,
+      "matched": 65,
+      "medianEffortDifference": -0.17999999999999972,
+      "firstFailureDifference": -0.03741725674943207
+    },
+    {
+      "id": 23,
+      "name": "PULSANTE",
+      "exposures": 94,
+      "matched": 94,
+      "medianEffortDifference": -0.23000000000000043,
+      "firstFailureDifference": 0.02071411227590997
+    },
+    {
+      "id": 1,
+      "name": "INVERSA",
+      "exposures": 72,
+      "matched": 72,
+      "medianEffortDifference": -0.2575000000000003,
+      "firstFailureDifference": -0.004800196348592513
+    },
+    {
+      "id": 24,
+      "name": "DERIVA",
+      "exposures": 63,
+      "matched": 63,
+      "medianEffortDifference": -0.29499999999999993,
+      "firstFailureDifference": -0.10037920827670337
+    },
+    {
+      "id": 9,
+      "name": "FANTASMA",
+      "exposures": 10,
+      "matched": 10,
+      "medianEffortDifference": -0.34750000000000014,
+      "firstFailureDifference": -0.019235822220208608
+    },
+    {
+      "id": 47,
+      "name": "SCAMBIATRICE",
+      "exposures": 5,
+      "matched": 5,
+      "medianEffortDifference": -0.370000000000001,
+      "firstFailureDifference": -0.20804597701149427
+    },
+    {
+      "id": 61,
+      "name": "PORTATRICE",
+      "exposures": 11,
+      "matched": 11,
+      "medianEffortDifference": -0.40000000000000036,
+      "firstFailureDifference": -0.08237816607634948
+    },
+    {
+      "id": 17,
+      "name": "FRAGILE",
+      "exposures": 13,
+      "matched": 13,
+      "medianEffortDifference": -0.47999999999999865,
+      "firstFailureDifference": -0.06902790931518701
+    },
+    {
+      "id": 43,
+      "name": "BONIFICATRICE",
+      "exposures": 8,
+      "matched": 8,
+      "medianEffortDifference": -0.5625000000000009,
+      "firstFailureDifference": -0.12226063389550841
+    },
+    {
+      "id": 38,
+      "name": "COLLA",
+      "exposures": 11,
+      "matched": 11,
+      "medianEffortDifference": -0.7300000000000004,
+      "firstFailureDifference": -0.11406464399137706
+    },
+    {
+      "id": 21,
+      "name": "FENICE",
+      "exposures": 9,
+      "matched": 9,
+      "medianEffortDifference": -0.7400000000000002,
+      "firstFailureDifference": -0.0032285364678595885
+    },
+    {
+      "id": 48,
+      "name": "IPNOTICA",
+      "exposures": 6,
+      "matched": 6,
+      "medianEffortDifference": -0.7550000000000003,
+      "firstFailureDifference": -0.0945530341008658
+    },
+    {
+      "id": 67,
+      "name": "METRONOMO",
+      "exposures": 89,
+      "matched": 89,
+      "medianEffortDifference": -0.8399999999999999,
+      "firstFailureDifference": -0.09810958115688413
+    },
+    {
+      "id": 66,
+      "name": "CRONOBONUS",
+      "exposures": 7,
+      "matched": 7,
+      "medianEffortDifference": -1.1500000000000004,
+      "firstFailureDifference": -0.006133349841873985
+    },
+    {
+      "id": 51,
+      "name": "DEMOLITRICE",
+      "exposures": 16,
+      "matched": 16,
+      "medianEffortDifference": -1.1600000000000001,
+      "firstFailureDifference": -0.15445089590152314
+    },
+    {
+      "id": 86,
+      "name": "SCUDATA",
+      "exposures": 7,
+      "matched": 7,
+      "medianEffortDifference": -1.25,
+      "firstFailureDifference": -0.08513291650652643
+    },
+    {
+      "id": 12,
+      "name": "CAMALEONTE",
+      "exposures": 3,
+      "matched": 3,
+      "medianEffortDifference": -1.3200000000000003,
+      "firstFailureDifference": 0.09871794871794871
+    },
+    {
+      "id": 87,
+      "name": "RADAR",
+      "exposures": 7,
+      "matched": 7,
+      "medianEffortDifference": -1.5,
+      "firstFailureDifference": -0.06894593177974044
+    },
+    {
+      "id": 88,
+      "name": "LANTERNA",
+      "exposures": 5,
+      "matched": 5,
+      "medianEffortDifference": -1.7800000000000002,
+      "firstFailureDifference": 0.006896551724137928
+    },
+    {
+      "id": 28,
+      "name": "ORBITALE",
+      "exposures": 7,
+      "matched": 7,
+      "medianEffortDifference": -2.280000000000001,
+      "firstFailureDifference": 0.01419988298717924
+    },
+    {
+      "id": 49,
+      "name": "RIDUTTRICE",
+      "exposures": 8,
+      "matched": 8,
+      "medianEffortDifference": -3.0500000000000007,
+      "firstFailureDifference": -0.0016402649463117848
+    },
+    {
+      "id": 0,
+      "name": "NORMALE",
+      "exposures": 572,
+      "matched": 0,
+      "medianEffortDifference": null,
+      "firstFailureDifference": null
+    },
+    {
+      "id": 97,
+      "name": "DIMENSIONALE",
+      "exposures": 1,
+      "matched": 0,
+      "medianEffortDifference": null,
+      "firstFailureDifference": null
+    }
+  ]
+}
