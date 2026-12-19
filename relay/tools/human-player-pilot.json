@@ -1,0 +1,641 @@
+{
+  "source": "ea3224533b6da64752dc1d2d75dd6df075175e84",
+  "profileSeed": 11,
+  "cases": [
+    {
+      "level": 1,
+      "sector": 1,
+      "entryType": 0
+    },
+    {
+      "level": 10,
+      "sector": 1,
+      "entryType": 0
+    },
+    {
+      "level": 10,
+      "sector": 4,
+      "entryType": 0
+    },
+    {
+      "level": 39,
+      "sector": 1,
+      "entryType": 0
+    },
+    {
+      "level": 39,
+      "sector": 5,
+      "entryType": 0
+    },
+    {
+      "level": 100,
+      "sector": 1,
+      "entryType": 0
+    },
+    {
+      "level": 100,
+      "sector": 8,
+      "entryType": 0
+    }
+  ],
+  "survey": [
+    {
+      "profile": "novice",
+      "seed": 11,
+      "learning": false,
+      "levelsAttempted": 7,
+      "levelsCompleted": 0,
+      "sectorsAttempted": 7,
+      "sectorsCompleted": 0,
+      "first": 0,
+      "attempts": 21,
+      "seconds": 134.82,
+      "blocked": null,
+      "complete": false,
+      "reasons": {
+        "Biglia già utilizzata": 7,
+        "Inseguitore": 2,
+        "Ostacolo colpito": 12
+      },
+      "types": {
+        "0": {
+          "exposures": 21,
+          "failedAttempts": 21
+        },
+        "11": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "17": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "28": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "31": {
+          "exposures": 2,
+          "failedAttempts": 2
+        },
+        "32": {
+          "exposures": 4,
+          "failedAttempts": 4
+        },
+        "53": {
+          "exposures": 6,
+          "failedAttempts": 6
+        },
+        "58": {
+          "exposures": 2,
+          "failedAttempts": 2
+        },
+        "88": {
+          "exposures": 2,
+          "failedAttempts": 2
+        }
+      },
+      "sectors": [
+        {
+          "level": 1,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 15.86,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 10,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 37.38,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 10,
+          "sector": 4,
+          "win": false,
+          "attempts": 3,
+          "seconds": 6.08,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 39,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 37.16,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 39,
+          "sector": 5,
+          "win": false,
+          "attempts": 3,
+          "seconds": 15.74,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 100,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 12.59,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 100,
+          "sector": 8,
+          "win": false,
+          "attempts": 3,
+          "seconds": 10.01,
+          "reason": "Ostacolo colpito"
+        }
+      ]
+    },
+    {
+      "profile": "casual",
+      "seed": 11,
+      "learning": false,
+      "levelsAttempted": 7,
+      "levelsCompleted": 2,
+      "sectorsAttempted": 7,
+      "sectorsCompleted": 2,
+      "first": 1,
+      "attempts": 18,
+      "seconds": 106.13,
+      "blocked": null,
+      "complete": false,
+      "reasons": {
+        "Biglia già utilizzata": 4,
+        "Ostacolo colpito": 9,
+        "Inseguitore": 3
+      },
+      "types": {
+        "0": {
+          "exposures": 18,
+          "failedAttempts": 16
+        },
+        "4": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "28": {
+          "exposures": 4,
+          "failedAttempts": 4
+        },
+        "31": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "32": {
+          "exposures": 4,
+          "failedAttempts": 3
+        },
+        "53": {
+          "exposures": 5,
+          "failedAttempts": 4
+        },
+        "58": {
+          "exposures": 1,
+          "failedAttempts": 1
+        }
+      },
+      "sectors": [
+        {
+          "level": 1,
+          "sector": 1,
+          "win": true,
+          "attempts": 1,
+          "seconds": 6.09,
+          "reason": "ok"
+        },
+        {
+          "level": 10,
+          "sector": 1,
+          "win": true,
+          "attempts": 2,
+          "seconds": 23.25,
+          "reason": "ok"
+        },
+        {
+          "level": 10,
+          "sector": 4,
+          "win": false,
+          "attempts": 3,
+          "seconds": 5.01,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 39,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 18.77,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 39,
+          "sector": 5,
+          "win": false,
+          "attempts": 3,
+          "seconds": 5.7,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 100,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 11.33,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 100,
+          "sector": 8,
+          "win": false,
+          "attempts": 3,
+          "seconds": 35.98,
+          "reason": "Inseguitore"
+        }
+      ]
+    },
+    {
+      "profile": "medium",
+      "seed": 11,
+      "learning": false,
+      "levelsAttempted": 7,
+      "levelsCompleted": 2,
+      "sectorsAttempted": 7,
+      "sectorsCompleted": 2,
+      "first": 1,
+      "attempts": 19,
+      "seconds": 101.08,
+      "blocked": null,
+      "complete": false,
+      "reasons": {
+        "Biglia già utilizzata": 7,
+        "Ostacolo colpito": 7,
+        "Inseguitore": 3
+      },
+      "types": {
+        "0": {
+          "exposures": 19,
+          "failedAttempts": 17
+        },
+        "17": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "28": {
+          "exposures": 3,
+          "failedAttempts": 3
+        },
+        "31": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "32": {
+          "exposures": 3,
+          "failedAttempts": 2
+        },
+        "53": {
+          "exposures": 4,
+          "failedAttempts": 3
+        },
+        "88": {
+          "exposures": 3,
+          "failedAttempts": 3
+        }
+      },
+      "sectors": [
+        {
+          "level": 1,
+          "sector": 1,
+          "win": true,
+          "attempts": 3,
+          "seconds": 12.49,
+          "reason": "ok"
+        },
+        {
+          "level": 10,
+          "sector": 1,
+          "win": true,
+          "attempts": 1,
+          "seconds": 15.57,
+          "reason": "ok"
+        },
+        {
+          "level": 10,
+          "sector": 4,
+          "win": false,
+          "attempts": 3,
+          "seconds": 4.25,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 39,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 12.42,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 39,
+          "sector": 5,
+          "win": false,
+          "attempts": 3,
+          "seconds": 14.77,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 100,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 4.35,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 100,
+          "sector": 8,
+          "win": false,
+          "attempts": 3,
+          "seconds": 37.23,
+          "reason": "Inseguitore"
+        }
+      ]
+    },
+    {
+      "profile": "expert",
+      "seed": 11,
+      "learning": false,
+      "levelsAttempted": 7,
+      "levelsCompleted": 2,
+      "sectorsAttempted": 7,
+      "sectorsCompleted": 2,
+      "first": 1,
+      "attempts": 18,
+      "seconds": 117.53,
+      "blocked": null,
+      "complete": false,
+      "reasons": {
+        "Biglia già utilizzata": 8,
+        "Ostacolo colpito": 5,
+        "Inseguitore": 2,
+        "Laser colpito": 1
+      },
+      "types": {
+        "0": {
+          "exposures": 18,
+          "failedAttempts": 16
+        },
+        "4": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "5": {
+          "exposures": 2,
+          "failedAttempts": 2
+        },
+        "6": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "17": {
+          "exposures": 1,
+          "failedAttempts": 0
+        },
+        "28": {
+          "exposures": 3,
+          "failedAttempts": 3
+        },
+        "31": {
+          "exposures": 2,
+          "failedAttempts": 2
+        },
+        "32": {
+          "exposures": 5,
+          "failedAttempts": 4
+        },
+        "33": {
+          "exposures": 2,
+          "failedAttempts": 2
+        },
+        "38": {
+          "exposures": 3,
+          "failedAttempts": 3
+        },
+        "53": {
+          "exposures": 6,
+          "failedAttempts": 6
+        },
+        "58": {
+          "exposures": 2,
+          "failedAttempts": 2
+        },
+        "88": {
+          "exposures": 1,
+          "failedAttempts": 0
+        }
+      },
+      "sectors": [
+        {
+          "level": 1,
+          "sector": 1,
+          "win": true,
+          "attempts": 2,
+          "seconds": 6.93,
+          "reason": "ok"
+        },
+        {
+          "level": 10,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 27.68,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 10,
+          "sector": 4,
+          "win": false,
+          "attempts": 3,
+          "seconds": 26.25,
+          "reason": "Inseguitore"
+        },
+        {
+          "level": 39,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 27.18,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 39,
+          "sector": 5,
+          "win": true,
+          "attempts": 1,
+          "seconds": 8.93,
+          "reason": "ok"
+        },
+        {
+          "level": 100,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 4.35,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 100,
+          "sector": 8,
+          "win": false,
+          "attempts": 3,
+          "seconds": 16.21,
+          "reason": "Biglia già utilizzata"
+        }
+      ]
+    },
+    {
+      "profile": "elite",
+      "seed": 11,
+      "learning": false,
+      "levelsAttempted": 7,
+      "levelsCompleted": 3,
+      "sectorsAttempted": 7,
+      "sectorsCompleted": 3,
+      "first": 1,
+      "attempts": 17,
+      "seconds": 119.68,
+      "blocked": null,
+      "complete": false,
+      "reasons": {
+        "Biglia già utilizzata": 5,
+        "Ostacolo colpito": 7,
+        "Tempo settore scaduto": 2
+      },
+      "types": {
+        "0": {
+          "exposures": 17,
+          "failedAttempts": 14
+        },
+        "5": {
+          "exposures": 3,
+          "failedAttempts": 3
+        },
+        "6": {
+          "exposures": 2,
+          "failedAttempts": 2
+        },
+        "12": {
+          "exposures": 1,
+          "failedAttempts": 1
+        },
+        "17": {
+          "exposures": 1,
+          "failedAttempts": 0
+        },
+        "18": {
+          "exposures": 1,
+          "failedAttempts": 0
+        },
+        "28": {
+          "exposures": 3,
+          "failedAttempts": 3
+        },
+        "31": {
+          "exposures": 2,
+          "failedAttempts": 1
+        },
+        "32": {
+          "exposures": 6,
+          "failedAttempts": 6
+        },
+        "33": {
+          "exposures": 2,
+          "failedAttempts": 1
+        },
+        "38": {
+          "exposures": 3,
+          "failedAttempts": 3
+        },
+        "53": {
+          "exposures": 4,
+          "failedAttempts": 2
+        },
+        "58": {
+          "exposures": 2,
+          "failedAttempts": 1
+        },
+        "88": {
+          "exposures": 1,
+          "failedAttempts": 0
+        }
+      },
+      "sectors": [
+        {
+          "level": 1,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 3.8,
+          "reason": "Biglia già utilizzata"
+        },
+        {
+          "level": 10,
+          "sector": 1,
+          "win": true,
+          "attempts": 2,
+          "seconds": 17.39,
+          "reason": "ok"
+        },
+        {
+          "level": 10,
+          "sector": 4,
+          "win": false,
+          "attempts": 3,
+          "seconds": 42.06,
+          "reason": "Tempo settore scaduto"
+        },
+        {
+          "level": 39,
+          "sector": 1,
+          "win": true,
+          "attempts": 2,
+          "seconds": 25,
+          "reason": "ok"
+        },
+        {
+          "level": 39,
+          "sector": 5,
+          "win": true,
+          "attempts": 1,
+          "seconds": 7.32,
+          "reason": "ok"
+        },
+        {
+          "level": 100,
+          "sector": 1,
+          "win": false,
+          "attempts": 3,
+          "seconds": 4.22,
+          "reason": "Ostacolo colpito"
+        },
+        {
+          "level": 100,
+          "sector": 8,
+          "win": false,
+          "attempts": 3,
+          "seconds": 19.89,
+          "reason": "Ostacolo colpito"
+        }
+      ]
+    }
+  ],
+  "reproducible": true,
+  "limitations": "Synthetic player behavior; no empirical human calibration; late sectors may be too difficult for the policy."
+}
