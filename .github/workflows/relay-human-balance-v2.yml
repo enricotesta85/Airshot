@@ -1,0 +1,191 @@
+name: RELAY Challenge 100 — human calibration v2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/relay-human-balance-v2.yml']
+permissions:
+  contents: read
+concurrency:
+  group: relay-human-balance-v2-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        seed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node relay/tools/human-balance-v2.cjs survey relay/challenge100.html ${{ matrix.seed }} dev-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-dev-${{ matrix.seed }}
+          path: dev-${{ matrix.seed }}.json
+          if-no-files-found: error
+  development-report:
+    needs: development
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2-dev-*
+          path: reports
+          merge-multiple: true
+      - run: node relay/tools/human-balance-v2.cjs summary relay/challenge100.html dev development-summary.json reports/dev-*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-development-summary
+          path: development-summary.json
+          if-no-files-found: error
+  tune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Evaluate fixed candidates for each sector
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*24+1))
+          b=$((i*24+24))
+          if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/human-balance-v2.cjs tune relay/challenge100.html "$a" "$b" "tune-$i.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-tune-${{ matrix.shard }}
+          path: tune-${{ matrix.shard }}.json
+          if-no-files-found: error
+  candidate:
+    needs: [development-report, tune]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2-tune-*
+          path: reports
+          merge-multiple: true
+      - run: node relay/tools/human-balance-v2.cjs merge relay-candidate.html tuning-plan.json geometry.json reports/tune-*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-candidate
+          path: |
+            relay-candidate.html
+            tuning-plan.json
+            geometry.json
+          if-no-files-found: error
+  holdout:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        seed: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v2-candidate
+      - name: Paired independent validation on original and candidate
+        run: |
+          node relay/tools/human-balance-v2.cjs survey relay/challenge100.html ${{ matrix.seed }} hold-base-${{ matrix.seed }}.json
+          node relay/tools/human-balance-v2.cjs survey relay-candidate.html ${{ matrix.seed }} hold-candidate-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-hold-${{ matrix.seed }}
+          path: hold-*.json
+          if-no-files-found: error
+  oracle:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v2-candidate
+      - name: Super Elite solvability benchmark
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*24+1))
+          b=$((i*24+24))
+          if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/human-balance-v2.cjs oracle relay/challenge100.html "$a" "$b" "oracle-base-$i.json"
+          node relay/tools/human-balance-v2.cjs oracle relay-candidate.html "$a" "$b" "oracle-candidate-$i.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-oracle-${{ matrix.shard }}
+          path: oracle-*.json
+          if-no-files-found: error
+  validation-report:
+    needs: [holdout, oracle]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v2-candidate
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2-hold-*
+          path: reports
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v2-oracle-*
+          path: reports
+          merge-multiple: true
+      - name: Validate on players never used in tuning
+        run: |
+          node relay/tools/human-balance-v2.cjs summary relay/challenge100.html hold before.json reports/hold-base-*.json
+          node relay/tools/human-balance-v2.cjs summary relay-candidate.html hold after.json reports/hold-candidate-*.json
+          node relay/tools/human-balance-v2.cjs compare relay/challenge100.html before.json after.json geometry.json validation.json reports/oracle-*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-independent-validation
+          path: |
+            before.json
+            after.json
+            validation.json
+            tuning-plan.json
+            geometry.json
+          if-no-files-found: error
+      - name: Strict acceptance gate (no automatic deployment)
+        run: node -e "const r=require('./validation.json'); if(!r.accepted){console.error('Candidate not certified; original game unchanged');process.exit(2)}"
