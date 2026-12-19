@@ -1,0 +1,352 @@
+name: RELAY 8.3 — Precision calibration loop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/relay-precision83.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search-1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-validation
+          run-id: 50553959272
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Measure coarse variants on five fixed development seeds
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*24+1)); b=$((i*24+24)); if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/rebuilt-precision83.cjs sweep base/rebuilt-candidate.html previous/rebuilt-plus50.html previous/plus50-validation.json 1 "$a" "$b" "sweep-$i.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p83-r1-shard-${{ matrix.shard }}
+          path: sweep-${{ matrix.shard }}.json
+          if-no-files-found: error
+  merge-1:
+    needs: search-1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-validation
+          run-id: 50553959272
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p83-r1-shard-*
+          path: reports
+          merge-multiple: true
+      - name: Optimize all chronological transitions and audit all carry states
+        run: node --max-old-space-size=6144 relay/tools/rebuilt-precision83.cjs merge base/rebuilt-candidate.html previous/rebuilt-plus50.html previous/plus50-validation.json relay-precision83.html tuning-plan.json geometry.json pool.json reports/sweep-*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: precision83-round-1
+          path: |
+            relay-precision83.html
+            tuning-plan.json
+            geometry.json
+            pool.json
+          if-no-files-found: error
+  search-2:
+    needs: merge-1
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-validation
+          run-id: 50553959272
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-round-1
+          path: prior
+      - name: Measure fine variants on five fixed development seeds
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*24+1)); b=$((i*24+24)); if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/rebuilt-precision83.cjs sweep base/rebuilt-candidate.html previous/rebuilt-plus50.html previous/plus50-validation.json 2 "$a" "$b" "sweep-$i.json" prior/pool.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p83-r2-shard-${{ matrix.shard }}
+          path: sweep-${{ matrix.shard }}.json
+          if-no-files-found: error
+  merge-2:
+    needs: search-2
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-validation
+          run-id: 50553959272
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p83-r2-shard-*
+          path: reports
+          merge-multiple: true
+      - name: Optimize all chronological transitions and audit all carry states
+        run: node --max-old-space-size=6144 relay/tools/rebuilt-precision83.cjs merge base/rebuilt-candidate.html previous/rebuilt-plus50.html previous/plus50-validation.json relay-precision83.html tuning-plan.json geometry.json pool.json reports/sweep-*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: precision83-round-2
+          path: |
+            relay-precision83.html
+            tuning-plan.json
+            geometry.json
+            pool.json
+          if-no-files-found: error
+  search-3:
+    needs: merge-2
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-validation
+          run-id: 50553959272
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-round-2
+          path: prior
+      - name: Measure precision variants on five fixed development seeds
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*24+1)); b=$((i*24+24)); if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/rebuilt-precision83.cjs sweep base/rebuilt-candidate.html previous/rebuilt-plus50.html previous/plus50-validation.json 3 "$a" "$b" "sweep-$i.json" prior/pool.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p83-r3-shard-${{ matrix.shard }}
+          path: sweep-${{ matrix.shard }}.json
+          if-no-files-found: error
+  merge-3:
+    needs: search-3
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-validation
+          run-id: 50553959272
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p83-r3-shard-*
+          path: reports
+          merge-multiple: true
+      - name: Optimize all chronological transitions and audit all carry states
+        run: node --max-old-space-size=6144 relay/tools/rebuilt-precision83.cjs merge base/rebuilt-candidate.html previous/rebuilt-plus50.html previous/plus50-validation.json relay-precision83.html tuning-plan.json geometry.json pool.json reports/sweep-*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: precision83-round-3
+          path: |
+            relay-precision83.html
+            tuning-plan.json
+            geometry.json
+            pool.json
+          if-no-files-found: error
+  holdout:
+    needs: merge-3
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-validation
+          run-id: 50553959272
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-round-3
+          path: candidate
+      - name: Paired independent comparison on seven unused seeds
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*24+1)); b=$((i*24+24)); if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/rebuilt-precision83.cjs validate base/rebuilt-candidate.html previous/rebuilt-plus50.html previous/plus50-validation.json candidate/relay-precision83.html "$a" "$b" "hold-$i.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p83-hold-${{ matrix.shard }}
+          path: hold-${{ matrix.shard }}.json
+          if-no-files-found: error
+  careers:
+    needs: merge-3
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1301,1601,1901]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-round-3
+          path: candidate
+      - name: Sequential career with fixed medium skill and unlimited retries
+        env:
+          SEED: ${{ matrix.seed }}
+        run: node -e "const fs=require('fs'),s=require('./relay/tools/rebuilt-medium.cjs');const seed=Number(process.env.SEED),r=s.simulate(fs.readFileSync('candidate/relay-precision83.html','utf8'),{profile:'medium',seedOffset:seed,wallBudgetMs:900000,limit:70});const summary=s.progression(r);fs.writeFileSync('career-'+seed+'.json',JSON.stringify({seed,report:r,summary}));console.log(JSON.stringify({...summary,sectorsDetail:undefined},null,2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p83-career-${{ matrix.seed }}
+          path: career-${{ matrix.seed }}.json
+          if-no-files-found: error
+  report:
+    needs: [holdout, careers]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: plus50-validation
+          run-id: 50553959272
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-round-3
+          path: candidate
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p83-hold-*
+          path: reports
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p83-career-*
+          path: careers
+          merge-multiple: true
+      - name: Verify the full independent sample and all release requirements
+        run: |
+          node relay/tools/rebuilt-precision83.cjs report base/rebuilt-candidate.html previous/rebuilt-plus50.html previous/plus50-validation.json precision83-validation.json reports/hold-*.json
+          node -e "const fs=require('fs'),r=require('./precision83-validation.json');const careers=fs.readdirSync('careers').map(p=>JSON.parse(fs.readFileSync('careers/'+p)));r.careers=careers.map(x=>({seed:x.seed,...x.summary,sectorsDetail:undefined}));r.fullCareers=careers.length===3&&careers.every(x=>x.report.complete);r.certified=r.after.harderLevels===100&&r.after.levelInversions===0&&r.after.sectorInversions===0&&Math.abs(r.level100Change-50)<=5&&r.fullCareers&&r.winsAfter===r.runs;fs.writeFileSync('precision83-validation.json',JSON.stringify(r,null,2));console.log(JSON.stringify({certified:r.certified,fullCareers:r.fullCareers,level100Change:r.level100Change,referenceChange:r.referenceChange,careers:r.careers},null,2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: precision83-final-validation
+          path: |
+            precision83-validation.json
+            candidate/relay-precision83.html
+            candidate/tuning-plan.json
+            candidate/geometry.json
+            careers/
+          if-no-files-found: error
+      - name: No automatic release if any constraint remains unsatisfied
+        run: node -e "if(!require('./precision83-validation.json').certified){console.error('Candidate not certified; original game unchanged');process.exit(2)}"
