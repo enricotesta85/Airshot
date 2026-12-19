@@ -150,7 +150,7 @@ function humanAgent(options){
  const levelList=cases?cases.map(c=>c.level):Array.from({length:Math.min(max,limitLevels)},(_,i)=>i+1);
  for(let index=0;index<levelList.length;index++){
   const l=levelList[index],c=cases?.[index];level=l;round=1;score=elapsed=0;initSectors();
-  if(c){sector=c.sector;entry={type:c.entryType||0,rotation:null}}
+  evDiagnosticTune=c&&Number.isFinite(c.tune)?c.tune:null;if(c){sector=c.sector;entry={type:c.entryType||0,rotation:null}}
   setup();state='running';let count=0,rows=[],initial=sector;
   const last=c?initial:sectorCount;
   for(let k=initial;k<=last;k++){
