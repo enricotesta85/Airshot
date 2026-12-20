@@ -1160,7 +1160,7 @@ function flowField(l,s,count,type=0,variant=0){
  const stage=Math.floor((L-1)/10),intensity=clamp(p+(s-1)*.025-(breath?.065:0)+(boss?.04:0),0,1);
  const pool=FLOW_ROSTER.filter(([t,u])=>u<=L).map(x=>x[0]);
  const theme=L>=81?pool[1+((L+s*3)%(pool.length-1))]:FLOW_ROSTER[Math.min(FLOW_ROSTER.length-1,Math.max(0,pool.length-1))][0];
- const pattern=L===100?['archi','porte','caccia','slalom'][s-1]||'slalom':L<=3?'linea':lesson?'onda':boss?(L<30?'slalom':L<60?'porte':L<80?'caccia':'slalom'):L<10?['linea','onda'][(L+s)%2]:L<25?['onda','slalom','archi'][(L+s)%3]:L<45?['slalom','archi','corsie','porte'][(L+s)%4]:L<70?['onda','corsie','porte','caccia','archi'][(L+s)%5]:['slalom','archi','corsie','porte','caccia','ritorno'][(L+s)%6];
+ const pattern=L===100?['archi','porte','caccia','slalom'][s-1]||'slalom':L<=3?'linea':lesson?'onda':boss?(L<30?'slalom':L<60?'porte':L<80?'caccia':'slalom'):L<10?['linea','onda'][(L+s)%2]:L<25?['onda','slalom','archi'][(L+s)%3]:L<45?['slalom','archi','corsie','porte'][(L+s)%4]:L<70?(L<55?['slalom','corsie','porte','caccia','archi'][(L+s)%5]:['slalom','corsie','porte','caccia','archi','ritorno'][(L+s)%6]):['slalom','archi','corsie','porte','caccia','ritorno'][(L+s)%6];
  let n=clamp(2+Math.floor((L-1)/22)+(boss?1:0)-(breath?1:0),2,7);
  if(lesson)n=Math.min(n,4);
  const span=L<=3?0:Math.min(123,17+102*intensity+(boss?8:0));
@@ -1255,7 +1255,7 @@ function flowField(l,s,count,type=0,variant=0){
  f.rule=L>=18&&(pattern==='slalom'||pattern==='porte'||boss)?'sequence':'none';
  f.dynMode=f.rule==='sequence'?'precision':pattern==='caccia'?'chase':'none';
  f.motionScale=.65+1.00*p;f.dynBaseMotion=f.motionScale;f.chaseScale=.55+.28*p;
- const length=dynRoute(f);f.target=Math.max(5,Math.round((length/125+n*.65+2)*(1.43-.22*p)+(boss?2:0)));
+ const length=dynRoute(f);f.target=Math.max(5,Math.round(length/112+n*.38+1.2+f.hazards.length*.15+f.walls.length*.3+(pattern==='caccia'?.65:0)+(boss?.8:0)));
  // Career never times out: speed is rewarded by medals, not punitive restarts.
  f.evDeadline=Infinity;f.timeLimit=Infinity;
  return f;
