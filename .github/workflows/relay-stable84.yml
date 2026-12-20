@@ -1,0 +1,242 @@
+name: RELAY 8.4 — Stability-first paired calibration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/relay-stable84.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: relay-stable84
+  cancel-in-progress: false
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-final-validation
+          run-id: 50555671028
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-round-3
+          run-id: 50555671028
+          github-token: ${{ github.token }}
+          path: pool
+      - name: Screen previous and new safer geometries on seven seeds
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*16+1)); b=$((i*16+16)); if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/rebuilt-stable84.cjs screen base/rebuilt-candidate.html previous/candidate/relay-precision83.html previous/precision83-validation.json pool/pool.json "$a" "$b" "screen-$i.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stable84-screen-${{ matrix.shard }}
+          path: screen-${{ matrix.shard }}.json
+          if-no-files-found: error
+  refine:
+    needs: screen
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-final-validation
+          run-id: 50555671028
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: stable84-screen-${{ matrix.shard }}
+      - name: Refine geometry with 21 total paired development seeds
+        run: node relay/tools/rebuilt-stable84.cjs refine base/rebuilt-candidate.html previous/candidate/relay-precision83.html previous/precision83-validation.json screen-${{ matrix.shard }}.json refine-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stable84-refine-${{ matrix.shard }}
+          path: refine-${{ matrix.shard }}.json
+          if-no-files-found: error
+  merge:
+    needs: refine
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-final-validation
+          run-id: 50555671028
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stable84-refine-*
+          path: reports
+          merge-multiple: true
+      - name: Select robust chronological configurations and audit checkpoints
+        run: node --max-old-space-size=6144 relay/tools/rebuilt-stable84.cjs merge base/rebuilt-candidate.html previous/candidate/relay-precision83.html previous/precision83-validation.json relay-stable84.html tuning-plan.json geometry.json reports/refine-*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stable84-candidate
+          path: |
+            relay-stable84.html
+            tuning-plan.json
+            geometry.json
+          if-no-files-found: error
+  holdout:
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-final-validation
+          run-id: 50555671028
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: stable84-candidate
+          path: candidate
+      - name: Compare both versions on fifteen independent seeds
+        run: |
+          i=${{ matrix.shard }}
+          a=$((i*16+1)); b=$((i*16+16)); if [ "$b" -gt 572 ]; then b=572; fi
+          node relay/tools/rebuilt-stable84.cjs validate base/rebuilt-candidate.html previous/candidate/relay-precision83.html previous/precision83-validation.json candidate/relay-stable84.html "$a" "$b" "hold-$i.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stable84-hold-${{ matrix.shard }}
+          path: hold-${{ matrix.shard }}.json
+          if-no-files-found: error
+  careers:
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [4507,5252,5997]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: stable84-candidate
+          path: candidate
+      - name: Full sequential medium career, uncapped retries
+        env:
+          SEED: ${{ matrix.seed }}
+        run: node -e "const fs=require('fs'),s=require('./relay/tools/rebuilt-medium.cjs');const seed=Number(process.env.SEED),r=s.simulate(fs.readFileSync('candidate/relay-stable84.html','utf8'),{profile:'medium',seedOffset:seed,wallBudgetMs:900000,limit:70});const summary=s.progression(r);fs.writeFileSync('career-'+seed+'.json',JSON.stringify({seed,report:r,summary}));console.log(JSON.stringify({...summary,sectorsDetail:undefined},null,2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stable84-career-${{ matrix.seed }}
+          path: career-${{ matrix.seed }}.json
+          if-no-files-found: error
+  report:
+    needs: [holdout, careers]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rb-linear-validation
+          run-id: 50552004030
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: precision83-final-validation
+          run-id: 50555671028
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: stable84-candidate
+          path: candidate
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stable84-hold-*
+          path: reports
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stable84-career-*
+          path: careers
+          merge-multiple: true
+      - name: Verify all independent measurements and release constraints
+        run: |
+          node relay/tools/rebuilt-stable84.cjs report base/rebuilt-candidate.html previous/candidate/relay-precision83.html previous/precision83-validation.json stable84-validation.json reports/hold-*.json
+          node -e "const fs=require('fs'),r=require('./stable84-validation.json');const careers=fs.readdirSync('careers').map(p=>JSON.parse(fs.readFileSync('careers/'+p)));r.careers=careers.map(x=>({seed:x.seed,...x.summary,sectorsDetail:undefined}));r.fullCareers=careers.length===3&&careers.every(x=>x.report.complete);r.certified=r.after.harderLevels===100&&r.after.levelInversions===0&&r.after.sectorInversions===0&&Math.abs(r.level100Change-50)<=5&&r.fullCareers&&r.winsAfter===r.runs;fs.writeFileSync('stable84-validation.json',JSON.stringify(r,null,2));console.log(JSON.stringify({certified:r.certified,fullCareers:r.fullCareers,level100Change:r.level100Change,careers:r.careers},null,2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stable84-final-validation
+          path: |
+            stable84-validation.json
+            candidate/relay-stable84.html
+            candidate/tuning-plan.json
+            candidate/geometry.json
+            careers/
+          if-no-files-found: error
+      - name: Enforce release criteria
+        run: node -e "if(!require('./stable84-validation.json').certified){console.error('Candidate not certified; original unchanged');process.exit(2)}"
