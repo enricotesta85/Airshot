@@ -1290,10 +1290,10 @@ function step(dt){
  let response=6.2,brake=7.5,cap=340;
  let t=evMoveType(typ,activeAge,active);if(t===12)t=[0,1,2,4,11][Math.floor(activeAge/5)%5];
  switch(t){case 1:x=-x;y=-y;break;case 2:response=7.5;cap=460;break;case 3:response=2.7;brake=2.6;cap=300;break;case 4:[x,y]=[-y,x];break;case 5:response=4.5;brake=4.2;cap=370;break;case 6:if(Math.hypot(x,y)<.32)x=y=0;break;case 11:response=2.2;brake=.7;cap=375;break;case 14:response=3.4;cap=260;break;case 15:response=8;cap=370;break;case 18:{let a=Math.atan2(y,x);if(Math.hypot(x,y)>.3&&heading!==null&&Math.cos(a-heading)>.94)charge=Math.min(1,charge+dt*.65);else charge=Math.max(0,charge-dt*2);heading=a;cap+=charge*145;break}}
- if(t>=22){const q=challengeParams(t,activeAge,active),u=x*q.sx,v=y*q.sy,c=Math.cos(q.angle),sn=Math.sin(q.angle);x=u*c-v*sn+q.dx;y=u*sn+v*c+q.dy;cap=q.cap;response=q.response;brake=q.brake;}
- ({x,y}=evInput(x,y,dt));if(field.evGlobal==='mud')cap*=.75;if(field.evGlobal==='ice'){response*=.7;brake*=.35;}
- if(rule==='gravity'){let a=Math.floor(roundElapsed/9)%4*Math.PI/2;[x,y]=[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
- for(const z of field.zones){if(!evZoneActive(z)||dist(z,active)>z.r)continue;let k=z.kind||'gravity';if((['lava','seed','echo'].includes(k)&&z.owner!==typ||k==='fragile'&&z.dynTriggered&&roundElapsed>=z.dynTriggered&&z.dynOwner!==active)&&phasePower<=0){if(fail('Scia pericolosa'))return;}if(typ===82){ev.zone=k;ev.zoneUntil=roundElapsed+3;}if(k==='chaos')k=['ice','mud','boost','gravity'][Math.floor(roundElapsed/4)%4];if(k==='ice'){response*=.6;brake*=.22}else if(k==='mud')cap*=.52;else if(k==='boost')cap*=1.32;else if(k==='gravity')[x,y]=[y,-x];else if(k==='wind')x+=.32;else if(k==='belt')y-=.36;else if(k==='orbit'){x+=(z.y-active.y)/z.r*.5;y-=(z.x-active.x)/z.r*.5}}
+ if(t>=22){const q=challengeParams(t,activeAge,active),u=x*q.sx,v=y*q.sy,c=Math.cos(q.angle),sn=Math.sin(q.angle);x=u*c-v*sn+q.dx;y=u*sn+v*c+q.dy;cap=q.cap;response=q.response;brake=q.brake;if(R200_N(typ)&&ev?.rPower>0){cap+=Math.min(100,ev.rPower*70);response+=ev.rPower*1.5;}}
+ ({x,y}=evInput(x,y,dt));if(R200_N(typ)!==79){if(field.evGlobal==='mud')cap*=.75;if(field.evGlobal==='ice'){response*=.7;brake*=.35;}}
+ if(rule==='gravity'&&R200_N(typ)!==79){let a=Math.floor(roundElapsed/9)%4*Math.PI/2;[x,y]=[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
+ for(const z of field.zones){if(!evZoneActive(z)||dist(z,active)>z.r)continue;let k=z.kind||'gravity';if((['lava','seed','echo'].includes(k)&&z.owner!==typ||k==='fragile'&&z.dynTriggered&&roundElapsed>=z.dynTriggered&&z.dynOwner!==active)&&phasePower<=0){if(fail('Scia pericolosa'))return;}if(typ===82){ev.zone=k;ev.zoneUntil=roundElapsed+3;}if(R200_N(typ)===79)continue;if(k==='chaos')k=['ice','mud','boost','gravity'][Math.floor(roundElapsed/4)%4];if(k==='ice'){response*=.6;brake*=.22}else if(k==='mud')cap*=.52;else if(k==='boost')cap*=1.32;else if(k==='gravity')[x,y]=[y,-x];else if(k==='wind')x+=.32;else if(k==='belt')y-=.36;else if(k==='orbit'){x+=(z.y-active.y)/z.r*.5;y-=(z.x-active.x)/z.r*.5}}
  if(typ===94&&field.zones.some(z=>evZoneActive(z)&&dist(z,active)<z.r)){let k=Math.min(.40,activeAge*.04);response*=1-k;cap*=1+k*.5;brake*=1-k*.7;}
  if(typ===82&&ev.zoneUntil>roundElapsed){if(ev.zone==='ice')brake*=.5;if(ev.zone==='mud')cap*=.8;if(ev.zone==='boost')cap*=1.15;if(ev.zone==='gravity')[x,y]=[y,-x]}
  const force=evolutionForce(active);x+=force.x;y+=force.y;
@@ -1305,18 +1305,18 @@ function step(dt){
  evBoundary(px,py);
  let inset=rule==='collapse'?Math.min(24,Math.max(0,roundElapsed-12)*.45):0,bounce=t===5?-.85:0;
  if(active.x<r+inset||active.x>W-r-inset){if((typ===17||R200_N(typ)===45)&&Math.abs(vx)>165&&fail('Biglia fragile rotta'))return;if(Math.abs(vx)>12)wallHits++;active.x=clamp(active.x,r+inset,W-r-inset);vx*=bounce}
- if(active.y<r+inset||active.y>H-r-inset){if(typ===17&&Math.abs(vy)>165&&fail('Biglia fragile rotta'))return;if(Math.abs(vy)>12)wallHits++;active.y=clamp(active.y,r+inset,H-r-inset);vy*=bounce}
+ if(active.y<r+inset||active.y>H-r-inset){if((typ===17||R200_N(typ)===45)&&Math.abs(vy)>165&&fail('Biglia fragile rotta'))return;if(Math.abs(vy)>12)wallHits++;active.y=clamp(active.y,r+inset,H-r-inset);vy*=bounce}
  for(const w of field.walls){if(w.removed||w.evDimensionOff||w.evOffUntil>roundElapsed||w.kind==='laser'&&field.evLaserUntil>roundElapsed||w.kind==='gate'&&switched||w.kind==='laser'&&Math.sin(roundElapsed*2)<0||w.kind==='oneway'&&vy<0)continue;if(!wallCollision(active,w))continue;if(evWallContact(w,speed))continue;if(w.kind==='break'&&speed>190){w.removed=true;burst(active.x,active.y,'#f9d27b');continue}if(w.kind==='laser'&&phasePower<=0){if(fail('Laser colpito'))return}else{active.x=px;active.y=py;vx=vy=0;wallHits++}}
  let dx=active.x-px,dy=active.y-py;distanceTravel+=Math.hypot(dx,dy);rollMarble(active,dx,dy);evAfterMove(px,py,dt);if(evClones(active).some(q=>field.walls.some(w=>!w.removed&&!w.evDimensionOff&&!(w.evOffUntil>roundElapsed)&&!(w.kind==='gate'&&switched)&&!(w.kind==='laser'&&(field.evLaserUntil>roundElapsed||Math.sin(roundElapsed*2)<0))&&wallCollision(q,w)))&&phasePower<=0){if(fail('Triade: barriera colpita'))return;}
  if((mode!=='training'||trainingVariant!=='free')&&typ===19&&distanceTravel>0&&Math.floor(distanceTravel/65)>Math.floor((distanceTravel-Math.hypot(dx,dy))/65)&&field.walls.length<18){let wx=px-(vx/(speed||1))*30,wy=py-(vy/(speed||1))*30;if(field.balls.every(b=>b===active||Math.hypot(wx-b.x,wy-b.y)>b.r+25)&&wy>70&&wy<490&&wx>20&&wx<340)field.walls.push({x:wx-12,y:wy-3,w:24,h:6,kind:'solid',dynBuilt:true})}
  if(rule==='perfect'&&collected>0){still=speed<15?still+dt:0;if(still>2.8){finish(false,'Staffetta interrotta');return}}
- field.hazards=field.hazards.filter(h=>!h.evDestroyed);for(const h of field.hazards){if(h.evDimensionOff){h.visible=false;continue}if(!freeze&&!(h.evFrozenUntil>roundElapsed)){h.evMotionTime=(h.evMotionTime||0)+dt*(field.motionScale||1)*(typ===94?1+Math.min(.7,activeAge*.08):1);if(h.kind==='moving')h.x=h.ox+(h.dynAmp||22)*Math.sin(h.evMotionTime*1.6+h.phase);if(h.kind==='mirror'){h.x=h.ox+clamp((W/2-active.x)*.18,-22,22);h.y=h.oy+clamp((H/2-active.y)*.10,-22,22)}if(h.kind==='rotating'){h.x=h.ox+(h.dynAmp||22)*Math.cos(h.evMotionTime*1.4+h.phase);h.y=h.oy+(h.dynAmp||22)*Math.sin(h.evMotionTime*1.4+h.phase)}h.visible=typ===87||h.kind!=='blink'||Math.sin(roundElapsed*2+h.phase)>-.2}if(h.visible&&phasePower<=0&&(dist(h,active)<r+h.r||typ===16&&dist(h,twinPoint())<r+h.r||evClones(active).some(q=>dist(h,q)<q.r+h.r))){if(evHazardContact(h,speed))continue;if(fail('Ostacolo colpito'))return}}
+ field.hazards=field.hazards.filter(h=>!h.evDestroyed);for(const h of field.hazards){if(h.evDimensionOff){h.visible=false;continue}if(!freeze&&!(h.evFrozenUntil>roundElapsed)){h.evMotionTime=(h.evMotionTime||0)+dt*(field.motionScale||1)*(typ===94?1+Math.min(.7,activeAge*.08):1);if(h.kind==='moving')h.x=h.ox+(h.dynAmp||22)*Math.sin(h.evMotionTime*1.6+h.phase);if(h.kind==='mirror'){h.x=h.ox+clamp((W/2-active.x)*.18,-22,22);h.y=h.oy+clamp((H/2-active.y)*.10,-22,22)}if(h.kind==='rotating'){h.x=h.ox+(h.dynAmp||22)*Math.cos(h.evMotionTime*1.4+h.phase);h.y=h.oy+(h.dynAmp||22)*Math.sin(h.evMotionTime*1.4+h.phase)}h.visible=typ===87||h.kind!=='blink'||Math.sin(roundElapsed*2+h.phase)>-.2}if(h.visible&&phasePower<=0&&(r200Hit(active,h)||typ===16&&dist(h,twinPoint())<r+h.r||evClones(active).some(q=>dist(h,q)<q.r+h.r))){if(evHazardContact(h,speed))continue;if(fail('Ostacolo colpito'))return}}
  if(field.hunter){let h=field.hunter,d=dist(h,active),decoy=field.evDecoy&&field.evDecoy.until>roundElapsed?field.evDecoy:active,hd=dist(h,decoy)||1;if(d>0&&!freeze&&!h.dynPaused&&roundElapsed>3){const speed=(field.boss?40+field.wi*.65:26+field.stage*1.4)*(field.chaseScale||1);const repel=field.zones.some(z=>z.kind==='sentinel'&&evZoneActive(z)&&dist(z,h)<z.r)?-1:1;h.x=clamp(h.x+(decoy.x-h.x)/hd*dt*speed*repel,h.r,W-h.r);h.y=clamp(h.y+(decoy.y-h.y)/hd*dt*speed*repel,h.r,H-h.r)}if(!h.dynPaused&&roundElapsed>3&&d<r+h.r&&phasePower<=0&&fail('Inseguitore'))return}
  if(field.switcher&&dist(field.switcher,active)<r+field.switcher.r)switched=true;
  for(const c of field.checkpoints||[]){if(!c.done&&collected>=c.after&&(!c.rbExtra||!field.checkpoints.some(q=>q.rbExtra&&!q.done&&q.rbOrder<c.rbOrder))&&dist(c,active)<r+c.r){c.done=true;burst(c.x,c.y,'#62f6ba');navigator.vibrate?.(12)}}
  if(rule==='contagion')for(const b of field.balls)if(b.state==='spent')b.r=Math.min(Math.max(20.25,marbleRadius(b.type)),b.r+dt*.73125);
  if(grace&&dist(grace,active)>r+grace.r+4)grace=null;
- for(const b of field.balls){if(b===active||dist(b,active)>=r+b.r)continue;
+ for(const b of field.balls){if(b===active||!r200Hit(active,b))continue;
   if(b.state==='spent'){
    if(typ===9||b.type===9||R200_N(typ)===82||R200_N(b.type)===82||b.r200Innocent||phasePower>0)continue;
    if((typ===21||R200_N(typ)===81)&&!revived&&b!==grace){transfer(b);break}
@@ -1417,7 +1417,7 @@ for(let p of field.portals){circle(p.x,p.y,p.r,'#9b69e522','#ad7aff',2);circle(p
 for(let h of field.hazards){if(h.evDestroyed)continue;ctx.globalAlpha=h.visible?1:.18;circle(h.x,h.y,h.r,'#080a10','#ed4766',1.8);ctx.strokeStyle='#ed4766';ctx.beginPath();ctx.moveTo(h.x-4,h.y-4);ctx.lineTo(h.x+4,h.y+4);ctx.moveTo(h.x+4,h.y-4);ctx.lineTo(h.x-4,h.y+4);ctx.stroke();ctx.globalAlpha=1;if(active.type===87&&h.kind!=='fixed')circle(h.ox,h.oy,22,null,'#7eff8870',1)}
 for(const p of ev?.points.slice(ev.point)||[]){circle(p.x,p.y,p.r,'#9b69e522','#ad7aff',2)}if(ev?.guide&&ev.guide.state==='idle')circle(ev.guide.x,ev.guide.y,ev.guide.r+8,null,'#ffd700',2);for(const p of evClones(active))circle(p.x,p.y,p.r,'#e79dff33','#e79dff',2);if(field.evDecoy&&field.evDecoy.until>roundElapsed)circle(field.evDecoy.x,field.evDecoy.y,14,'#b2f5ff33','#b2f5ff');
 trail.forEach((p,i)=>{ctx.globalAlpha=(i/trail.length)*.22;circle(p.x,p.y,2+i/trail.length*5,TYPES[active.type].c)});ctx.globalAlpha=1;
-for(let b of field.balls)drawMarble(b);dynDraw();if(field.rule==='dark'||field.dynDark||active.type===96){let rr=active.type===88?275:active.type===96?Math.max(75,175-activeAge*9):field.stage<4?180:145;let g=ctx.createRadialGradient(active.x,active.y,35,active.x,active.y,rr);g.addColorStop(0,'#080e1a00');g.addColorStop(1,'#080e1af4');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+for(let b of field.balls)drawMarble(b);dynDraw();if(field.rule==='dark'||field.dynDark||active.type===96||R200_N(active.type)===137){let rr=active.type===88||R200_N(active.type)===136?275:active.type===96||R200_N(active.type)===137?Math.max(75,175-activeAge*9):field.stage<4?180:145;let g=ctx.createRadialGradient(active.x,active.y,35,active.x,active.y,rr);g.addColorStop(0,'#080e1a00');g.addColorStop(1,'#080e1af4');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
 for(let p of particles){ctx.globalAlpha=clamp(p.life/.45,0,1);circle(p.x,p.y,2,p.c)}ctx.globalAlpha=1;if(pointer&&inputMode==='touch'){let x=(pointer.x-canvas.getBoundingClientRect().left-v.x)/v.scale,y=(pointer.y-canvas.getBoundingClientRect().top-v.y)/v.scale;circle(x,y,30,null,'#91d8f975',1);circle(x+joystick.x*25,y+joystick.y*25,8,'#91d8f975')}}
 let hudClock=0;function loop(t){let dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(state==='running'&&inputMode==='sensor'&&lastSensor&&performance.now()-lastSensor>2500){state='sensorWait';sensorError('Il sensore non invia più dati. Riattivalo o passa al touch.')}if(state==='running'){acc+=dt;while(acc>=1/120){step(1/120);acc-=1/120;if(state!=='running')break}}if(field){if(!canvas.width||!canvas.height)resize();draw()}hudClock+=dt;if(hudClock>.12){hudClock=0;if(field){updateHUD();setStatus()}}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 function pause(){if(state!=='running')return;state='paused';clearPointer();persistCheckpoint();let buttons=[['RIPRENDI',begin]];if(!powerUsed&&['career','zen','lab'].includes(mode))buttons.push(['AIUTO · '+POWERS[powerIndex],()=>{begin();usePower()}]);buttons.push([mode==='training'?'RESET CAMPO':sectorMode()?'RIPROVA SETTORE':'RIGIOCA',restart]);if(mode==='training')buttons.push(['CAMBIA BIGLIA',trainingMenu]);if(sectorMode())buttons.push(['DALL’INIZIO',()=>start(mode,level,true)]);buttons.push(['MENU',home]);dialog('PAUSA','Riprendi quando vuoi.',buttons)}
@@ -1460,6 +1460,8 @@ const R200_CATALOG=R200_ROWS.map(([n,name,desc])=>({id:R200_ID(n),n,name:name.to
 R200_CATALOG.forEach(t=>{TYPES[t.id]=t;DYN_SET.add(t.id)});
 DYN_TYPES.splice(0,DYN_TYPES.length,...R200_CATALOG);
 DYN_PUBLIC.splice(0,DYN_PUBLIC.length,...R200_CATALOG.map(t=>t.id));
+const r200OldWallCollision=wallCollision;
+wallCollision=function(b,w){if(R200_N(b.type)===57){let r=b.r*.82;return b.x+r>w.x&&b.x-r<w.x+w.w&&b.y+r>w.y&&b.y-r<w.y+w.h}return r200OldWallCollision(b,w)};
 const r200OldRadius=marbleRadius;
 marbleRadius=function(t){const n=R200_N(t);return n===41?21.375:n===42?7.3125:n===192?17.5:n===185?14:n===60?13:n===57?13.5:n===58?12.5:n?R:r200OldRadius(t)};
 const r200OldMap=[1,21,2,3,22,6,28,61,62,82,101,4,36,94,41,42,83,45,5,121,141,81,23,14,35,32,26,70,30,182,8,7,17,26,31,20,36,122,124,123,108,134,183,120,89,86,90,180,76,44,43,102,64,106,63,109,107,126,151,129,135,128,156,65,74,141,154,34,144,153,147,27,177,165,161,100,166,167,171,87,198,43,131,164,36,50,46,115,136,117,107,120,119,84,143,181,137,149,159,199];
@@ -1475,7 +1477,7 @@ fieldForSector=function(l,s,count,type=0){
  let f;
  try{f=r200OldField(l,s,count,r200Legacy(type))}catch(e){f=r200OldField(l,s,count,0)}
  const rank=rbRank(l,s),intro=R200_CATALOG.find(t=>r200IntroRank(t.n)===rank),available=R200_CATALOG.filter(t=>r200IntroRank(t.n)<=rank),bs=f.balls.filter(b=>b.state==='idle');
- for(const b of f.balls){const t=b.state==='active'&&R200_N(type)?type:r200ToNew(b.type);if(!r200Retype(f,b,t))b.type=r200ToNew(b.type);}
+ for(const b of f.balls){let t=b.state==='active'&&R200_N(type)?type:r200ToNew(b.type);if(b.state==='idle'&&r200IntroRank(R200_N(t))>rank&&!(f.rule==='twin'&&R200_N(t)===83)){t=available[(rank+b.order*7)%available.length]?.id||R200_ID(1)}if(!r200Retype(f,b,t))b.type=r200ToNew(b.type);}
  // Every catalog entry receives a dedicated introduction at a fixed sector.
  if(intro&&intro.n>1){let candidates=bs.filter(b=>R200_N(b.type)!==83).sort((a,b)=>Math.abs(a.order-2)-Math.abs(b.order-2));if(!candidates.length)candidates=bs;
  let placed=candidates.some(b=>r200Retype(f,b,intro.id));
@@ -1484,12 +1486,13 @@ fieldForSector=function(l,s,count,type=0){
  f.lesson={type:intro.id,age:0};f.r200Intro=intro.n;
  }else if(rank>12&&bs.length>2){const b=bs[Math.floor(bs.length/2)];const n=available[(rank*17+s*11)%available.length];if(n&&R200_N(b.type)!==83)r200Retype(f,b,n.id)}
  if(f.rule==='twin'&&!f.balls.some(b=>R200_N(b.type)===83)){f.rule='none';f.dynMode='none'}
- if(f.lesson&&!R200_N(f.lesson.type))f.lesson={type:r200ToNew(f.lesson.type),age:f.lesson.age};
+ if(!f.r200Intro)f.lesson=null;
  f.r200=true;return f;
 };
 // Shared mechanics used by both career and each dedicated training arena.
 function r200N(){return R200_N(active?.type)}
 function r200Near(q,r=100){return dist(q,active)<r}
+function r200Hit(a,b){const n=R200_N(a.type),dx=b.x-a.x,dy=b.y-a.y;if(n===57){const r=a.r*.82;return Math.hypot(Math.max(0,Math.abs(dx)-r),Math.max(0,Math.abs(dy)-r))<b.r}if(n===52||n===58){const ang=n===52?Math.atan2(vy,vx):activeAge*3,c=Math.cos(ang),s=Math.sin(ang),u=dx*c+dy*s,v=-dx*s+dy*c;return (u/(a.r*1.25+b.r))**2+(v/(a.r*.73+b.r))**2<1}return Math.hypot(dx,dy)<a.r+b.r}
 function r200Center(w){return {x:w.x+w.w/2,y:w.y+w.h/2}}
 function r200Effect(msg){evNotice(msg);if(ev)ev.rMessage=msg}
 function r200Blast(p,r=95){for(const h of field.hazards)if(dist(p,h)<r)h.evDestroyed=true;for(const w of field.walls)if(dist(p,r200Center(w))<r)w.removed=true;burst(p.x,p.y,TYPES[active.type].c)}
@@ -1505,10 +1508,10 @@ function r200Pull(sign,dt,r=110,filter=()=>true,orbital=false){for(const b of fi
 const r200OldReset=evReset;
 evReset=function(b,prev=-1){r200OldReset(b,prev);if(!R200_N(b.type))return;
  const n=R200_N(b.type);Object.assign(ev,{rPrev:{x:0,y:0},rLastDir:{x:0,y:0},rHold:0,rEnergy:0,rCharges:n===11?3:1,rCD:0,rTick:0,rPhase:-1,rStartTime:roundElapsed,rStartCrystals:dynRun?.crystals||0,rStartHits:wallHits,rStartDist:distanceTravel,rStop:0,rTurn:0,rPower:0,rAngle:0,rMem:[],rInherited:field.r200Inherited||[],rOriginalRadius:b.r,rMessage:'',rLastZone:0,rLastScore:0});
- if([46,49,105,118,194].includes(n))ev.shield=true;
+ if([46,49,105,118,194].includes(n)||n===200&&(field.r200Inherited||[]).some(t=>[46,49,105,118,194].includes(R200_N(t))))ev.shield=true;
  if(n===166||n===171){for(let i=0;i<(n===166?2:1);i++){let p=evSpot(field,b.x+(i%2?70:-65),clamp(b.y-60-i*65,60,495),12,b);if(p)ev.points.push({...p,r:14})}}
- if(n===141||n===155)ev.rDeadline=roundElapsed+20;
- if(n===167||n===168)ev.rBudget=350+Math.max(150,field.route/Math.max(1,total||3));
+ if(n===141||n===155)ev.rDeadline=roundElapsed+(mode==='training'?20:Math.max(20,(field.route||600)/Math.max(1,total||3)/50+12));
+ if(n===167||n===168)ev.rBudget=350+Math.max(150,field.route/Math.max(1,total||3)*(mode==='training'?1:2));
  if(n===168&&field.r200Training&&!field.zones.some(z=>z.kind==='boost'))r200Zone({x:180,y:320},'boost',30,120);
  if(n===178)ev.rContract=(b.order||0)%2?'crystal':'speed';
  if(n===159){ev.rLayouts=[field.hazards.map(h=>({x:h.x,y:h.y})),field.hazards.map(h=>({x:W-h.x,y:h.y}))]}
@@ -1552,7 +1555,7 @@ evInput=function(x,y,dt){
  if(n===38)ev.rAngle=clamp((ev.rAngle||0)+x*dt*1.4,-Math.PI,Math.PI);
  if(n===39&&m>.1){x/=m;y/=m}
  if(n===40){x*=1.6;y*=1.6}
- if([103,135,150,151].includes(n)&&edge&&!ev.rCD){const ok=r200Teleport(x/(m||1),y/(m||1),n===151?66:76);if(ok){ev.rCD=2.6;r200Effect(TYPES[active.type].name)}}
+ if([103,135,150,151].includes(n)&&edge&&!ev.rCD){const dx=x/(m||1),dy=y/(m||1),w=field.walls.find(w=>!w.removed&&wallCollision({x:active.x+dx*35,y:active.y+dy*35,r:active.r},w));if(n===151||n===150&&activeAge%4>2||w&&!ev.used){const ok=r200Teleport(dx,dy,n===151?66:76);if(ok){if(n===103||n===135){ev.used=true;if(n===135&&w)w.removed=true}ev.rCD=2.6;r200Effect(TYPES[active.type].name)}}}
  if(n===144&&edge&&!ev.rCD&&ev.history.length>=20){const p=ev.history[ev.history.length-20];if(r200Safe(field,active,p.x,p.y,active.r)){active.x=p.x;active.y=p.y;vx=vy=0;ev.rCD=4;r200Effect('REWIND')}}
  if(n===145&&edge&&!ev.rCD){freeze=2.4;ev.rCD=6;r200Effect('STOP')}
  if(n===157&&edge&&!ev.rCD){for(const h of field.hazards)h.evMotionTime=(h.evMotionTime||0)+2.5;ev.rCD=4;r200Effect('SALTO TEMPORALE')}
@@ -1568,8 +1571,8 @@ evTick=function(dt){
  const e=ev,v=Math.hypot(vx,vy),a=activeAge,phase=Math.floor(a/3),cr=dynRun?.crystals||0;
  if([43,44,50,52,53,58,185].includes(n)){
  let r=n===43?Math.min(18,R+e.distance/90):n===44?Math.max(6.5,R-a*.55):n===50?Math.max(7,R-(v/340)*4):n===52?R+Math.min(3,v/130):n===53?R*(1.35-.55*Math.min(1,v/300)):n===58?R*(1+.18*Math.sin(a*6)):Math.min(20,14+cr*1.3);if(r<=active.r||r200Safe(field,active,active.x,active.y,r))active.r=r}
- if(n===141&&roundElapsed>e.rDeadline&&mode==='training'&&trainingVariant!=='free'){trainingReset('Tempo della biglia esaurito');return}
- if([167,168].includes(n)&&e.distance>e.rBudget&&mode==='training'&&trainingVariant!=='free'){trainingReset('Energia esaurita');return}
+ if(n===141&&roundElapsed>e.rDeadline&&!(mode==='training'&&trainingVariant==='free')){if(mode==='training')trainingReset('Tempo della biglia esaurito');else finish(false,'Tempo della biglia esaurito');return}
+ if([167,168].includes(n)&&e.distance>e.rBudget&&!(mode==='training'&&trainingVariant==='free')){if(mode==='training')trainingReset('Energia esaurita');else finish(false,'Energia esaurita');return}
  if(n===168&&field.zones.some(z=>z.kind==='boost'&&dist(z,active)<z.r))e.rBudget=Math.max(e.rBudget,e.distance+300);
  if(n===54){for(const z of field.zones)if(dist(z,active)<z.r){vx*=.999;vy*=.999}}
  if(n===55&&field.zones.some(z=>dist(z,active)<z.r)){vx*=1.0006;vy*=1.0006}
@@ -1596,7 +1599,8 @@ evTick=function(dt){
  if(n===139)for(const h of field.hazards)if(r200Near(h,80))h.r=Math.max(5,h.r-dt*3);
  if(n===140)for(const w of field.walls)if(!w.removed&&r200Near(r200Center(w),75)&&w.w>20){const d=Math.min(w.w-20,dt*9);w.x+=d/2;w.w-=d}
  if(n===142||n===143){const k=n===142?-.56:.75;for(const h of field.hazards)h.evMotionTime=(h.evMotionTime||0)+dt*(field.motionScale||1)*k;for(const b of field.balls)if(b.dynMotion)b.dynClock+=dt*(field.motionScale||1)*k}
- if(n===149||n===159){for(let i=0;i<field.hazards.length;i++){let h=field.hazards[i];h.evDimensionOff=i%2!==phase%2||dist(h,active)<h.r+active.r+4}for(let i=0;i<field.walls.length;i++){let w=field.walls[i];w.evDimensionOff=i%2!==phase%2||wallCollision({...active,r:active.r+3},w)}}
+ if(n===159&&phase!==e.rPhase){e.rPhase=phase;for(const h of field.hazards){if(r200ShiftHazard(h,W-h.x,h.y))h.phase=Math.PI-h.phase}r200Effect('MULTIVERSO · '+(phase%2+1))}
+ if(n===149){for(let i=0;i<field.hazards.length;i++){let h=field.hazards[i];h.evDimensionOff=i%2!==phase%2||dist(h,active)<h.r+active.r+4}for(let i=0;i<field.walls.length;i++){let w=field.walls[i];w.evDimensionOff=i%2!==phase%2||wallCollision({...active,r:active.r+3},w)}}
  if(n===152||n===150||n===195&&a%4>=2||n===199&&phase%3===2){if(n===150||n===152?a%4>2:true)phasePower=Math.max(phasePower,.12)}
  if(n===153)for(const h of field.hazards)if(r200Near(h,100))h.evMotionTime=(h.evMotionTime||0)-dt*(field.motionScale||1)*.7;
  if(n===158&&phase!==e.rPhase){e.rPhase=phase;r200Teleport(phase%2?1:-1,0,24)}
@@ -1625,6 +1629,7 @@ evAfterMove=function(px,py,dt){
 };
 const r200OldWall=evWallContact;
 evWallContact=function(w,speed){if(r200OldWall(w,speed))return true;const n=r200N();if(!n||!ev)return false;
+ if(n===6){const cx=clamp(active.x,w.x,w.x+w.w),cy=clamp(active.y,w.y,w.y+w.h),dx=active.x-cx,dy=active.y-cy,d=Math.hypot(dx,dy);if(d>0){const dot=(vx*dx+vy*dy)/d;vx-=1.85*dot*dx/d;vy-=1.85*dot*dy/d;active.x=cx+dx/d*(active.r+.25);active.y=cy+dy/d*(active.r+.25);return true}}
  if(n===102&&speed>130||n===192&&w.w<80||n===184&&speed>160){w.removed=true;burst(active.x,active.y,TYPES[active.type].c);return true}
  if((n===103||n===135)&&!ev.used){ev.used=true;w.removed=true;r200Effect('VARCO APERTO');return true}
  if(n===108){w.evCorrosion=(w.evCorrosion||0)+1/120;if(w.evCorrosion>.18){w.removed=true;return true}}
@@ -1659,8 +1664,8 @@ evBeforeTransfer=function(old,b){r200OldBefore(old,b);const n=R200_N(old.type);i
  const e=ev,speed=Math.hypot(vx,vy);
  field.r200Transfer={n,vx,vy,previous:old.type,cr:dynRun?.crystals||0,chain:e.rInherited||[]};
  if([101,181].includes(n))r200Blast(old,n===181?70+Math.min(60,speed/7):100);
- if(n===85){old.r200CloneUntil=roundElapsed+6}
- if(n===89){field.r200CarryType=old.type;field.r200CarryUntil=roundElapsed+5}
+ if(n===85){old.r200CloneUntil=roundElapsed+6;old.r200ClonePath=ev.history.slice(-25).map(p=>({...p}))}
+ if(n===89){field.r200CarryType=R200_N(e.previous)&&R200_N(e.previous)<61?e.previous:R200_ID(3);field.r200CarryUntil=roundElapsed+5}
  if(n===90){const q=field.balls.filter(x=>x!==b&&x.state==='idle').sort((a,c)=>dist(a,old)-dist(c,old))[0];if(q&&dist(q,old)<150&&!['sequence','combo','last','twin'].includes(field.rule)){q.state='spent';collected++;score++;burst(q.x,q.y,TYPES[q.type].c);r200Bonus(100,'DOMINO +100')}}
  if(n===92){old.r200Chain=true;b.r200Chain=true}
  if(n===95)field.r200ShieldNext=true;
@@ -1672,7 +1677,7 @@ evBeforeTransfer=function(old,b){r200OldBefore(old,b);const n=R200_N(old.type);i
  if(n===129)field.r200FlipPending=true;
  if(n===130||n===190||n===196){for(const h of field.hazards){const d=dist(h,old)||1;if(d<145)r200ShiftHazard(h,h.x+(h.x-old.x)/d*30,h.y+(h.y-old.y)/d*30)}for(const q of field.balls){if(q===old||q===b||q.state!=='idle')continue;const d=dist(q,old)||1;if(d<125)r200MoveBall(q,q.x+(q.x-old.x)/d*30,q.y+(q.y-old.y)/d*30)}}
  if(n===154){if(Number.isFinite(field.evDeadline))field.evDeadline+=4;if(Number.isFinite(field.timeLimit))field.timeLimit+=4;r200Effect('+4 SECONDI')}
- if(n===156&&field.portals.length===2){const p=field.portals[0],q=field.portals[1];[p.x,q.x]=[q.x,p.x];r200Effect('WORMHOLE')}
+ if(n===156&&field.portals.length===2){const p=field.portals[1];const q=evSpot(field,W-p.x,p.y,p.r,p);if(q){p.x=q.x;p.y=q.y;r200Effect('WORMHOLE')}}
  if(n===161){switched=true;for(const w of field.walls)if(w.kind==='gate')w.removed=true}
  if(n===169)field.r200PowerNext=Math.max(.2,1-e.distance/500);
  if(n===170){switched=!switched;for(const w of field.walls)if(w.kind==='gate')w.removed=switched}
@@ -1682,11 +1687,11 @@ evBeforeTransfer=function(old,b){r200OldBefore(old,b);const n=R200_N(old.type);i
  if(n===178&&(e.rContract==='speed'?speed>130:(dynRun?.crystals||0)>e.rStartCrystals))r200Bonus(180,'CONTRATTO +180');
  if(n===191){for(const q of field.balls)if(q.state==='spent'){q.r200Innocent=true;}}
  if(n===200)field.r200Inherited=[...(field.r200Inherited||[]),old.type,b.type].filter(x=>R200_N(x)!==200).slice(-3);
- if(field.r200Double>0&&n!==173){field.r200Double--;r200Bonus(100,'MOLTIPLICATORE +100')}
+ if(field.r200Double>0&&n!==173){field.r200Double--;const pts=Math.round(100*[1,1,1.5,2,3,4,5,6][Math.min(7,dynRun?.flow||1)]);r200Bonus(pts,'MOLTIPLICATORE +'+pts)}
 };
 const r200OldAfter=evAfterTransfer;
 evAfterTransfer=function(old,b){const m=field.r200Transfer;r200OldAfter(old,b);if(!m||m.previous!==old.type)return;
- if(m.n===93){vx=m.vx;vy=m.vy}
+ if(m.n===93){vx=m.vx;vy=m.vy}if(m.n===116&&field.hunter)field.hunter.dynPaused=false;
  if(field.r200ShieldNext){ev.shield=true;field.r200ShieldNext=false}
  if(field.r200PowerNext){ev.rPower=field.r200PowerNext;field.r200PowerNext=0}
  if(field.r200FlipPending){field.r200FlipPending=false;dynFlip();field.dynFlipped=false;r200Effect('SPECCHIO')}
@@ -1698,20 +1703,21 @@ evClones=function(b){
  const n=R200_N(b.type),a=activeAge;
  if(n===83)return[{x:W-b.x,y:H-b.y,r:b.r}];
  if(n===84)return[2*Math.PI/3,4*Math.PI/3].map(t=>{const x=b.x-W/2,y=b.y-H/2;return{x:clamp(W/2+x*Math.cos(t)-y*Math.sin(t),b.r,W-b.r),y:clamp(H/2+x*Math.sin(t)+y*Math.cos(t),b.r,H-b.r),r:b.r}});
- if(n===59||n===60||n===193||n===186||n===51&&ev?.rSplit>roundElapsed){const count=n===193||n===186?2:1,d=n===186&&Math.hypot(vx,vy)<120?8:n===60?28:20;return Array.from({length:count},(_,i)=>({x:clamp(b.x+Math.cos(a*3+i*Math.PI)*d,6,W-6),y:clamp(b.y+Math.sin(a*3+i*Math.PI)*d,6,H-6),r:n===60?8:5}))}
+ if(n===59||n===60||n===193||n===186||n===51&&ev?.rSplit>roundElapsed){const count=n===193?3:n===186?2:1,d=n===186&&Math.hypot(vx,vy)<120?8:n===60?28:20;return Array.from({length:count},(_,i)=>({x:clamp(b.x+Math.cos(a*3+i*2*Math.PI/count)*d,6,W-6),y:clamp(b.y+Math.sin(a*3+i*Math.PI)*d,6,H-6),r:n===60?8:5}))}
  return r200OldClones(b)};
 const r200OldDrawMarble=drawMarble;
 drawMarble=function(b){r200OldDrawMarble(b);const n=R200_N(b.type);if(!n)return;
- if(n===57){ctx.strokeStyle=TYPES[b.type].c;ctx.lineWidth=1.5;ctx.strokeRect(b.x-b.r*.72,b.y-b.r*.72,b.r*1.44,b.r*1.44)}
+ if(n===57){ctx.strokeStyle=TYPES[b.type].c;ctx.lineWidth=1.5;ctx.strokeRect(b.x-b.r*.82,b.y-b.r*.82,b.r*1.64,b.r*1.64)}
  if(n===52||n===58){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(n===52?Math.atan2(vy,vx):activeAge*3);ctx.strokeStyle=TYPES[b.type].c;ctx.beginPath();ctx.ellipse(0,0,b.r*1.25,b.r*.73,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
  if(b.state==='idle'&&mode==='training'){ctx.font='bold 8px system-ui';ctx.textAlign='center';ctx.fillStyle='#e6f4ff';ctx.fillText(String(n),b.x,b.y+3)}
+ if(b.r200CloneUntil>roundElapsed&&b.r200ClonePath?.length){const path=b.r200ClonePath,p=path[Math.floor((b.r200CloneUntil-roundElapsed)*10)%path.length];circle(p.x,p.y,b.r,'#86ddff33','#86ddff88',1);}
  if(b.r200Chain&&b.state==='spent'){const q=field.balls.find(x=>x!==b&&x.r200Chain);if(q){ctx.strokeStyle='#7efaff55';ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
 };
 const r200OldDraw=draw;
 draw=function(){r200OldDraw();if(!field||!active||!ctx||!R200_N(active.type))return;const n=r200N();ctx.save();
  if([61,62,63,64,67,68,69,72,73,74,76,78,80,106,120,142,153,182,183,196].includes(n))circle(active.x,active.y,n===72?160:105,null,TYPES[active.type].c+'35',1);
  if([115,146].includes(n)){for(const h of field.hazards)if(h.kind!=='fixed'){const a=(h.evMotionTime||0)+.7,px=h.kind==='rotating'?h.ox+(h.dynAmp||22)*Math.cos(a*1.4+h.phase):h.ox+(h.dynAmp||22)*Math.sin(a*1.6+h.phase),py=h.kind==='rotating'?h.oy+(h.dynAmp||22)*Math.sin(a*1.4+h.phase):h.y;circle(px,py,h.r,null,'#8efaff80',1)}}
- if(n===177)for(const q of field.dynCrystals||[])if(!q.done)circle(q.x,q.y,18,null,'#ffe680',2);
+ if(n===177){for(const q of field.dynCrystals||[])if(!q.done)circle(q.x,q.y,18,null,'#ffe680',2);if(field.dynAlt)circle(field.dynAlt.x,field.dynAlt.y,field.dynAlt.r+6,null,'#ffe680',2);}
  if(n===104||n===184||n===187){const d=Math.hypot(vx,vy)||1;ctx.strokeStyle=TYPES[active.type].c+'88';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(active.x,active.y);ctx.lineTo(active.x+vx/d*95,active.y+vy/d*95);ctx.stroke()}
  if(n===35){ctx.fillStyle='#a9eaff';ctx.font='bold 12px system-ui';ctx.fillText('→',active.x+active.r+5,active.y)}
  for(const z of field.zones)if(z.kind==='light'||z.kind==='shadow')circle(z.x,z.y,z.r,z.kind==='light'?'#ffde7530':'#03050d99',null);
@@ -1738,7 +1744,7 @@ trainingField=function(t){
  if(group===5){hazard(180,415,'fixed',11);hazard(260,295,'moving');wall(20,270,125,8,'break');wall(215,230,110,7,'laser');spent(90,420);if([112,161,170].includes(n)){wall(220,380,100,8,'gate');f.switcher={x:280,y:445,r:13}}if([116,117,119].includes(n))f.hunter={x:55,y:510,r:11};if(n===118||n===120)zone(180,420,'lava')}
  if(group===6){hazard(260,395,'moving');wall(130,410,100,8,'break');zone(80,315,'lava');zone(260,250,'mud');zone(80,190,'ice');if(n===128)f.walls=[];if(n===140){wall(0,265,158,8);wall(202,265,158,8)}}
  if(group===7){hazard(95,390,'moving');hazard(260,390,'rotating');hazard(180,255,'moving');wall(30,300,100,7,'laser');wall(230,300,100,7);if([150,151].includes(n)){wall(140,425,80,7,'solid')}if(n===154||n===160){f.evDeadline=40;f.timeLimit=40}if(n===156)f.portals=[{x:75,y:300,r:18},{x:280,y:100,r:18}]}
- if(group===8){f.dynCrystals=[{x:120,y:410,r:8,kind:'gold',done:false},{x:240,y:310,r:8,kind:'crystal',done:false},{x:130,y:220,r:8,kind:'gold',done:false}];if([161,162,163,164,170,171].includes(n)){wall(125,410,110,7,'gate','gold');f.switcher={x:265,y:455,r:13};if(n===162)f.balls[1].type=R200_ID(162)}if(n===164)zone(180,455,'boost',30);if(n===168)zone(180,410,'boost',30);if(n===165||n===166)f.rule='sequence'}
+ if(group===8){f.dynCrystals=[{x:120,y:410,r:8,kind:'gold',done:false},{x:240,y:310,r:8,kind:'crystal',done:false},{x:130,y:220,r:8,kind:'gold',done:false}];if([161,162,163,164,170,171].includes(n)){wall(125,410,110,7,'gate','gold');f.switcher={x:265,y:455,r:13};if(n===162){f.balls[1].type=R200_ID(161);f.balls[2].type=R200_ID(162)}}if(n===164)zone(180,455,'boost',30);if(n===168)zone(180,410,'boost',30);if(n===165||n===166)f.rule='sequence'}
  if(group===9){hazard(180,415,'fixed',10);hazard(105,300,'rotating');hazard(265,300,'moving');wall(20,225,110,7,'break');wall(230,225,110,7,'laser');spent(75,420);f.dynCrystals=[{x:125,y:415,r:8,kind:'gold',done:false},{x:235,y:380,r:8,kind:'crystal',done:false},{x:180,y:250,r:8,kind:'gold',done:false}]}
  if(n===128||n===129||n===130||n===101||n===161||n===170||n===181||n===190||n===196){f.balls[1].y=410;f.hazards=f.hazards.filter(h=>dist(h,f.balls[1])>h.r+f.balls[1].r+5);f.walls=f.walls.filter(w=>!wallCollision(f.balls[1],w))}
  if(n===83){f.hazards=f.hazards.filter(h=>Math.hypot(W-180-h.x,H-485-h.y)>h.r+R+5)}
