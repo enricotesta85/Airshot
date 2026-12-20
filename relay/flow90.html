@@ -1160,10 +1160,10 @@ function flowField(l,s,count,type=0,variant=0){
  const stage=Math.floor((L-1)/10),intensity=clamp(p+(s-1)*.025-(breath?.065:0)+(boss?.04:0),0,1);
  const pool=FLOW_ROSTER.filter(([t,u])=>u<=L).map(x=>x[0]);
  const theme=L>=81?pool[1+((L+s*3)%(pool.length-1))]:FLOW_ROSTER[Math.min(FLOW_ROSTER.length-1,Math.max(0,pool.length-1))][0];
- const pattern=L<=3?'linea':lesson?'onda':boss?(L<30?'slalom':L<60?'porte':L<80?'caccia':'slalom'):L<10?['linea','onda'][(L+s)%2]:L<25?['onda','slalom','archi'][(L+s)%3]:L<45?['slalom','archi','corsie','porte'][(L+s)%4]:L<70?['onda','corsie','porte','caccia','archi'][(L+s)%5]:['slalom','archi','corsie','porte','caccia','ritorno'][(L+s)%6];
+ const pattern=L===100?['archi','porte','caccia','slalom'][s-1]||'slalom':L<=3?'linea':lesson?'onda':boss?(L<30?'slalom':L<60?'porte':L<80?'caccia':'slalom'):L<10?['linea','onda'][(L+s)%2]:L<25?['onda','slalom','archi'][(L+s)%3]:L<45?['slalom','archi','corsie','porte'][(L+s)%4]:L<70?['onda','corsie','porte','caccia','archi'][(L+s)%5]:['slalom','archi','corsie','porte','caccia','ritorno'][(L+s)%6];
  let n=clamp(2+Math.floor((L-1)/22)+(boss?1:0)-(breath?1:0),2,7);
  if(lesson)n=Math.min(n,4);
- const span=L<=3?0:Math.min(118,17+98*intensity+(boss?8:0));
+ const span=L<=3?0:Math.min(123,17+102*intensity+(boss?8:0));
  const side=(L+s)%2?1:-1;
  const startType=FLOW_TYPES.has(type)?type:0;
  const f={level:l,wi:stage,stage,world:FLOW_CHAPTERS[stage],topic:FLOW_CHAPTERS[stage]+' / '+pattern.toUpperCase(),lesson:lesson?{type:lesson[0],age:0}:null,boss,bossName:FLOW_CHAPTERS[stage]+' · FINALE',rule:'none',balls:[{x:180,y:525,type:startType,r:marbleRadius(startType),state:'active'}],hazards:[],walls:[],portals:[],zones:[],checkpoints:[],exit:{x:180,y:35,r:21},exit2:null,switcher:null,hunter:null,target:12,energy:Infinity,timeLimit:Infinity,route:0,seed,evGlobal:'none',evDeadline:Infinity,evLaserUntil:0,evRank:rank,evDifficulty:1+99*p,evTargetEffort:4+36*p,dyn:true,p,dynMode:'none',dynCrystals:[],dynReactive:false,dynSecret:false,dynBossTier:boss?stage+1:0,flowPattern:pattern};
@@ -1214,12 +1214,12 @@ function flowField(l,s,count,type=0,variant=0){
  // to the marble that must actually cross it. Never a hidden mandatory key.
  if(pattern==='porte'&&L>=26&&!lesson){
   const i=Math.min(n-1,1+s%Math.max(1,n-1)),a=route[i],b=route[i+1],y=(a.y+b.y)/2,x=(a.x+b.x)/2;
-  const gap=Math.max(56-15*p,2*Math.max(a.r,b.r)+17),h=7;
+  const gap=Math.max(70-12*p,2*Math.max(a.r,b.r)+26),h=7;
   const pair=[{x:0,y:y-h/2,w:x-gap/2,h,kind:'solid'},{x:x+gap/2,y:y-h/2,w:W-x-gap/2,h,kind:'solid'}].filter(w=>w.w>9);
   if(pair.every(w=>f.balls.every(q=>!wallCollision({...q,r:q.r+5},w))&&f.hazards.every(q=>!wallCollision({...q,r:q.r+(q.dynAmp||0)+4},w))))f.walls.push(...pair);
  }
  if(pattern==='caccia'&&L>=45&&!lesson){const b=f.balls[Math.min(n-1,2)];dynSetMotion(f,b,'pendolare',10+15*p)}
- if(L>=65&&boss){const q={x:180+side*115,y:510,r:11};if(clear(q,11))f.hunter=q;}
+ if([70,80,90].includes(L)&&boss){const q={x:180+side*120,y:510,r:11};if(clear(q,11))f.hunter=q;}
  // Let explosive marbles solve a visible problem, not an arbitrary effect.
  const explosive=f.balls.find(b=>b.type===10);if(explosive&&explosive.order<n){let q={x:explosive.x+(explosive.x>180?-1:1)*72,y:explosive.y-13};if(clear(q,11))f.hazards.push({...q,ox:q.x,oy:q.y,r:11,kind:'fixed',phase:0,visible:true,dynAmp:0});}
  if(L>=32&&L%5===0&&!lesson&&pattern!=='porte'){const a=route[1],b=route[2];const q={x:(a.x+b.x)/2,y:(a.y+b.y)/2};if(q.x>40&&q.x<320)f.zones.push({...q,r:25,kind:L>=62?'boost':'ice'});}
@@ -1227,7 +1227,7 @@ function flowField(l,s,count,type=0,variant=0){
  if(L>=12&&!lesson){const a=route[Math.min(n,2)],b=route[Math.min(n+1,3)],q={x:clamp((a.x+b.x)/2+side*38,28,332),y:(a.y+b.y)/2};if(clear(q,7))f.dynCrystals.push({...q,r:8,kind:boss?'gold':'crystal',done:false})}
  f.rule=L>=18&&(pattern==='slalom'||pattern==='porte'||boss)?'sequence':'none';
  f.dynMode=f.rule==='sequence'?'precision':pattern==='caccia'?'chase':'none';
- f.motionScale=.65+1.00*p;f.dynBaseMotion=f.motionScale;f.chaseScale=.55+.65*p;
+ f.motionScale=.65+1.00*p;f.dynBaseMotion=f.motionScale;f.chaseScale=.55+.28*p;
  const length=dynRoute(f);f.target=Math.max(5,Math.round((length/125+n*.65+2)*(1.43-.22*p)+(boss?2:0)));
  // Career never times out: speed is rewarded by medals, not punitive restarts.
  f.evDeadline=Infinity;f.timeLimit=Infinity;
