@@ -1196,6 +1196,22 @@ function flowField(l,s,count,type=0,variant=0){
  // rather than cluttering a random screen or forcing checkpoint errands.
  const segDistance=(a,b,q)=>{const dx=b.x-a.x,dy=b.y-a.y,t=clamp(((q.x-a.x)*dx+(q.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(q.x-a.x-t*dx,q.y-a.y-t*dy)};
  const clear=(q,r,amp=0)=>q.x>=r+amp+4&&q.x<=W-r-amp-4&&q.y>=r+amp+4&&q.y<=H-r-amp-4&&route.every(b=>dist(b,q)>r+(b.r||20)+amp+10)&&f.hazards.every(h=>dist(h,q)>h.r+r+(h.dynAmp||0)+amp+7)&&f.walls.every(w=>!wallCollision({...q,r:r+amp+5},w));
+
+ // Author gates before scattering the hazards: a gate room must actually
+ // have a gate. Put it on a readable leg, not a magnetic or icy transition.
+ if(pattern==='porte'&&L>=26&&!lesson){
+  const indices=Array.from({length:n-1},(_,i)=>i+1).sort((i,j)=>{
+   const cost=k=>Math.abs(k-n/2)*15+Math.abs(route[k].x-route[k+1].x)*.35+([7,11,14,18].includes(route[k].type)?120:0);
+   return cost(i)-cost(j);
+  });
+  for(const i of indices){
+   const a=route[i],b=route[i+1],y=(a.y+b.y)/2,x=(a.x+b.x)/2;
+   const gap=Math.max(78-14*p,2*Math.max(a.r,b.r)+30)+Math.min(14,Math.abs(a.x-b.x)*.09),height=7;
+   const pair=[{x:0,y:y-height/2,w:x-gap/2,h:height,kind:'solid'},{x:x+gap/2,y:y-height/2,w:W-x-gap/2,h:height,kind:'solid'}].filter(w=>w.w>9);
+   if(pair.length===2&&pair.every(w=>f.balls.every(q=>!wallCollision({...q,r:q.r+5},w)))){f.walls.push(...pair);break;}
+  }
+ }
+
  let budget=L<6?0:clamp(Math.floor(1+intensity*4.5)+(boss?1:0)-(lesson?1:0)-(breath?1:0),0,6);
  for(let j=0;j<budget;j++){
   const i=(j*2+Math.floor(n/2)+s-1)%(route.length-1),a=route[i],b=route[i+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
@@ -1229,14 +1245,6 @@ function flowField(l,s,count,type=0,variant=0){
   }
  }
 
- // Designed gate: generous opening initially, tighter with mastery, sized
- // to the marble that must actually cross it. Never a hidden mandatory key.
- if(pattern==='porte'&&L>=26&&!lesson){
-  const i=Math.min(n-1,1+s%Math.max(1,n-1)),a=route[i],b=route[i+1],y=(a.y+b.y)/2,x=(a.x+b.x)/2;
-  const gap=Math.max(70-12*p,2*Math.max(a.r,b.r)+26),h=7;
-  const pair=[{x:0,y:y-h/2,w:x-gap/2,h,kind:'solid'},{x:x+gap/2,y:y-h/2,w:W-x-gap/2,h,kind:'solid'}].filter(w=>w.w>9);
-  if(pair.every(w=>f.balls.every(q=>!wallCollision({...q,r:q.r+5},w))&&f.hazards.every(q=>!wallCollision({...q,r:q.r+(q.dynAmp||0)+4},w))))f.walls.push(...pair);
- }
  if(pattern==='caccia'&&L>=45&&!lesson){const b=f.balls[Math.min(n-1,2)];dynSetMotion(f,b,'pendolare',10+15*p)}
  if([70,80,90].includes(L)&&boss){const q={x:180+side*120,y:510,r:11};if(clear(q,11))f.hunter=q;}
  // Let explosive marbles solve a visible problem, not an arbitrary effect.
