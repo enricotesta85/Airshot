@@ -1210,6 +1210,25 @@ function flowField(l,s,count,type=0,variant=0){
    f.hazards.push({...q,ox:q.x,oy:q.y,r,kind,phase:rnd()*Math.PI*2,visible:true,dynAmp:amp});placed=true;
   }
  }
+
+ // One or two intentional obstacles on the intended line create actual
+ // steering decisions, not decorative density. Keep both flanks open.
+ if(L>=14&&!lesson&&!breath&&pattern!=='porte'){
+  const kmax=L>=75&&s===count?2:1;
+  for(let k=0;k<kmax;k++){
+   let candidates=route.slice(1).map((b,i)=>({a:route[i],b,i,d:dist(route[i],b)})).filter(q=>q.d>=87&&q.i>0&&q.i<n).sort((a,b)=>b.d-a.d);
+   for(const {a,b,i,d} of candidates){
+    const moving=L>=43&&(pattern==='caccia'||boss)&&k===0,r=10+Math.round(4*p),amp=moving?10+Math.round(9*p):0;
+    const q={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+    if(q.x<68||q.x>292||!clear(q,r,amp)||f.hazards.some(x=>dist(x,q)<x.r+r+(x.dynAmp||0)+amp+20))continue;
+    const dx=b.x-a.x,dy=b.y-a.y,off=r+Math.max(a.r,b.r)+amp+17;
+    const detours=[-1,1].map(sign=>({x:q.x-dy/d*off*sign,y:q.y+dx/d*off*sign}));
+    if(!detours.every(z=>z.x>35&&z.x<W-35&&z.y>35&&z.y<H-35&&f.hazards.every(x=>dist(x,z)>x.r+Math.max(a.r,b.r)+(x.dynAmp||0)+7)&&route.every(x=>x===a||x===b||dist(x,z)>(x.r||20)+Math.max(a.r,b.r)+7)))continue;
+    f.hazards.push({...q,ox:q.x,oy:q.y,r,kind:moving?'moving':'fixed',phase:rnd()*Math.PI*2,visible:true,dynAmp:amp});break;
+   }
+  }
+ }
+
  // Designed gate: generous opening initially, tighter with mastery, sized
  // to the marble that must actually cross it. Never a hidden mandatory key.
  if(pattern==='porte'&&L>=26&&!lesson){
