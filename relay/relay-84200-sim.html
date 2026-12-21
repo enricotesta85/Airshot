@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#070a15"><title>RELAY — 8.4 / 200 · SIMULATOR 1.2</title><style>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#070a15"><title>RELAY — 8.4 / 200 · SIMULATOR 1.2.1</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070a15;color:#eef8ff;font-family:system-ui,-apple-system,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center;align-items:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #26435b;background:#101a2d;border-radius:12px;padding:13px;font-weight:750;letter-spacing:.04em}button:active{transform:scale(.97)}button:focus-visible{outline:2px solid #64e8ff}#app{width:min(100%,520px);height:100dvh;max-height:1050px;display:flex;flex-direction:column;position:relative;padding: max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,#14213b 0%,#070a15 65%)}.screen{display:none;flex:1;min-height:0;flex-direction:column}.screen.on{display:flex}.logo{text-align:center;margin:auto 0 24px}.logo b{font-size:clamp(54px,15vw,86px);font-weight:950;letter-spacing:.12em;color:#6ef5ff;text-shadow:0 0 32px #00c8ff80}.logo small{display:block;color:#9eb8ce;font-size:12px;letter-spacing:.35em}.orb{width:100px;height:100px;margin:0 auto 15px;position:relative;border:1px solid #245e79;border-radius:50%;box-shadow:0 0 30px #37e0ff20}.orb:before,.orb:after{content:'';position:absolute;border-radius:50%;width:30px;height:30px;top:34px;background:#67efff;box-shadow:0 0 25px #67efff;left:8px}.orb:after{left:60px;background:#ffcf6a;box-shadow:0 0 25px #ffcf6a;animation:glow 2s infinite alternate}@keyframes glow{to{opacity:.3}}.menu{display:grid;gap:8px;width:100%;max-width:380px;margin:0 auto auto}.primary{background:linear-gradient(100deg,#123b53,#1a2948);border-color:#4ac9e5;color:#8ef5ff}.menu button{display:flex;align-items:center;justify-content:space-between;padding:15px 17px}.menu small{font-size:10px;color:#a6bdd1;font-weight:600}.foot{display:flex;gap:8px;margin-top:12px}.foot button{flex:1;font-size:11px;padding:10px}.muted{color:#8ba3bb;font-size:12px}.top{display:flex;align-items:center;gap:8px}.top button{padding:9px 13px}.top h2{flex:1;margin:0;font-size:17px;letter-spacing:.12em}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0}.hud div{border:1px solid #223950;background:#0d1524;border-radius:10px;text-align:center;padding:6px}.hud small{font-size:9px;display:block;color:#87a3bc;letter-spacing:.1em}.hud strong{font-size:19px;color:#eafaff}.board{position:relative;flex:1;min-height:0;display:block;min-width:0;overflow:hidden;border-radius:17px;background:#080e1a;border:1px solid #28465c;box-shadow:0 0 25px #07111f inset}canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}.status{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#9ab4c9;margin:8px 0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffbf59;margin-right:5px}.dot.ok{background:#5efca2;box-shadow:0 0 8px #5efca2}.controls{display:flex;gap:6px}.controls button{flex:1;padding:10px 4px;font-size:10px}.info{padding:12px 0;overflow:auto;line-height:1.55}.info h3{color:#79eaff;margin:18px 0 5px}.info p{margin:6px 0;color:#d0dfec;font-size:14px}.types{display:grid;gap:7px}.types div{display:flex;align-items:center;gap:12px;font-size:13px}.chip{width:14px;height:14px;border-radius:50%;display:inline-block;background:var(--c);box-shadow:0 0 10px var(--c)}.overlay{position:absolute;inset:0;background:#050914bb;display:none;align-items:center;justify-content:center;padding:20px;z-index:4;backdrop-filter:blur(5px)}.overlay.on{display:flex}.card{width:100%;max-width:350px;border:1px solid #3b7494;background:#0d192b;padding:24px;border-radius:20px;text-align:center;box-shadow:0 0 45px #00c9ff1a}.card h2{color:#7deeff;margin:0 0 8px;letter-spacing:.08em}.card p{color:#a7bfd3;line-height:1.5;font-size:14px}.card button{display:block;width:100%;margin-top:8px}.sens{display:flex;align-items:center;gap:8px;margin:12px 0}.sens input{flex:1;accent-color:#6ef5ff}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.levels button{padding:10px 0;font-size:13px}.levels button:disabled{opacity:.28;cursor:default}.levels button.done{color:#62f7ae;border-color:#276449}.notice{font-size:11px;color:#ffca73;text-align:center;margin:6px 0}.portrait{display:none}@media(orientation:landscape) and (max-height:540px){.portrait{display:block;position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:10px;color:#ffca73;pointer-events:none}.logo{margin:0}.orb{display:none}.menu{grid-template-columns:1fr 1fr}.menu button{padding:8px}.logo b{font-size:35px}}
 .menu{overflow:auto;min-height:0}.menu button{flex-shrink:0;padding:11px 15px}.logo{margin: auto 0 14px}.orb{width:85px;height:85px}.orb:before,.orb:after{top:26px}.orb:after{left:46px}.testbar{display:flex;align-items:center;gap:6px;margin:6px 0}.testbar button{font-size:10px;padding:6px 9px;border-color:#946a31;color:#ffd483}.testbar span{flex:1;font-size:10px;color:#a6bdd1;line-height:1.2}.challenge{font-size:11px;color:#b9d1e5;line-height:1.35;min-height:32px;margin:0 2px 6px}.worldhead{font-size:11px;letter-spacing:.14em;color:#9be9ff;margin:12px 0 6px}.levels button{padding:9px 0;position:relative}.levels button small{display:block;color:#ffcf68;font-size:9px}.card{max-height:85dvh;overflow:auto}.powerrow{display:flex;gap:6px;margin-bottom:6px}.powerrow button{flex:1;padding:6px;font-size:10px}.powerrow button:disabled{opacity:.35}#modeTitle{font-size:14px}#typeState{max-width:48%;text-align:right}.status{gap:4px}#testToggle{border-color:#946a31;color:#ffcf68}.editorgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.editorgrid button{font-size:10px;padding:8px 0}.info textarea,.info select{width:100%;background:#101a2d;color:white;border:1px solid #26435b;padding:10px;border-radius:8px}.info textarea{min-height:80px}.info button{margin:4px 2px}.logo small{letter-spacing:.18em}
 
@@ -1777,7 +1777,7 @@ function* spectatorAgent(opt){
  const P=opt.profile;const random=rng(opt.seed>>>0);const normal=()=>Math.sqrt(-2*Math.log(Math.max(1e-8,random())))*Math.cos(2*Math.PI*random());
  const sat=(x,a,b)=>Math.max(a,Math.min(b,x)), tickMs=1000/120;
  const meters={seconds:0,attempts:0,firstPass:0,failures:0,lapses:0,commands:0,transfers:0,observations:0};
- const familiarity={}, learned={}, failures={};let result,reason,sectorMemory={},legMemory={};
+ const familiarity={}, learned={}, failures={};let result,reason,sectorMemory={},legMemory={},handoffPlans={};
  spectatorFinish=(won,why)=>{state='over';result=won;reason=why};
  const rows=[];let stop=null,wallStart=Date.now();
  function snapshot(){
@@ -1813,11 +1813,41 @@ function* spectatorAgent(opt){
  }
 
  function direction(o,t,last,attempt,skill){
-  const mem=legMemory[o.order]||{hits:[],count:0},repeat=mem.count||0;
+  const mem=legMemory[o.order]||{hits:[],count:0},repeat=mem.hits.filter(h=>!/tempo|energia|limite/i.test(h.reason)).length,timed=mem.hits.filter(h=>/tempo|limite/i.test(h.reason)).length;
   const p={x:sat(o.x+(o.mx||0)*.10,o.r,W-o.r),y:sat(o.y+(o.my||0)*.10,o.r,H-o.r)};
-  const targetDist=dist(p,t),direct=Math.atan2(t.y-p.y,t.x-p.x);
+  let targetDist=dist(p,t),direct=Math.atan2(t.y-p.y,t.x-p.x);const originalTarget=t;
   const margin=P.riskMargin+Math.min(10,repeat*2),reach=Math.max(24,P.lookDistance);
   const obs=o.hazards.concat(o.balls.filter(b=>!(t.key==='ball:'+b.order&&b.state==='idle')&&!(b.state==='spent'&&([82,191].includes(o.n)||b.type===181||b.type===9))));
+
+  // If a handoff has repeatedly led to an immediate collision, enter the next
+  // marble from a different side rather than simply driving into it again.
+  if(t.key.startsWith('ball:')&&targetDist<150){
+   const order=t.order||0,history=legMemory[order]?.hits.filter(h=>h.age<2.8&&!/tempo|energia|limite/i.test(h.reason))||[];
+   if(history.length>=2){
+    let plan=handoffPlans[order];
+    const rad=o.r+t.r+14;
+    if(!plan){
+     let best=-Infinity,angle=null;
+     const after=o.balls.filter(q=>q.state==='idle'&&q.order!==order).sort((a,b)=>dist(t,a)-dist(t,b))[0]||o.exit;
+     const hazardClear=(q,r)=>{let c=Math.min(q.x-r,W-q.x-r,q.y-r,H-q.y-r);for(const z of obs)c=Math.min(c,dist(q,z)-r-z.r);for(const w of o.walls)c=Math.min(c,Math.hypot(q.x-sat(q.x,w.x,w.x+w.w),q.y-sat(q.y,w.y,w.y+w.h))-r);return c};
+     for(let i=0;i<12;i++){
+      const a=i*Math.PI/6,ux=Math.cos(a),uy=Math.sin(a),q={x:t.x+ux*rad,y:t.y+uy*rad},launch={x:t.x-ux*24,y:t.y-uy*24};
+      const c=hazardClear(q,o.r),d=hazardClear(launch,t.r);if(c<3||d<0)continue;
+      let v=Math.min(c,30)+Math.min(d,35)*1.6-dist(p,q)*.18;
+      for(const hit of history.slice(-6))v-=Math.max(0,55-dist(hit,launch))*1.8;
+      if(after)v+=((after.x-t.x)*-ux+(after.y-t.y)*-uy)/(dist(after,t)||1)*10;
+      v+=((i+attempt*7)%12)*.15;
+      if(v>best){best=v;angle=a}
+     }
+     if(angle!==null)plan=handoffPlans[order]={angle,commit:false};
+    }
+    if(plan&&!plan.commit){
+     const q={x:t.x+Math.cos(plan.angle)*rad,y:t.y+Math.sin(plan.angle)*rad};
+     if(dist(p,q)<13)plan.commit=true;
+     else{obs.push(t);t={...q,key:t.key,approach:true};targetDist=dist(p,t);direct=Math.atan2(t.y-p.y,t.x-p.x)}
+    }
+   }
+  }
   const near=obs.filter(b=>dist(p,b)<Math.max(120,reach*2)||dist(t,b)<95);
   const walls=o.walls.filter(w=>Math.hypot(p.x-sat(p.x,w.x,w.x+w.w),p.y-sat(p.y,w.y,w.y+w.h))<Math.max(130,reach*2)||Math.hypot(t.x-sat(t.x,w.x,w.x+w.w),t.y-sat(t.y,w.y,w.y+w.h))<95);
   function clearance(q,origin=p){
@@ -1862,7 +1892,7 @@ function* spectatorAgent(opt){
   let speed=sat(d*2.7,30,P.speedPreference*(1+skill*.12));
   const risk=Math.min(clearance(p),gap);
   if(risk<margin+22)speed*=sat((risk+16)/(margin+33),.28,1);
-  if(repeat)speed*=Math.max(.5,1-repeat*.075);
+  if(repeat)speed*=Math.max(.55,1-repeat*.065);else if(timed)speed*=Math.min(1.25,1+timed*.05);
   if(t.key.startsWith('ball:')&&targetDist<65)speed=Math.min(speed,Math.max(40,targetDist*1.7));
   let x=Math.cos(angle)*speed/340,y=Math.sin(angle)*speed/340;
   const type=o.n||o.type,seen=familiarity[o.type]||0;
@@ -1879,7 +1909,7 @@ function* spectatorAgent(opt){
   return{x,y,angle,d,gap,key:t.key,waypoint:chosen};
  }
  function* runAttempt(l,s,attempt){
-  state='running';transitionLeft=0;result=null;reason='limite tentativo';let firstTime=elapsed,firstBall=active,oldActive=active,obsQueue=[],lastObs=null,lastPlan=null,desired={x:0,y:0},motor={x:0,y:0},nextObserve=0,nextCommand=0,nextPlan=0,holdUntil=0,lapseUntil=0,aimTime=0,lastPosition=null,lastMotionAngle=null,lastCommandAngle=null,currentKey='',previousObservation=null,filteredMotion={x:0,y:0},attemptTypes=new Set([active.type]),transfers=0,localTicks=0;
+  handoffPlans={};state='running';transitionLeft=0;result=null;reason='limite tentativo';let firstTime=elapsed,firstBall=active,oldActive=active,obsQueue=[],lastObs=null,lastPlan=null,desired={x:0,y:0},motor={x:0,y:0},nextObserve=0,nextCommand=0,nextPlan=0,holdUntil=0,lapseUntil=0,aimTime=0,lastPosition=null,lastMotionAngle=null,lastCommandAngle=null,currentKey='',previousObservation=null,filteredMotion={x:0,y:0},attemptTypes=new Set([active.type]),transfers=0,localTicks=0;
   joystick={x:0,y:0};
   const delay=()=>sat(P.reactionMeanMs+normal()*P.reactionSdMs,130,570)/tickMs;
   holdUntil=Math.round(delay());
