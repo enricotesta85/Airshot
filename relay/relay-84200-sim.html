@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#070a15"><title>RELAY — 8.4 / 200 · SIMULATOR 1.1</title><style>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#070a15"><title>RELAY — 8.4 / 200 · SIMULATOR 1.2</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070a15;color:#eef8ff;font-family:system-ui,-apple-system,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center;align-items:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #26435b;background:#101a2d;border-radius:12px;padding:13px;font-weight:750;letter-spacing:.04em}button:active{transform:scale(.97)}button:focus-visible{outline:2px solid #64e8ff}#app{width:min(100%,520px);height:100dvh;max-height:1050px;display:flex;flex-direction:column;position:relative;padding: max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,#14213b 0%,#070a15 65%)}.screen{display:none;flex:1;min-height:0;flex-direction:column}.screen.on{display:flex}.logo{text-align:center;margin:auto 0 24px}.logo b{font-size:clamp(54px,15vw,86px);font-weight:950;letter-spacing:.12em;color:#6ef5ff;text-shadow:0 0 32px #00c8ff80}.logo small{display:block;color:#9eb8ce;font-size:12px;letter-spacing:.35em}.orb{width:100px;height:100px;margin:0 auto 15px;position:relative;border:1px solid #245e79;border-radius:50%;box-shadow:0 0 30px #37e0ff20}.orb:before,.orb:after{content:'';position:absolute;border-radius:50%;width:30px;height:30px;top:34px;background:#67efff;box-shadow:0 0 25px #67efff;left:8px}.orb:after{left:60px;background:#ffcf6a;box-shadow:0 0 25px #ffcf6a;animation:glow 2s infinite alternate}@keyframes glow{to{opacity:.3}}.menu{display:grid;gap:8px;width:100%;max-width:380px;margin:0 auto auto}.primary{background:linear-gradient(100deg,#123b53,#1a2948);border-color:#4ac9e5;color:#8ef5ff}.menu button{display:flex;align-items:center;justify-content:space-between;padding:15px 17px}.menu small{font-size:10px;color:#a6bdd1;font-weight:600}.foot{display:flex;gap:8px;margin-top:12px}.foot button{flex:1;font-size:11px;padding:10px}.muted{color:#8ba3bb;font-size:12px}.top{display:flex;align-items:center;gap:8px}.top button{padding:9px 13px}.top h2{flex:1;margin:0;font-size:17px;letter-spacing:.12em}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0}.hud div{border:1px solid #223950;background:#0d1524;border-radius:10px;text-align:center;padding:6px}.hud small{font-size:9px;display:block;color:#87a3bc;letter-spacing:.1em}.hud strong{font-size:19px;color:#eafaff}.board{position:relative;flex:1;min-height:0;display:block;min-width:0;overflow:hidden;border-radius:17px;background:#080e1a;border:1px solid #28465c;box-shadow:0 0 25px #07111f inset}canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}.status{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:#9ab4c9;margin:8px 0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffbf59;margin-right:5px}.dot.ok{background:#5efca2;box-shadow:0 0 8px #5efca2}.controls{display:flex;gap:6px}.controls button{flex:1;padding:10px 4px;font-size:10px}.info{padding:12px 0;overflow:auto;line-height:1.55}.info h3{color:#79eaff;margin:18px 0 5px}.info p{margin:6px 0;color:#d0dfec;font-size:14px}.types{display:grid;gap:7px}.types div{display:flex;align-items:center;gap:12px;font-size:13px}.chip{width:14px;height:14px;border-radius:50%;display:inline-block;background:var(--c);box-shadow:0 0 10px var(--c)}.overlay{position:absolute;inset:0;background:#050914bb;display:none;align-items:center;justify-content:center;padding:20px;z-index:4;backdrop-filter:blur(5px)}.overlay.on{display:flex}.card{width:100%;max-width:350px;border:1px solid #3b7494;background:#0d192b;padding:24px;border-radius:20px;text-align:center;box-shadow:0 0 45px #00c9ff1a}.card h2{color:#7deeff;margin:0 0 8px;letter-spacing:.08em}.card p{color:#a7bfd3;line-height:1.5;font-size:14px}.card button{display:block;width:100%;margin-top:8px}.sens{display:flex;align-items:center;gap:8px;margin:12px 0}.sens input{flex:1;accent-color:#6ef5ff}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.levels button{padding:10px 0;font-size:13px}.levels button:disabled{opacity:.28;cursor:default}.levels button.done{color:#62f7ae;border-color:#276449}.notice{font-size:11px;color:#ffca73;text-align:center;margin:6px 0}.portrait{display:none}@media(orientation:landscape) and (max-height:540px){.portrait{display:block;position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:10px;color:#ffca73;pointer-events:none}.logo{margin:0}.orb{display:none}.menu{grid-template-columns:1fr 1fr}.menu button{padding:8px}.logo b{font-size:35px}}
 .menu{overflow:auto;min-height:0}.menu button{flex-shrink:0;padding:11px 15px}.logo{margin: auto 0 14px}.orb{width:85px;height:85px}.orb:before,.orb:after{top:26px}.orb:after{left:46px}.testbar{display:flex;align-items:center;gap:6px;margin:6px 0}.testbar button{font-size:10px;padding:6px 9px;border-color:#946a31;color:#ffd483}.testbar span{flex:1;font-size:10px;color:#a6bdd1;line-height:1.2}.challenge{font-size:11px;color:#b9d1e5;line-height:1.35;min-height:32px;margin:0 2px 6px}.worldhead{font-size:11px;letter-spacing:.14em;color:#9be9ff;margin:12px 0 6px}.levels button{padding:9px 0;position:relative}.levels button small{display:block;color:#ffcf68;font-size:9px}.card{max-height:85dvh;overflow:auto}.powerrow{display:flex;gap:6px;margin-bottom:6px}.powerrow button{flex:1;padding:6px;font-size:10px}.powerrow button:disabled{opacity:.35}#modeTitle{font-size:14px}#typeState{max-width:48%;text-align:right}.status{gap:4px}#testToggle{border-color:#946a31;color:#ffcf68}.editorgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.editorgrid button{font-size:10px;padding:8px 0}.info textarea,.info select{width:100%;background:#101a2d;color:white;border:1px solid #26435b;padding:10px;border-radius:8px}.info textarea{min-height:80px}.info button{margin:4px 2px}.logo small{letter-spacing:.18em}
 
@@ -1777,7 +1777,7 @@ function* spectatorAgent(opt){
  const P=opt.profile;const random=rng(opt.seed>>>0);const normal=()=>Math.sqrt(-2*Math.log(Math.max(1e-8,random())))*Math.cos(2*Math.PI*random());
  const sat=(x,a,b)=>Math.max(a,Math.min(b,x)), tickMs=1000/120;
  const meters={seconds:0,attempts:0,firstPass:0,failures:0,lapses:0,commands:0,transfers:0,observations:0};
- const familiarity={}, learned={}, failures={};let result,reason,sectorMemory={};
+ const familiarity={}, learned={}, failures={};let result,reason,sectorMemory={},legMemory={};
  spectatorFinish=(won,why)=>{state='over';result=won;reason=why};
  const rows=[];let stop=null,wallStart=Date.now();
  function snapshot(){
@@ -1786,14 +1786,14 @@ function* spectatorAgent(opt){
   const visible=p=>!dark||dist(p,active)<150;
   const noise=()=>normal()*P.positionError;
   const copy=b=>({x:b.x+noise(),y:b.y+noise(),r:b.r||0,type:b.type,order:b.order,state:b.state,after:b.after,done:b.done,kind:b.kind});
-  const balls=field.balls.filter(b=>b!==active&&visible(b)).map(copy);
+  const balls=field.balls.filter(b=>b!==active&&visible(b)).map(b=>({...copy(b),grace:b===grace}));
   const hazards=field.hazards.filter(h=>h.visible&&!h.evDestroyed&&!h.evDimensionOff&&visible(h)).map(copy);
   const walls=field.walls.filter(w=>!w.removed&&!w.evDimensionOff&&!(w.kind==='gate'&&switched)&&!(w.kind==='laser'&&Math.sin(roundElapsed*2)<0)&&visible({x:w.x+w.w/2,y:w.y+w.h/2})).map(w=>({x:w.x,y:w.y,w:w.w,h:w.h,kind:w.kind}));
   if(field.hunter&&roundElapsed>3&&visible(field.hunter))hazards.push(copy(field.hunter));
   for(const z of field.zones||[])if(['lava','seed','echo'].includes(z.kind)&&evZoneActive(z)&&z.owner!==active.type&&visible(z))hazards.push(copy(z));
   const keys=(field.checkpoints||[]).filter(c=>!c.done&&c.after<=collected&&(!c.rbExtra||!field.checkpoints.some(q=>q.rbExtra&&!q.done&&q.rbOrder<c.rbOrder))).map(copy);
   const guide=ev?.points?.[ev.point];
-  return {x:active.x+noise(),y:active.y+noise(),r:active.r,type:active.type,n,balls,hazards,walls,keys,
+  return {x:active.x+noise(),y:active.y+noise(),r:active.r,type:active.type,n,order:active.order||0,balls,hazards,walls,keys,
    guide:guide&&visible(guide)?copy(guide):null,exit:field.exit?copy(field.exit):null,
    switcher:field.switcher&&!switched&&visible(field.switcher)?copy(field.switcher):null,
    rule:field.rule,collected,total,t:roundElapsed};
@@ -1811,25 +1811,59 @@ function* spectatorAgent(opt){
   if(o.collected===o.total&&o.exit)return {...o.exit,key:'exit'};
   return {x:180+65*Math.sin(o.t/2),y:Math.max(35,o.y-70),r:10,key:'search'};
  }
+
  function direction(o,t,last,attempt,skill){
-  let dx=t.x-o.x,dy=t.y-o.y,d=Math.hypot(dx,dy)||1,a=Math.atan2(dy,dx);
-  let obs=o.hazards.concat(o.balls.filter(b=>!(t.key==='ball:'+b.order&&b.state==='idle')&&!(b.state==='spent'&&([82,191].includes(o.n)||b.type===181||b.type===9))));
-  // Locally compare a small number of plausible steering directions, not a global path search.
-  const margin=P.riskMargin*(1-skill*.4),look=Math.min(P.lookDistance,Math.max(22,d));
-  function clearance(x,y){let v=Math.min(x-o.r,W-o.r-x,y-o.r,H-o.r-y);
-   for(const b of obs)v=Math.min(v,Math.hypot(x-b.x,y-b.y)-o.r-b.r);
-   for(const w of o.walls)v=Math.min(v,Math.hypot(x-sat(x,w.x,w.x+w.w),y-sat(y,w.y,w.y+w.h))-o.r);
+  const mem=legMemory[o.order]||{hits:[],count:0},repeat=mem.count||0;
+  const p={x:sat(o.x+(o.mx||0)*.10,o.r,W-o.r),y:sat(o.y+(o.my||0)*.10,o.r,H-o.r)};
+  const targetDist=dist(p,t),direct=Math.atan2(t.y-p.y,t.x-p.x);
+  const margin=P.riskMargin+Math.min(10,repeat*2),reach=Math.max(24,P.lookDistance);
+  const obs=o.hazards.concat(o.balls.filter(b=>!(t.key==='ball:'+b.order&&b.state==='idle')&&!(b.state==='spent'&&([82,191].includes(o.n)||b.type===181||b.type===9))));
+  const near=obs.filter(b=>dist(p,b)<Math.max(120,reach*2)||dist(t,b)<95);
+  const walls=o.walls.filter(w=>Math.hypot(p.x-sat(p.x,w.x,w.x+w.w),p.y-sat(p.y,w.y,w.y+w.h))<Math.max(130,reach*2)||Math.hypot(t.x-sat(t.x,w.x,w.x+w.w),t.y-sat(t.y,w.y,w.y+w.h))<95);
+  function clearance(q,origin=p){
+   let v=Math.min(q.x-o.r,W-o.r-q.x,q.y-o.r,H-o.r-q.y);
+   for(const b of near){const c=dist(q,b)-o.r-b.r,initial=dist(origin,b)-o.r-b.r;v=Math.min(v,b.grace&&initial<margin&&c>initial+.2?Math.max(margin,c):c)}
+   for(const w of walls)v=Math.min(v,Math.hypot(q.x-sat(q.x,w.x,w.x+w.w),q.y-sat(q.y,w.y,w.y+w.h))-o.r);
    return v;
   }
-  let best=-Infinity,angle=a,gap=Infinity;
-  for(const delta of [0,.45,-.45,.9,-.9,1.35,-1.35,1.9,-1.9,2.7,-2.7]){
-   const k=a+delta;let safe=Infinity;for(let u=1;u<=5;u++){const r=look*u/5;safe=Math.min(safe,clearance(o.x+Math.cos(k)*r,o.y+Math.sin(k)*r))}
-   const score=look*Math.cos(delta)-Math.max(0,margin-safe)*6+(last?5*Math.cos(k-last.angle):0)+((attempt%2)?delta:-delta)*.2;
-   if(score>best){best=score;angle=k;gap=safe}
+  function segment(a,b){
+   const d=dist(a,b);if(d<.1)return 0;let penalty=0,c0=clearance(a,a);
+   const n=Math.max(2,Math.ceil(d/8));for(let i=1;i<=n;i++){
+    const u=i/n,q={x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u};let c=clearance(q,a);
+    if(i<=2&&c>c0+1&&c0<margin)c=Math.max(c,margin*.5);
+    if(c<-.2)return Infinity;penalty+=Math.max(0,margin-c)*d/n*.4;
+   }return d+penalty;
   }
-  let speed=sat(d*3.1,45,P.speedPreference*(1+skill*.23));
-  if(gap<margin+12)speed*=sat((gap+20)/(margin+32),.25,1);
-  // Known labels inform simple deliberate corrections, never exact engine parameters.
+  const candidates=[{x:t.x,y:t.y,goal:true}];
+  for(const z of near){const r=z.r+o.r+margin+8;for(let i=0;i<8;i++){const a=i*Math.PI/4,q={x:z.x+Math.cos(a)*r,y:z.y+Math.sin(a)*r};if(dist(p,q)<reach*1.7&&clearance(q)>margin*.25)candidates.push(q)}}
+  for(const w of walls){const r=o.r+margin+8;for(const x of [w.x-r,w.x+w.w+r])for(const y of [w.y-r,w.y+w.h+r]){const q={x,y};if(dist(p,q)<reach*1.8&&clearance(q)>margin*.25)candidates.push(q)}}
+  function memoryCost(q){
+   let c=0;for(const hit of mem.hits.slice(-6)){if(hit.reason==='limite tentativo')continue;const d=dist(q,hit),d0=dist(p,hit);if(d<48&&d<d0+5)c+=(48-d)*1.6;}return c;
+  }
+  const usable=candidates.map(q=>({q,c:segment(p,q)})).filter(x=>Number.isFinite(x.c));
+  let chosen=null,best=Infinity;
+  for(const {q,c} of usable){
+   let tail=q.goal?0:segment(q,t);
+   if(!Number.isFinite(tail))tail=dist(q,t)*1.35+55;
+   const v=c+tail+memoryCost(q)+(last?.waypoint&&dist(last.waypoint,q)<18?-12:0);
+   if(v<best){best=v;chosen=q}
+  }
+  let angle=chosen?Math.atan2(chosen.y-p.y,chosen.x-p.x):direct,gap=Infinity;
+  if(!chosen){
+   let best=-Infinity,sign=repeat%2?1:-1;
+   for(const delta of [0,.45*sign,-.45*sign,.9*sign,-.9*sign,1.35*sign,-1.35*sign,1.9*sign,-1.9*sign,2.7,-2.7,Math.PI]){
+    const a=direct+delta,len=Math.min(reach,Math.max(18,targetDist)),q={x:p.x+Math.cos(a)*len,y:p.y+Math.sin(a)*len};
+    let safe=Infinity;for(let i=1;i<=5;i++)safe=Math.min(safe,clearance({x:p.x+(q.x-p.x)*i/5,y:p.y+(q.y-p.y)*i/5}));
+    const v=len*Math.cos(delta)-Math.max(0,margin-safe)*9-memoryCost(q);
+    if(v>best){best=v;angle=a;gap=safe;chosen=q}
+   }
+  }else{const d=Math.min(reach,dist(p,chosen));for(let i=1;i<=5;i++)gap=Math.min(gap,clearance({x:p.x+Math.cos(angle)*d*i/5,y:p.y+Math.sin(angle)*d*i/5}))}
+  const d=dist(p,chosen||t)||1;
+  let speed=sat(d*2.7,30,P.speedPreference*(1+skill*.12));
+  const risk=Math.min(clearance(p),gap);
+  if(risk<margin+22)speed*=sat((risk+16)/(margin+33),.28,1);
+  if(repeat)speed*=Math.max(.5,1-repeat*.075);
+  if(t.key.startsWith('ball:')&&targetDist<65)speed=Math.min(speed,Math.max(40,targetDist*1.7));
   let x=Math.cos(angle)*speed/340,y=Math.sin(angle)*speed/340;
   const type=o.n||o.type,seen=familiarity[o.type]||0;
   if(seen>0||attempt>0){
@@ -1842,28 +1876,28 @@ function* spectatorAgent(opt){
   // Familiarity is learned by observing outcomes, not querying hidden control transforms.
   const correction=learned['angle:'+o.type]||0,c=Math.cos(correction),s=Math.sin(correction);
   if(![21,22,23,24,26,28,30,32,36,38].includes(o.n)){[x,y]=[x*c-y*s,x*s+y*c]}
-  return{x,y,angle,d,gap,key:t.key};
+  return{x,y,angle,d,gap,key:t.key,waypoint:chosen};
  }
  function* runAttempt(l,s,attempt){
-  state='running';transitionLeft=0;result=null;reason='limite tentativo';let firstTime=elapsed,firstBall=active,oldActive=active,obsQueue=[],lastObs=null,lastPlan=null,desired={x:0,y:0},motor={x:0,y:0},nextObserve=0,nextCommand=0,nextPlan=0,holdUntil=0,lapseUntil=0,aimTime=0,lastPosition=null,lastMotionAngle=null,lastCommandAngle=null,currentKey='',attemptTypes=new Set([active.type]),transfers=0,localTicks=0;
+  state='running';transitionLeft=0;result=null;reason='limite tentativo';let firstTime=elapsed,firstBall=active,oldActive=active,obsQueue=[],lastObs=null,lastPlan=null,desired={x:0,y:0},motor={x:0,y:0},nextObserve=0,nextCommand=0,nextPlan=0,holdUntil=0,lapseUntil=0,aimTime=0,lastPosition=null,lastMotionAngle=null,lastCommandAngle=null,currentKey='',previousObservation=null,filteredMotion={x:0,y:0},attemptTypes=new Set([active.type]),transfers=0,localTicks=0;
   joystick={x:0,y:0};
   const delay=()=>sat(P.reactionMeanMs+normal()*P.reactionSdMs,130,570)/tickMs;
   holdUntil=Math.round(delay());
   for(let k=0;k<120*P.maxAttemptSeconds&&state==='running'&&sector===s;k++){
    localTicks=k+1;
-   if(active!==oldActive){familiarity[oldActive.type]=(familiarity[oldActive.type]||0)+1;oldActive=active;attemptTypes.add(active.type);transfers++;meters.transfers++;obsQueue=[];lastObs=null;lastPlan=null;lastPosition=null;desired={x:0,y:0};motor={x:0,y:0};holdUntil=k+Math.round(sat(P.transferPauseMs+normal()*P.transferPauseSdMs,100,650)/tickMs);nextObserve=k;nextCommand=holdUntil;nextPlan=holdUntil}
+   if(active!==oldActive){familiarity[oldActive.type]=(familiarity[oldActive.type]||0)+1;oldActive=active;attemptTypes.add(active.type);transfers++;meters.transfers++;obsQueue=[];lastObs=null;lastPlan=null;lastPosition=null;previousObservation=null;filteredMotion={x:0,y:0};desired={x:0,y:0};motor={x:0,y:0};holdUntil=k+Math.round(sat(P.transferPauseMs+normal()*P.transferPauseSdMs,100,650)/tickMs);nextObserve=k;nextCommand=holdUntil;nextPlan=holdUntil}
    const fatigue=Math.min(P.maxFatigue,(meters.seconds+k/120)/60*P.fatiguePerMinute);
    if(k>=nextObserve){nextObserve=k+Math.round(P.observeMs/tickMs);obsQueue.push({at:k+Math.round(delay()*(1+fatigue)),o:snapshot()});meters.observations++}
-   while(obsQueue.length&&obsQueue[0].at<=k){const q=obsQueue.shift();lastObs=q.o}
+   while(obsQueue.length&&obsQueue[0].at<=k){const q=obsQueue.shift();const o=q.o;if(previousObservation&&o.t>previousObservation.t){const dt=o.t-previousObservation.t;filteredMotion.x=.65*filteredMotion.x+.35*sat((o.x-previousObservation.x)/dt,-350,350);filteredMotion.y=.65*filteredMotion.y+.35*sat((o.y-previousObservation.y)/dt,-350,350)}previousObservation=o;lastObs={...o,mx:filteredMotion.x,my:filteredMotion.y}}
    if(lastObs&&k>=holdUntil&&k>=nextCommand){
     nextCommand=k+Math.max(5,Math.round((P.commandMs+normal()*22)*(1+fatigue)/tickMs));
     const o=lastObs,skill=Math.min(P.maxLearn,Math.log1p(familiarity[o.type]||0)*P.learnRate+Math.log1p(attempt)*P.learnRate);
-    if(k>=nextPlan||!lastPlan){lastPlan=direction(o,target(o,attempt),lastPlan,attempt,skill);nextPlan=k+Math.round(P.planningPeriodMs/tickMs)}
+    if(k>=nextPlan||!lastPlan||lastPlan.d<24){lastPlan=direction(o,target(o,attempt),lastPlan,attempt,skill);nextPlan=k+Math.round(P.planningPeriodMs/tickMs)}
     currentKey=lastPlan.key;let x=lastPlan.x,y=lastPlan.y;
     // Infer a small correction from visible movement, only after sufficient displacement.
     if(lastPosition&&lastCommandAngle!==null&&dist(lastPosition,o)>18&&lastPlan.gap>20&&![21,22,23,24,26,30,32,36,38].includes(o.n)){
       const observed=Math.atan2(o.y-lastPosition.y,o.x-lastPosition.x),err=Math.atan2(Math.sin(lastCommandAngle-observed),Math.cos(lastCommandAngle-observed));const key='angle:'+o.type;
-      learned[key]=sat((learned[key]||0)+err*.025,-.55,.55);
+      if(Math.abs(err)<.45)learned[key]=sat((learned[key]||0)+err*.012,-.20,.20);
     }
     lastPosition={x:o.x,y:o.y};lastCommandAngle=Math.atan2(y,x);
     const err=normal()*P.motorAngleSdDeg*Math.PI/180*(1+fatigue)*(1-skill*.4),gain=1+normal()*P.motorGainSd;
@@ -1878,14 +1912,14 @@ function* spectatorAgent(opt){
   }
   const win=result===true||sector>s,seconds=+(Math.max(0,elapsed-firstTime)).toFixed(2);
   meters.seconds+=seconds;meters.attempts++;
-  if(!win){meters.failures++;failures[reason]=(failures[reason]||0)+1;sectorMemory['target:'+currentKey.replace('ball:','')]=(sectorMemory['target:'+currentKey.replace('ball:','')]||0)+1;for(const t of attemptTypes)familiarity[t]=(familiarity[t]||0)+.35}
-  return {level:l,sector:s,attempt:attempt+1,win,seconds,reason:win?'ok':reason,transfers,activeType:oldActive.type,entryType:firstBall.type,simulatedTicks:localTicks};
+  if(!win){meters.failures++;failures[reason]=(failures[reason]||0)+1;const order=active.order||0,mem=legMemory[order]||(legMemory[order]={hits:[],count:0});mem.count++;mem.hits.push({x:active.x,y:active.y,reason,age:activeAge});if(mem.hits.length>12)mem.hits.shift();sectorMemory['target:'+currentKey.replace('ball:','')]=(sectorMemory['target:'+currentKey.replace('ball:','')]||0)+1;for(const t of attemptTypes)familiarity[t]=(familiarity[t]||0)+.35}
+  return {level:l,sector:s,attempt:attempt+1,win,seconds,reason:win?'ok':reason,transfers,activeType:oldActive.type,entryType:firstBall.type,simulatedTicks:localTicks,failedOrder:win?null:active.order||0,failedAt:win?null:{x:+active.x.toFixed(1),y:+active.y.toFixed(1)},sameLegFailures:win?0:legMemory[active.order||0]?.count||0};
  }
  const max=Math.min(SHORT_MAX,opt.end||SHORT_MAX);
  for(let l=opt.start;l<=max;l++){
   level=l;round=1;score=elapsed=0;initSectors();setup();state='running';yield {kind:'level',level:l,sector:1,attempt:1,meters};
   for(let s=1;s<=sectorCount;s++){
-   sectorMemory={};const attemptRows=[];for(let a=0;a<(P.maxAttemptsPerSector===null?Infinity:P.maxAttemptsPerSector);a++){
+   sectorMemory={};legMemory={};const attemptRows=[];for(let a=0;a<(P.maxAttemptsPerSector===null?Infinity:P.maxAttemptsPerSector);a++){
     
     const row=yield* runAttempt(l,s,a);attemptRows.push(row);rows.push(row);if(row.win&&a===0)meters.firstPass++;if(!row.win)state='over';spectator.command={x:0,y:0};yield {kind:'attempt',row,meters};
     if(row.win)break;
@@ -2016,7 +2050,7 @@ function spectatorAdvance(){
   const e=v.value;s.lastEvent=e;if(e.meters)s.meters=e.meters;
   if(e.kind==='level'){s.attempt=1;s.message='Nuovo livello';s.clock=0;}
   if(e.kind==='tick'){s.attempt=e.attempt;s.clock=e.localTicks/120;s.message=e.key?'Obiettivo: '+({guide:'punto guida',key:'checkpoint',switch:'interruttore',exit:'uscita',search:'ricerca'}[e.key]||e.key.replace('ball:','biglia ')):'Osservazione / reazione';}
-  if(e.kind==='attempt'){s.rows.push({...e.row});if(e.row.win)s.completedSectors++;s.message=e.row.win?'✓ SETTORE SUPERATO':'✕ '+e.row.reason;s.clock=e.row.seconds;}
+  if(e.kind==='attempt'){s.rows.push({...e.row});if(e.row.win)s.completedSectors++;s.message=e.row.win?'✓ SETTORE SUPERATO':'✕ '+e.row.reason+' · biglia '+e.row.failedOrder+(e.row.sameLegFailures>1?' · adatto percorso ('+e.row.sameLegFailures+')':'');s.clock=e.row.seconds;}
   if(e.kind==='levelWon')s.message='✓ LIVELLO '+e.level+' COMPLETATO';
  }catch(e){s.done=true;s.paused=true;s.message='ERRORE SIMULATORE · '+e.message;state='over';s.result={stop:{level,sector,reason:e.message},complete:false};spectatorCapture();spectatorUpdate();}
 }
