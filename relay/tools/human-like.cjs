@@ -18,7 +18,7 @@ function agent(opt){
  const P=opt.profile;const random=rng(opt.seed>>>0);const normal=()=>Math.sqrt(-2*Math.log(Math.max(1e-8,random())))*Math.cos(2*Math.PI*random());
  const sat=(x,a,b)=>Math.max(a,Math.min(b,x)), tickMs=1000/120;
  const meters={seconds:0,attempts:0,firstPass:0,failures:0,lapses:0,commands:0,transfers:0,observations:0};
- const familiarity={}, learned={}, failures={};let result,reason;
+ const familiarity={}, learned={}, failures={};let result,reason,sectorMemory={};
  finish=(won,why)=>{state='over';result=won;reason=why};
  const rows=[];let stop=null,wallStart=Date.now();
  function snapshot(){
@@ -46,7 +46,7 @@ function agent(opt){
   let bs=o.balls.filter(b=>b.state==='idle');
   if(['sequence','color','combo'].includes(o.rule))bs.sort((a,b)=>a.order-b.order);
   else if(['last','twin'].includes(o.rule)&&bs.length>1)bs=bs.filter(b=>b.order!==o.total);
-  if(!['sequence','color','combo'].includes(o.rule))bs.sort((a,b)=>(dist(o,a)+(learned['target:'+a.order]||0)*20)-(dist(o,b)+(learned['target:'+b.order]||0)*20));
+  if(!['sequence','color','combo'].includes(o.rule))bs.sort((a,b)=>(dist(o,a)+(sectorMemory['target:'+a.order]||0)*20)-(dist(o,b)+(sectorMemory['target:'+b.order]||0)*20));
   if(bs.length)return {...bs[0],key:'ball:'+bs[0].order};
   if(o.switcher)return {...o.switcher,key:'switch'};
   if(o.collected===o.total&&o.exit)return {...o.exit,key:'exit'};
@@ -119,18 +119,18 @@ function agent(opt){
   }
   const win=result===true||sector>s,seconds=+(Math.max(0,elapsed-firstTime)).toFixed(2);
   meters.seconds+=seconds;meters.attempts++;
-  if(!win){meters.failures++;failures[reason]=(failures[reason]||0)+1;learned['target:'+currentKey.replace('ball:','')]=(learned['target:'+currentKey.replace('ball:','')]||0)+1;for(const t of attemptTypes)familiarity[t]=(familiarity[t]||0)+.35}
+  if(!win){meters.failures++;failures[reason]=(failures[reason]||0)+1;sectorMemory['target:'+currentKey.replace('ball:','')]=(sectorMemory['target:'+currentKey.replace('ball:','')]||0)+1;for(const t of attemptTypes)familiarity[t]=(familiarity[t]||0)+.35}
   return {level:l,sector:s,attempt:attempt+1,win,seconds,reason:win?'ok':reason,transfers,activeType:oldActive.type,entryType:firstBall.type,simulatedTicks:localTicks};
  }
  const max=Math.min(SHORT_MAX,opt.end||SHORT_MAX);
  for(let l=1;l<=max;l++){
   level=l;round=1;score=elapsed=0;initSectors();setup();state='running';
   for(let s=1;s<=sectorCount;s++){
-   const attemptRows=[];for(let a=0;a<P.maxAttemptsPerSector;a++){
+   sectorMemory={};const attemptRows=[];for(let a=0;a<(P.maxAttemptsPerSector===null?Infinity:P.maxAttemptsPerSector);a++){
     if(Date.now()-wallStart>opt.wallBudgetMs){stop={level:l,sector:s,reason:'execution_budget'};break}
     const row=runAttempt(l,s,a);attemptRows.push(row);rows.push(row);
     if(row.win){if(a===0)meters.firstPass++;break}
-    if(a+1<P.maxAttemptsPerSector){state='over';restart();transitionLeft=0;meters.seconds+=P.retryPauseSeconds}
+    if(P.maxAttemptsPerSector===null||a+1<P.maxAttemptsPerSector){state='over';restart();transitionLeft=0;meters.seconds+=P.retryPauseSeconds}
    }
    if(stop||!attemptRows.at(-1)?.win){stop=stop||{level:l,sector:s,reason:'retry_limit',lastFailure:attemptRows.at(-1)?.reason};break}
   }
